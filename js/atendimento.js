@@ -165,7 +165,6 @@
   function tocar(arq, el) { AUD.src = arq; if (el) { el.classList.add("falando"); AUD.onended = () => el.classList.remove("falando"); } AUD.play().catch(() => { }); }
   function falar(html, el, id) {
     if (!VOZ.ligada) return; pararVoz();
-    if (vozNatural() && (html || (el && el.innerText))) return sintetizar(html || el.innerText, el);
     if (id && !/^extra/.test(id)) { AUD.onerror = () => { AUD.onerror = null; sintetizar(html, el); }; return tocar(audioDe(id), el); }
     if (vozNatural()) return sintetizar(html, el);
     AUD.onerror = null; tocar(audioDe("generico"), el);
