@@ -1,6 +1,9 @@
 {
   "aviso": "",
-  "musicaDeHoje": { "arquivo": "", "titulo": "" },
+  "musicaDeHoje": {
+    "arquivo": "https://cdn.jsdelivr.net/gh/Brucecps/brucecontainers@main/musica/life-is-extended-remix.mp3",
+    "titulo": "Life Is (Extended Remix)"
+  },
   "programacaoSemanal": {},
   "precos": {},
   "projetosExtras": [],
