@@ -132,6 +132,7 @@
   function esperaFala() {
     return new Promise(ok => {
       setTimeout(() => {
+        if (VOZ.ligada && "speechSynthesis" in window && speechSynthesis.speaking) { const t0 = Date.now(); const iv = setInterval(() => { if (!speechSynthesis.speaking || Date.now() - t0 > 60000) { clearInterval(iv); setTimeout(ok, 500); } }, 250); return; }
         if (!VOZ.ligada || AUD.paused || AUD.ended) return setTimeout(ok, 600);
         const fim = () => { AUD.removeEventListener("ended", fim); AUD.removeEventListener("pause", fim); AUD.removeEventListener("error", fim); clearTimeout(lim); setTimeout(ok, 500); };
         const lim = setTimeout(fim, 45000);
@@ -152,7 +153,7 @@
   function escolherVoz() {
     if (!("speechSynthesis" in window)) return;
     const vs = speechSynthesis.getVoices().filter(v => /^pt(-|_)?BR/i.test(v.lang) || /portugu[eê]s do brasil/i.test(v.name));
-    const pref = [/francisca/i, /thalita/i, /luciana/i, /google portugu[eê]s do brasil/i, /vit[oó]ria/i, /maria/i, /female|feminina|mulher/i];
+    const pref = [/thalita.*(natural|online)/i, /francisca.*(natural|online)/i, /(natural|online|neural).*(thalita|francisca|leila|yara|brenda|elza|manuela|giovanna|leticia)/i, /thalita/i, /francisca/i, /luciana/i, /google portugu[eê]s do brasil/i, /vit[oó]ria/i, /maria/i, /female|feminina|mulher/i];
     VOZ.voz = null; for (const p of pref) { const v = vs.find(x => p.test(x.name)); if (v) { VOZ.voz = v; break; } }
     if (!VOZ.voz) VOZ.voz = vs.find(v => !/daniel|ricardo|antonio|ant[oô]nio|male/i.test(v.name)) || vs[0] || null;
   }
@@ -164,6 +165,7 @@
   function tocar(arq, el) { AUD.src = arq; if (el) { el.classList.add("falando"); AUD.onended = () => el.classList.remove("falando"); } AUD.play().catch(() => { }); }
   function falar(html, el, id) {
     if (!VOZ.ligada) return; pararVoz();
+    if (vozNatural() && (html || (el && el.innerText))) return sintetizar(html || el.innerText, el);
     if (id && !/^extra/.test(id)) { AUD.onerror = () => { AUD.onerror = null; sintetizar(html, el); }; return tocar(audioDe(id), el); }
     if (vozNatural()) return sintetizar(html, el);
     AUD.onerror = null; tocar(audioDe("generico"), el);
@@ -171,11 +173,11 @@
   function sintetizar(html, bolhaEl) {
     if (!("speechSynthesis" in window)) return;
     let t = html.replace(/<br\s*\/?>/gi, ". ").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/[•·]/g, ", ").replace(/R\$\s?/g, "R$ ")
-      .replace(/\bNBR\b/g, "N B R").replace(/\bART\b/g, "A R T").replace(/\bm²/g, " metros quadrados").replace(/\bm³/g, " metros cúbicos").replace(/(\d),(\d)/g, "$1 vírgula $2").replace(/\s+/g, " ").trim();
+      .replace(/\bEng\./g, "engenheiro").replace(/\bNBR\b/g, "N B R").replace(/\bART\b/g, "A R T").replace(/\bm²/g, " metros quadrados").replace(/\bm³/g, " metros cúbicos").replace(/(\d),(\d)/g, "$1 vírgula $2").replace(/\s+/g, " ").trim();
     const partes = t.match(/[^.!?;:]+[.!?;:]*/g) || [t];
     partes.forEach((p, i) => {
       const u = new SpeechSynthesisUtterance(p.trim()); u.lang = "pt-BR"; if (VOZ.voz) u.voice = VOZ.voz;
-      u.rate = 0.96; u.pitch = 1.08; u.volume = 1;
+      u.rate = 0.93; u.pitch = 1.04; u.volume = 1;
       if (bolhaEl && i === 0) u.onstart = () => bolhaEl.classList.add("falando");
       if (bolhaEl && i === partes.length - 1) u.onend = () => bolhaEl.classList.remove("falando");
       speechSynthesis.speak(u);
