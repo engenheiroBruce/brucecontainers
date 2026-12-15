@@ -128,16 +128,18 @@
     fila = fila.then(() => digitando(Math.min(6000, 1400 + n * 16))).then(() => { const h = preencher(html); const el = bolha(h, "bot", chips, acao); falar(h, el, vid); return esperaFala(); });
     return fila;
   }
-  // espera a Avrill terminar de falar antes da próxima mensagem (no máximo 45 s)
+  // espera a Avrill terminar de falar a resposta inteira antes da próxima mensagem
   function esperaFala() {
     return new Promise(ok => {
-      setTimeout(() => {
-        if (VOZ.ligada && "speechSynthesis" in window && speechSynthesis.speaking) { const t0 = Date.now(); const iv = setInterval(() => { if (!speechSynthesis.speaking || Date.now() - t0 > 60000) { clearInterval(iv); setTimeout(ok, 500); } }, 250); return; }
-        if (!VOZ.ligada || AUD.paused || AUD.ended) return setTimeout(ok, 600);
-        const fim = () => { AUD.removeEventListener("ended", fim); AUD.removeEventListener("pause", fim); AUD.removeEventListener("error", fim); clearTimeout(lim); setTimeout(ok, 500); };
-        const lim = setTimeout(fim, 45000);
-        AUD.addEventListener("ended", fim); AUD.addEventListener("pause", fim); AUD.addEventListener("error", fim);
-      }, 350);
+      setTimeout(async () => {
+        if (!VOZ.ligada) return setTimeout(ok, 600);
+        await falaAtual;
+        if ("speechSynthesis" in window && (speechSynthesis.speaking || speechSynthesis.pending)) {
+          const t0 = Date.now();
+          await new Promise(r => { const iv = setInterval(() => { if ((!speechSynthesis.speaking && !speechSynthesis.pending) || Date.now() - t0 > 240000) { clearInterval(iv); r(); } }, 250); });
+        }
+        setTimeout(ok, 700);
+      }, 150);
     });
   }
   const SEGUE = [
@@ -162,7 +164,22 @@
   function pararVoz() { try { AUD.pause(); } catch (e) { } if ("speechSynthesis" in window) speechSynthesis.cancel(); document.querySelectorAll(".msg.falando").forEach(x => x.classList.remove("falando")); }
   const audioDe = id => (window.BC_AUDIO && window.BC_AUDIO[id]) || ((C.vozBase || "audio/") + id + ".mp3");
   const vozNatural = () => VOZ.voz && /natural|online|neural|premium|enhanced/i.test(VOZ.voz.name);
-  function tocar(arq, el) { AUD.src = arq; if (el) { el.classList.add("falando"); AUD.onended = () => el.classList.remove("falando"); } AUD.play().catch(() => { }); }
+  let falaAtual = Promise.resolve();
+  // toca a fala e só libera a próxima mensagem quando o áudio termina de verdade
+  function tocar(arq, el) {
+    falaAtual = new Promise(ok => {
+      let feito = false, lim;
+      const fim = () => { if (feito) return; feito = true; clearTimeout(lim); if (el) el.classList.remove("falando"); ok(); };
+      const errAnt = AUD.onerror;
+      AUD.onerror = e => { fim(); if (errAnt) errAnt(e); };
+      AUD.onended = fim; AUD.onpause = () => { if (!AUD.ended && AUD.currentTime > 0) fim(); };
+      AUD.onloadedmetadata = () => { clearTimeout(lim); lim = setTimeout(fim, ((isFinite(AUD.duration) ? AUD.duration : 120) + 6) * 1000); };
+      lim = setTimeout(fim, 30000);
+      AUD.src = arq; if (el) el.classList.add("falando");
+      const pr = AUD.play(); if (pr && pr.catch) pr.catch(() => fim());
+    });
+    return falaAtual;
+  }
   function falar(html, el, id) {
     if (!VOZ.ligada) return; pararVoz();
     if (id && !/^extra/.test(id)) { AUD.onerror = () => { AUD.onerror = null; sintetizar(html, el); }; return tocar(audioDe(id), el); }
