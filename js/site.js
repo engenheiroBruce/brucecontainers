@@ -154,9 +154,11 @@
       let lo = 0, hi = 0, itens = [];
       const add = (nome, a, b) => { lo += a; hi += b; itens.push(`${nome}: ${brl(a)} – ${brl(b)}`); };
       if (sol === "cont") {
-        const pu = P.container[fic.id] || [0, 0]; add(`${q} × ${fic.nome}`, pu[0] * q, pu[1] * q);
-        const km = +v("km").value || 0; add("Frete e descarga (estimado)", Math.max(P.freteMinimo, km * P.freteKm[0]) * Math.ceil(q / 1), Math.max(P.freteMinimo * 1.3, km * P.freteKm[1]) * Math.ceil(q / 1));
-        out.innerHTML = `<div class="valor">${brl(lo)} <span>a</span> ${brl(hi)}</div><ul>${itens.map(i => `<li>${i}</li>`).join("")}</ul><small>Valores de referência de mercado, sem impostos especiais. O preço exato depende da classe, da disponibilidade e do acesso para carreta e munck.</small><div class="acoes"><a class="btn btn-laranja" href="#comprar">Pedir cotação exata</a></div>`;
+        const novo = v("cond") && v("cond").value === "novo", K = window.BC_CAMBIO, pu = K.container(fic.id, novo);
+        const aviso = `<small>Pré-avaliação indicativa e não vinculante · saída do pátio, sem frete e sem descarga · corrigida diariamente pela cotação oficial do dólar: ${K.dolar()}. O frete e a descarga são calculados pelo Eng. Bruce Flôres na cotação definitiva, conforme o CEP e as condições de acesso da obra.</small>`;
+        if (!pu) { out.innerHTML = `<div class="valor">Valor <span>sob consulta</span></div><ul><li>${q} × ${esc(fic.nome)} ${novo ? "novo (one trip)" : "usado"}</li></ul>${aviso}<div class="acoes"><a class="btn btn-laranja" href="#comprar">Solicitar a cotação definitiva</a></div>`; return; }
+        add(`${q} × ${fic.nome} ${novo ? "novo (one trip)" : "usado vistoriado"}`, pu[0] * q, pu[1] * q);
+        out.innerHTML = `<div class="valor">${brl(lo)} <span>a</span> ${brl(hi)}</div><ul>${itens.map(i => `<li>${i}</li>`).join("")}<li>Frete e descarga: na cotação definitiva</li></ul>${aviso}<div class="acoes"><a class="btn btn-laranja" href="#comprar">Solicitar a cotação definitiva</a></div>`;
         return;
       }
       if (sol === "proj") {
@@ -173,10 +175,10 @@
       if (v("solar").checked) add("Energia solar", P.extras.solar[0], P.extras.solar[1]);
       if (v("piscina").checked) add("Piscina em container", P.extras.piscina[0], P.extras.piscina[1]);
       const dias = Math.round(40 + q * 18), dias2 = Math.round(60 + q * 28);
-      out.innerHTML = `<div class="valor">${brl(lo)} <span>a</span> ${brl(hi)}</div><ul>${itens.map(i => `<li>${i}</li>`).join("")}<li>Área construída: ${n2(area, 1)} m² · útil ≈ ${n2(util, 1)} m²</li><li>Prazo estimado: ${dias} a ${dias2} dias corridos</li></ul><small>Estimativa de referência (projeto exclusivo incluso na execução). Não inclui terreno, taxas de prefeitura e cartório e ligações nas concessionárias. O valor fechado sai da análise do croqui.</small><div class="acoes"><a class="btn btn-laranja" href="#croqui">Enviar meu croqui</a><a class="btn btn-linha" href="#" data-chat="Quero fechar">Quero fechar</a></div>`;
+      out.innerHTML = `<div class="valor">${brl(lo)} <span>a</span> ${brl(hi)}</div><ul>${itens.map(i => `<li>${i}</li>`).join("")}<li>Área construída: ${n2(area, 1)} m² · útil ≈ ${n2(util, 1)} m²</li><li>Prazo estimado: ${dias} a ${dias2} dias corridos</li></ul><small>Pré-avaliação orçamentária indicativa e não vinculante (projeto exclusivo incluso na execução). Não inclui terreno, taxas de prefeitura e cartório e ligações nas concessionárias. O orçamento definitivo é elaborado pessoalmente pelo Eng. Bruce Flôres, após a análise técnica do seu croqui.</small><div class="acoes"><a class="btn btn-laranja" href="#croqui">Enviar meu croqui</a><a class="btn btn-linha" href="#" data-chat="Quero fechar">Quero fechar</a></div>`;
       out.querySelector("[data-chat]").onclick = e => { e.preventDefault(); window.BC_chat && window.BC_chat.perguntar("Quero fechar"); };
     };
-    f.addEventListener("input", calc); f.addEventListener("change", calc); f.onsubmit = e => e.preventDefault(); calc();
+    f.addEventListener("input", calc); f.addEventListener("change", calc); f.onsubmit = e => e.preventDefault(); calc(); if (window.BC_CAMBIO) window.BC_CAMBIO.pronto.then(calc);
   }
 
   /* ---------- dúvidas ---------- */
