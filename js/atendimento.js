@@ -159,7 +159,7 @@
     if (window.BC_AUDIO && window.BC_AUDIO[id]) l.push(window.BC_AUDIO[id]);
     l.push((C.vozBase || "https://cdn.jsdelivr.net/gh/" + REPO + "@main/voz3/") + f,
       "https://fastly.jsdelivr.net/gh/" + REPO + "@main/voz3/" + f,
-      "https://gcore.jsdelivr.net/gh/" + REPO + "@main/voz3/" + f,
+      "https://fastly.jsdelivr.net/gh/" + REPO + "@main/voz3/" + f + "?r=" + Date.now(),
       "https://cdn.jsdelivr.net/gh/" + REPO + "@main/voz3/" + f + "?r=" + Date.now());
     return [...new Set(l)];
   }
