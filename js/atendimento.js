@@ -147,7 +147,8 @@
     ["segue2", "Pode perguntar à vontade. Estou aqui sem pressa nenhuma."],
     ["segue3", "Quer que eu explique mais algum detalhe sobre isso?"]
   ];
-  function acompanhar() { if (P.resp % 2 === 1) { const s = SEGUE[P.seg++ % SEGUE.length]; guardar(); responder(s[1], null, null, s[0]); } }
+  const MENU_CHIP = "Ver todas as perguntas";
+  function acompanhar() { if (P.resp % 2 === 1) { const s = SEGUE[P.seg++ % SEGUE.length]; guardar(); responder(s[1], [MENU_CHIP], null, s[0]); } }
 
   /* ---------- voz da Avrill (respostas em áudio) e microfone ---------- */
   const VOZ = { ligada: true, voz: null, prox: null };
@@ -334,6 +335,7 @@
     txt = (txt || "").trim(); if (!txt) return;
     bolha(txt.replace(/</g, "&lt;"), "eu");
     const t = norm(txt);
+    if (t === norm(MENU_CHIP)) { const o = KB().find(x => x.id === "oi"); return responder(SEGUE[1][1] + " Escolha a sua pergunta:", o.s, null, SEGUE[1][0]); }
     if (t === norm("Continuar a entrevista") && P.ent) { P.ent.pausado = false; P.ent.passo = E.findIndex(x => x.k === "duvidas") + 1; guardar(); return perguntaEntrevista(); }
     if (P.ent && P.ent.conf) {
       if (/^confirmo|quero fechar|^sim/.test(t)) return finalizar(true);
@@ -364,7 +366,7 @@
     if (!corpo.children.length) {
       let h = []; try { h = JSON.parse(sessionStorage.getItem("bc_chat") || "[]"); } catch (e) { }
       if (h.length) { h.forEach(m => { const d = document.createElement("div"); d.className = "msg " + m.q; d.innerHTML = m.h; corpo.appendChild(d); }); hist = h; corpo.scrollTop = corpo.scrollHeight; }
-      else { const bv = document.createElement("div"); bv.className = "boas-vindas"; bv.innerHTML = '<img src="img/avrill-retrato.jpg" alt="Avrill"><div><b>Avrill</b><span>Assistente virtual da Bruce Containers, com a engenharia do Eng. Bruce Flôres. Atendo 24 horas.</span></div>'; corpo.appendChild(bv); const o = KB().find(x => x.id === "oi"); responder(o.r, o.s, null, "oi"); }
+      else { const bv = document.createElement("div"); bv.className = "boas-vindas"; bv.innerHTML = '<img src="img/avrill-retrato.jpg" alt="Avrill"><div><b>Avrill</b><span>Assistente global da Bruce Containers e do Engenheiro Bruce Flôres. Atendo 24 horas.</span></div>'; corpo.appendChild(bv); const o = KB().find(x => x.id === "oi"); responder(o.r, o.s, null, "oi"); }
     }
     setTimeout(() => entrada.focus(), 200);
   }
