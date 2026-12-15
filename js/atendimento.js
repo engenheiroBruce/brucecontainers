@@ -134,10 +134,6 @@
       setTimeout(async () => {
         if (!VOZ.ligada) return setTimeout(ok, 600);
         await falaAtual;
-        if ("speechSynthesis" in window && (speechSynthesis.speaking || speechSynthesis.pending)) {
-          const t0 = Date.now();
-          await new Promise(r => { const iv = setInterval(() => { if ((!speechSynthesis.speaking && !speechSynthesis.pending) || Date.now() - t0 > 240000) { clearInterval(iv); r(); } }, 250); });
-        }
         setTimeout(ok, 700);
       }, 150);
     });
@@ -153,52 +149,50 @@
   /* ---------- voz da Avrill (respostas em áudio) e microfone ---------- */
   const VOZ = { ligada: true, voz: null, prox: null };
   try { if (localStorage.getItem("bc_voz") === "0") VOZ.ligada = false; } catch (e) { }
-  function escolherVoz() {
-    if (!("speechSynthesis" in window)) return;
-    const vs = speechSynthesis.getVoices().filter(v => /^pt(-|_)?BR/i.test(v.lang) || /portugu[eê]s do brasil/i.test(v.name));
-    const pref = [/thalita.*(natural|online)/i, /francisca.*(natural|online)/i, /(natural|online|neural).*(thalita|francisca|leila|yara|brenda|elza|manuela|giovanna|leticia)/i, /thalita/i, /francisca/i, /luciana/i, /google portugu[eê]s do brasil/i, /vit[oó]ria/i, /maria/i, /female|feminina|mulher/i];
-    VOZ.voz = null; for (const p of pref) { const v = vs.find(x => p.test(x.name)); if (v) { VOZ.voz = v; break; } }
-    if (!VOZ.voz) VOZ.voz = vs.find(v => !/daniel|ricardo|antonio|ant[oô]nio|male/i.test(v.name)) || vs[0] || null;
-  }
-  if ("speechSynthesis" in window) { escolherVoz(); speechSynthesis.onvoiceschanged = escolherVoz; }
+  /* GUARDIÃO DA VOZ: a Avrill fala SOMENTE com as gravações oficiais (voz Clara).
+     Nunca usa a voz do aparelho. Se um servidor falhar, tenta os espelhos; se todos falharem, fica em silêncio (o texto continua na tela). */
   const AUD = new Audio(); AUD.preload = "auto";
-  function pararVoz() { try { AUD.pause(); } catch (e) { } if ("speechSynthesis" in window) speechSynthesis.cancel(); document.querySelectorAll(".msg.falando").forEach(x => x.classList.remove("falando")); }
-  const audioDe = id => (window.BC_AUDIO && window.BC_AUDIO[id]) || ((C.vozBase || "audio/") + id + ".mp3");
-  const vozNatural = () => VOZ.voz && /natural|online|neural|premium|enhanced/i.test(VOZ.voz.name);
-  let falaAtual = Promise.resolve();
-  // toca a fala e só libera a próxima mensagem quando o áudio termina de verdade
-  function tocar(arq, el) {
+  function pararVoz() { vez++; const f = fimAtual; fimAtual = null; try { AUD.pause(); } catch (e) { } if (f) f(); try { AUD.removeAttribute("src"); AUD.load(); } catch (e) { } try { if ("speechSynthesis" in window) speechSynthesis.cancel(); } catch (e) { } document.querySelectorAll(".msg.falando").forEach(x => x.classList.remove("falando")); }
+  const REPO = "Brucecps/brucecontainers";
+  function fontes(id) {
+    const f = id + ".mp3", l = [];
+    if (window.BC_AUDIO && window.BC_AUDIO[id]) l.push(window.BC_AUDIO[id]);
+    l.push((C.vozBase || "https://cdn.jsdelivr.net/gh/" + REPO + "@main/voz3/") + f,
+      "https://fastly.jsdelivr.net/gh/" + REPO + "@main/voz3/" + f,
+      "https://gcore.jsdelivr.net/gh/" + REPO + "@main/voz3/" + f,
+      "https://cdn.jsdelivr.net/gh/" + REPO + "@main/voz3/" + f + "?r=" + Date.now());
+    return [...new Set(l)];
+  }
+  let falaAtual = Promise.resolve(), vez = 0, fimAtual = null;
+  // toca a gravação e só libera a próxima mensagem quando o áudio termina de verdade
+  function tocar(id, el) {
+    const minha = ++vez, lista = fontes(id);
     falaAtual = new Promise(ok => {
-      let feito = false, lim;
-      const fim = () => { if (feito) return; feito = true; clearTimeout(lim); if (el) el.classList.remove("falando"); ok(); };
-      const errAnt = AUD.onerror;
-      AUD.onerror = e => { fim(); if (errAnt) errAnt(e); };
-      AUD.onended = fim; AUD.onpause = () => { if (!AUD.ended && AUD.currentTime > 0) fim(); };
-      AUD.onloadedmetadata = () => { clearTimeout(lim); lim = setTimeout(fim, ((isFinite(AUD.duration) ? AUD.duration : 120) + 6) * 1000); };
-      lim = setTimeout(fim, 30000);
-      AUD.src = arq; if (el) el.classList.add("falando");
-      const pr = AUD.play(); if (pr && pr.catch) pr.catch(() => fim());
+      let feito = false, lim, i = 0, comecou = false;
+      const fim = () => { if (feito) return; feito = true; clearTimeout(lim); if (el) el.classList.remove("falando"); if (vez === minha) { AUD.onerror = AUD.onended = AUD.onpause = AUD.onloadedmetadata = AUD.onplaying = null; } ok(); };
+      let tent = 0;
+      const proxima = () => {
+        if (feito || vez !== minha) return fim();
+        if (i >= lista.length) return fim();               // todas as fontes falharam: silêncio, nunca voz robótica
+        const url = lista[i++], t = ++tent; comecou = false; clearTimeout(lim);
+        const atual = () => vez === minha && !feito && t === tent;
+        const falhou = () => { if (atual()) proxima(); };   // cada tentativa só pode falhar uma vez
+        lim = setTimeout(() => { if (atual() && !comecou) proxima(); }, 12000); // servidor lento: troca de espelho
+        AUD.onerror = falhou;
+        AUD.onended = () => { if (atual()) fim(); };
+        AUD.onpause = () => { if (atual() && !AUD.ended && AUD.currentTime > 0 && comecou) fim(); };
+        AUD.onplaying = () => { if (atual()) comecou = true; };
+        AUD.onloadedmetadata = () => { if (!atual()) return; clearTimeout(lim); lim = setTimeout(() => { if (atual()) fim(); }, ((isFinite(AUD.duration) ? AUD.duration : 120) + 8) * 1000); };
+        AUD.src = url; if (el) el.classList.add("falando");
+        const pr = AUD.play(); if (pr && pr.catch) pr.catch(err => { if (!atual()) return; if (err && err.name === "NotAllowedError") fim(); else falhou(); });
+      };
+      fimAtual = fim; proxima();
     });
     return falaAtual;
   }
   function falar(html, el, id) {
     if (!VOZ.ligada) return; pararVoz();
-    if (id && !/^extra/.test(id)) { AUD.onerror = () => { AUD.onerror = null; sintetizar(html, el); }; return tocar(audioDe(id), el); }
-    if (vozNatural()) return sintetizar(html, el);
-    AUD.onerror = null; tocar(audioDe("generico"), el);
-  }
-  function sintetizar(html, bolhaEl) {
-    if (!("speechSynthesis" in window)) return;
-    let t = html.replace(/<br\s*\/?>/gi, ". ").replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/[•·]/g, ", ").replace(/R\$\s?/g, "R$ ")
-      .replace(/\bEng\./g, "engenheiro").replace(/\bNBR\b/g, "N B R").replace(/\bART\b/g, "A R T").replace(/\bm²/g, " metros quadrados").replace(/\bm³/g, " metros cúbicos").replace(/(\d),(\d)/g, "$1 vírgula $2").replace(/\s+/g, " ").trim();
-    const partes = t.match(/[^.!?;:]+[.!?;:]*/g) || [t];
-    partes.forEach((p, i) => {
-      const u = new SpeechSynthesisUtterance(p.trim()); u.lang = "pt-BR"; if (VOZ.voz) u.voice = VOZ.voz;
-      u.rate = 0.93; u.pitch = 1.04; u.volume = 1;
-      if (bolhaEl && i === 0) u.onstart = () => bolhaEl.classList.add("falando");
-      if (bolhaEl && i === partes.length - 1) u.onend = () => bolhaEl.classList.remove("falando");
-      speechSynthesis.speak(u);
-    });
+    return tocar(id || "generico", el);
   }
   const btVoz = document.getElementById("chat-voz");
   if (btVoz) {
