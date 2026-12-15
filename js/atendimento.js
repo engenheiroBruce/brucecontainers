@@ -5,7 +5,12 @@
   const norm = t => (t || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9\s'.,-]/g, " ").replace(/\s+/g, " ").trim();
   const fmt = n => n.toLocaleString("pt-BR", { maximumFractionDigits: 1 });
   const brl = n => "R$ " + Math.round(n).toLocaleString("pt-BR");
-  const preencher = s => s.replace(/\{wa\}/g, C.whatsappExibicao).replace(/\{email\}/g, C.email);
+  const K = () => window.BC_CAMBIO;
+  const preencher = s => s.replace(/\{wa\}/g, C.whatsappExibicao).replace(/\{email\}/g, C.email)
+    .replace(/\{cu:(\w+)\}/g, (_, id) => "<b>" + K().faixa(K().container(id, false)) + "</b>")
+    .replace(/\{cn:(\w+)\}/g, (_, id) => "<b>" + K().faixa(K().container(id, true)) + "</b>")
+    .replace(/\{m2:(\w+)\}/g, (_, p) => { const r = C.precos.execucaoM2[p]; return r ? "<b>" + brl(r[0]) + " a " + brl(r[1]) + " por m²</b>" : ""; })
+    .replace(/\{dolar\}/g, () => "<b>" + K().dolar() + "</b>");
 
   function lev(a, b) {
     if (Math.abs(a.length - b.length) > 1) return 9;
@@ -43,7 +48,7 @@
       const f = D.fichas.find(x => x.id === p + (hc ? "HC" : "DC")) || D.fichas.find(x => x.id === p + "DC");
       const ext = n * f.areaExt, util = n * f.util.area;
       const pr = C.precos.execucaoM2;
-      return `Cálculo para <b>${n} × ${f.nome}</b>:<br>• Área construída (externa): <b>${fmt(ext)} m²</b><br>• Área interna bruta: ${fmt(n * f.areaInt)} m²<br>• Área útil acabada (padrão Bruce Containers): <b>≈ ${fmt(util)} m²</b>, pé-direito livre ≈ ${f.util.pd.toFixed(2).replace(".", ",")} m<br>• Estimativa de execução completa: <b>${brl(ext * pr.essencial[0])} a ${brl(ext * pr.premium[1])}</b> (do essencial ao premium, sem terreno, fundação e taxas).<br>Unindo módulos lado a lado, a área cresce sem perder largura útil: o vão central integrado fica com até ~4,8 m. Para o valor fechado, me mande o croqui.`;
+      return `Cálculo para <b>${n} × ${f.nome}</b>:<br>• Área construída (externa): <b>${fmt(ext)} m²</b><br>• Área interna bruta: ${fmt(n * f.areaInt)} m²<br>• Área útil acabada (padrão Bruce Containers): <b>≈ ${fmt(util)} m²</b>, pé-direito livre ≈ ${f.util.pd.toFixed(2).replace(".", ",")} m<br>• Pré-avaliação indicativa de execução completa: <b>${brl(ext * pr.essencial[0])} a ${brl(ext * pr.premium[1])}</b> (do essencial ao premium, sem terreno, fundação e taxas).<br>Unindo módulos lado a lado, a área cresce sem perder largura útil: o vão central integrado fica com até ~4,8 m. O valor definitivo é apresentado no Orçamento Analítico do Eng. Bruce Flôres, após a análise técnica do seu croqui.`;
     }
     m = t.match(/calha.*?(\d+[.,]?\d*)\s*m2|(\d+[.,]?\d*)\s*m2.*calha/);
     if (m) {
@@ -53,6 +58,21 @@
     return null;
   }
 
+
+  /* ---------- referência do dia para um container específico ---------- */
+  function precoContainer(texto) {
+    const t = norm(texto);
+    if (!/(quanto custa|quanto sai|quanto fica|quanto e|quanto esta|preco|valor|custa|cotacao)/.test(t)) return null;
+    if (/(casa|obra|construir|construcao|m2|metro|execu|projeto|reforma|frete|entrega|aluguel|alugar|locacao)/.test(t)) return null;
+    const m = t.match(/\b(10|20|40)\s*(?:pes|')?/); if (!m || !/(container|conteiner|pes|hc|high|dry|reefer|open|'|dc|ot|rf)/.test(t)) return null;
+    const tipo = /reefer|refriger|rf\b/.test(t) ? "RF" : /open|ot\b/.test(t) ? "OT" : /hc|high|alto/.test(t) ? "HC" : "DC";
+    let id = m[1] + tipo; if (id === "40RF" || id === "10HC") id = id === "10HC" ? "10DC" : "40RF";
+    const f = D.fichas.find(x => x.id === id) || D.fichas.find(x => x.id === m[1] + "DC"); if (!f) return null;
+    const q = (t.match(/^(?:quero\s+|preciso\s+de\s+|sao\s+)?(\d{1,2})\s*(?:x\s*)?(?:containers?|conteiners?|unidades?|modulos?|de\b)/) || [])[1] | 0;
+    const K = window.BC_CAMBIO, u = K.container(f.id, false), nv = K.container(f.id, true);
+    const tot = q > 1 ? `<br>Para <b>${q} unidades</b>: usados ${u ? "<b>" + K.faixa([u[0] * q, u[1] * q]) + "</b>" : "sob consulta"}${nv ? "; novos <b>" + K.faixa([nv[0] * q, nv[1] * q]) + "</b>" : ""}.` : "";
+    return `Com imenso prazer. Esta é a referência de hoje para o <b>${f.nome}</b>:<br>• Usado, com vistoria técnica (classes A/B): {cu:${f.id}}<br>• Novo (one trip): {cn:${f.id}}${tot}<br>Valores de saída do pátio, sem frete e sem descarga. Como os containers são negociados em dólar no mercado internacional, estas referências acompanham diariamente a cotação oficial: hoje, {dolar}.<br><i>Pré-avaliação indicativa e não vinculante. A cotação definitiva, com classe, disponibilidade, nota fiscal, frete e descarga, é emitida pessoalmente pelo Eng. Bruce Flôres.</i>`;
+  }
 
   /* ---------- viabilidade de aprovação por município ---------- */
   const NAO_CIDADE = /^(prefeitura|minha cidade|meu terreno|terreno|condominio|container|conteiner|casa|lote|zona rural|area rural|sitio|chacara|projeto|obra|sp|sao paulo estado|brasil|cidade)$/;
@@ -155,7 +175,7 @@
   function pararVoz() { vez++; const f = fimAtual; fimAtual = null; try { AUD.pause(); } catch (e) { } if (f) f(); try { AUD.removeAttribute("src"); AUD.load(); } catch (e) { } try { if ("speechSynthesis" in window) speechSynthesis.cancel(); } catch (e) { } document.querySelectorAll(".msg.falando").forEach(x => x.classList.remove("falando")); }
   const REPO = "Brucecps/brucecontainers";
   // fala regravada = arquivo com NOME NOVO (nunca sobrescrever um áudio publicado: navegadores e servidores guardam o antigo)
-  const ARQ_VOZ = { oi: "oi2" };
+  const ARQ_VOZ = { oi: "oi2", preco: "preco2", venda: "venda2" };
   function fontes(id) {
     const f = (ARQ_VOZ[id] || id) + ".mp3", l = [];
     if (window.BC_AUDIO && window.BC_AUDIO[id]) l.push(window.BC_AUDIO[id]);
@@ -310,6 +330,8 @@
 
   /* ---------- resposta a uma dúvida ---------- */
   function responderDuvida(txt) {
+    const pc = precoContainer(txt);
+    if (pc) { P.resp++; guardar(); return responder(pc, ["Container novo (one trip) ou usado: qual escolher?", "Como funciona o frete e o içamento até o terreno?", "Por que o preço varia com o dólar?"], "comprar", "valor_container"); }
     const calc = calcular(txt);
     if (calc) { P.resp++; guardar(); return responder(calc, ["Ver ficha técnica dos containers"], null, "calc"); }
     const mun = municipio(txt);
