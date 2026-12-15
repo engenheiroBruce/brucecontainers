@@ -287,7 +287,7 @@
     au.volume = C.volumeMusica;
     let tocando = false;
     // só a música escolhida pelo Eng. Bruce: nenhuma outra trilha toca no site
-    const MUSICA_PADRAO = "https://cdn.jsdelivr.net/gh/Brucecps/brucecontainers@main/musica/life-is-extended-remix.mp3";
+    const MUSICA_PADRAO = "https://cdn.jsdelivr.net/gh/Brucecps/brucecontainers@main/musica/freaky-tales.mp3";
     if (!arquivo) arquivo = MUSICA_PADRAO;
     document.querySelectorAll("audio").forEach(x => { if (x !== au) { x.pause(); x.removeAttribute("src"); } });
     function ligar() {
