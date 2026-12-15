@@ -210,7 +210,7 @@
     lin("Pé-direito livre", "≈ 2,60 m"); if (o.deck) lin("Deck", "≈ " + n2((r.m.Lm - .2) * 3.2, 1) + " m²");
     lin("Fachada", o.corNome + (o.ripado ? " + ripado em madeira" : "")); lin("Vedação interna", "Drywall + lã mineral 50 mm");
     lin("Cobertura", o.cobertura ? "Independente termoacústica" : "Teto do container tratado");
-    lin("Estimativa de execução", brl(o.est[0]) + " a " + brl(o.est[1]));
+    lin("Pré-avaliação indicativa", brl(o.est[0]) + " a " + brl(o.est[1]));
     ly += mm(6); g.fillStyle = "#0D192A"; g.fillRect(cxr, ly, cwr, mm(12)); g.fillStyle = "#fff"; g.font = F("700", 5.6); g.fillText("NO PROJETO EXCLUSIVO VOCÊ RECEBE", cxr + mm(5), ly + mm(8.2)); ly += mm(21);
     ["Plantas humanizadas, cortes e fachadas", "Maquete 3D interativa para passear pela casa", "Filme de apresentação e imagens fotorrealistas", "Projeto legal para a prefeitura e executivo", "Quantitativos e orçamento otimizado", "ART e responsabilidade técnica do engenheiro"].forEach(t => { g.fillStyle = "#F28A1E"; g.fillRect(cxr + mm(6), ly - mm(3), mm(2.6), mm(2.6)); g.fillStyle = "#0E1828"; g.font = F("500", 4.8, "Barlow, Arial, sans-serif"); g.fillText(t, cxr + mm(12), ly); ly += mm(8.4); });
     // notas
