@@ -154,8 +154,10 @@
   const AUD = new Audio(); AUD.preload = "auto";
   function pararVoz() { vez++; const f = fimAtual; fimAtual = null; try { AUD.pause(); } catch (e) { } if (f) f(); try { AUD.removeAttribute("src"); AUD.load(); } catch (e) { } try { if ("speechSynthesis" in window) speechSynthesis.cancel(); } catch (e) { } document.querySelectorAll(".msg.falando").forEach(x => x.classList.remove("falando")); }
   const REPO = "Brucecps/brucecontainers";
+  // fala regravada = arquivo com NOME NOVO (nunca sobrescrever um áudio publicado: navegadores e servidores guardam o antigo)
+  const ARQ_VOZ = { oi: "oi2" };
   function fontes(id) {
-    const f = id + ".mp3", l = [];
+    const f = (ARQ_VOZ[id] || id) + ".mp3", l = [];
     if (window.BC_AUDIO && window.BC_AUDIO[id]) l.push(window.BC_AUDIO[id]);
     l.push((C.vozBase || "https://cdn.jsdelivr.net/gh/" + REPO + "@main/voz3/") + f,
       "https://fastly.jsdelivr.net/gh/" + REPO + "@main/voz3/" + f,
