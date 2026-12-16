@@ -257,7 +257,8 @@
     return F0.c;
   }
   const jpg = c => c.toDataURL("image/jpeg", .9);
-  function pdf(canvases) { const { jsPDF } = window.jspdf; const d = new jsPDF({ orientation: "landscape", unit: "mm", format: "a3", compress: true }); d.setProperties({ title: "Anteprojeto conceitual · Bruce Containers", author: "Eng. Bruce Flôres · Bruce Containers", creator: "Bruce Containers", subject: "Anteprojeto conceitual" }); canvases.forEach((c, i) => { if (i) d.addPage("a3", "landscape"); d.addImage(jpg(c), "JPEG", 0, 0, 420, 297, undefined, "FAST"); }); return d.output("blob"); }
+  function pdf(canvases) { const { jsPDF } = window.jspdf; const d = new jsPDF({ orientation: "landscape", unit: "mm", format: "a3", compress: true }); d.setProperties({ title: "Anteprojeto conceitual · Bruce Containers", author: "Eng. Bruce Flôres · Bruce Containers", creator: "Bruce Containers", subject: "Anteprojeto conceitual" }); canvases.forEach((c, i) => { if (i) d.addPage("a3", "landscape"); d.addImage(jpg(c), "JPEG", 0, 0, 420, 297, undefined, "FAST"); }); return limparPdf(d); }
+  function limparPdf(d) { const u = new Uint8Array(d.output("arraybuffer")), de = "(jsPDF " + (window.jspdf.jsPDF.version || "") + ")", para = "(" + ("BC Projetos" + " ".repeat(40)).slice(0, de.length - 2) + ")", A = [...de].map(c => c.charCodeAt(0)), B = [...para].map(c => c.charCodeAt(0)); for (let i = 0; i <= u.length - A.length; i++) { let ok = true; for (let j = 0; j < A.length; j++) if (u[i + j] !== A[j]) { ok = false; break; } if (ok) { u.set(B, i); i += A.length - 1; } } return new Blob([u], { type: "application/pdf" }); }
   const b64 = blob => new Promise(r => { const f = new FileReader(); f.onload = () => r(String(f.result).split(",")[1]); f.readAsDataURL(blob); });
 
   /* ================= ENVIO ================= */
