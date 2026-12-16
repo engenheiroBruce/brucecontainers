@@ -50,6 +50,11 @@ window.BC_CONFIG = {
      Com ele ligado, o atendimento responde qualquer pergunta fora da base técnica.
      Deixe "" para usar só a base técnica própria do site. */
   cerebroURL: "",
+
+  /* ---------- ESBOÇO DO MEU PROJETO (envio por e-mail com anexos) ----------
+     Endereço do módulo de envio (Worker). Vazio = ficha e levantamento chegam pelo formulário
+     do site e o cliente baixa o anteprojeto na tela. */
+  esbocoEnvio: "",
   vozBase: "https://cdn.jsdelivr.net/gh/Brucecps/brucecontainers@main/voz4/", // falas da Avrill
 
   /* ---------- PRÉ-AVALIAÇÃO ORÇAMENTÁRIA INDICATIVA (R$) ----------
