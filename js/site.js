@@ -155,7 +155,7 @@
       const add = (nome, a, b) => { lo += a; hi += b; itens.push(`${nome}: ${brl(a)} – ${brl(b)}`); };
       if (sol === "cont") {
         const novo = v("cond") && v("cond").value === "novo", K = window.BC_CAMBIO, pu = K.container(fic.id, novo);
-        const aviso = `<small>Pré-avaliação indicativa e não vinculante · saída do pátio, sem frete e sem descarga · corrigida diariamente pela cotação oficial do dólar: ${K.dolar()}. O frete e a descarga são calculados pelo Eng. Bruce Flôres na cotação definitiva, conforme o CEP e as condições de acesso da obra.</small>`;
+        const aviso = `<small>Pré-avaliação indicativa e não vinculante · saída do pátio, sem frete e sem descarga · indexada diariamente à cotação oficial do dólar (${K.dolar()}) por fator cambial variável, travado na banda técnica de ±15%. O frete e a descarga são calculados pelo Eng. Bruce Flôres na cotação definitiva, conforme o CEP e as condições de acesso da obra.</small>`;
         if (!pu) { out.innerHTML = `<div class="valor">Valor <span>sob consulta</span></div><ul><li>${q} × ${esc(fic.nome)} ${novo ? "novo (one trip)" : "usado"}</li></ul>${aviso}<div class="acoes"><a class="btn btn-laranja" href="#comprar">Solicitar a cotação definitiva</a></div>`; return; }
         add(`${q} × ${fic.nome} ${novo ? "novo (one trip)" : "usado vistoriado"}`, pu[0] * q, pu[1] * q);
         out.innerHTML = `<div class="valor">${brl(lo)} <span>a</span> ${brl(hi)}</div><ul>${itens.map(i => `<li>${i}</li>`).join("")}<li>Frete e descarga: na cotação definitiva</li></ul>${aviso}<div class="acoes"><a class="btn btn-laranja" href="#comprar">Solicitar a cotação definitiva</a></div>`;
