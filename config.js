@@ -60,17 +60,18 @@ window.BC_CONFIG = {
   /* ---------- PRÉ-AVALIAÇÃO ORÇAMENTÁRIA INDICATIVA (R$) ----------
      Referências não vinculantes. O orçamento definitivo é sempre do Eng. Bruce Flôres.
      Containers: valores em reais fixados na PTAX-base abaixo; o site corrige todo dia
-     pela PTAX do Banco Central (fator = PTAX do dia ÷ PTAX-base). */
+     pela PTAX do Banco Central (fator cambial = PTAX do dia ÷ PTAX-base), com o fator
+     limitado à banda de precificação de ±15% (mín. 0,85 · máx. 1,15). */
   precos: {
-    cambio: { base: 5.7868, data: "15/12/2026" },   // PTAX de venda (BCB) da data em que os valores foram fixados
+    cambio: { base: 5.7868, data: "15/12/2026", banda: 0.15 },   // PTAX de venda (BCB) vigente na fixação dos valores (16/12/2026) · banda = variação máxima do fator cambial (±15%)
     execucaoM2: { essencial: [1300, 1700], conforto: [1700, 2300], premium: [2300, 3000] },
     container: {           // usado com vistoria técnica (classes A/B), saída do pátio, sem frete
-      "10DC": [5200, 6400], "20DC": [7000, 8400], "20HC": [7800, 9200],
-      "40DC": [8400, 9800], "40HC": [9000, 10400], "20RF": [11500, 15000],
-      "40RF": [16500, 23000], "20OT": [9800, 12500], "40OT": [13500, 17500]
+      "10DC": [5700, 7100], "20DC": [7700, 9300], "20HC": [8600, 10150],
+      "40DC": [9250, 10850], "40HC": [9900, 11500], "20RF": [12650, 16600],
+      "40RF": [18150, 25450], "20OT": [10800, 13800], "40OT": [14850, 19350]
     },
     containerNovo: {       // novo (one trip), saída do pátio, sem frete — modelos sem valor = sob consulta
-      "20DC": [15000, 17500], "20HC": [16500, 19000], "40DC": [19500, 23000], "40HC": [22000, 25500]
+      "20DC": [16500, 19350], "20HC": [18150, 21000], "40DC": [21450, 25450], "40HC": [24200, 28200]
     },
     projeto: null,         // ex.: { estudo: 0, anteprojeto: 0, legal: 0, executivo: 0 } — null = "sob consulta"
     extras: { deck: [600, 900], pergolado: [650, 1000], cobertura: [350, 560], solar: [15000, 24000], piscina: [36000, 60000], fundacao: [3200, 8000] }
@@ -103,11 +104,14 @@ window.BC_CONFIG = {
     return st;
   })();
   const arred = v => Math.round(v / 50) * 50;
+  const banda = (P.cambio && P.cambio.banda) || 0.15;
+  const fator = () => Math.min(1 + banda, Math.max(1 - banda, st.valor / base));   // fator cambial travado na banda de ±15%
   const brl = n => "R$ " + Math.round(n).toLocaleString("pt-BR");
   window.BC_CAMBIO = {
     estado: st, pronto,
-    fator: () => st.valor / base,
-    container(id, novo) { const t = (novo ? P.containerNovo : P.container) || {}, r = t[id]; if (!r) return null; const f = st.valor / base; return [arred(r[0] * f), arred(r[1] * f)]; },
+    fator, banda,
+    get ptax() { return st.valor; },
+    container(id, novo) { const t = (novo ? P.containerNovo : P.container) || {}, r = t[id]; if (!r) return null; const f = fator(); return [arred(r[0] * f), arred(r[1] * f)]; },
     faixa(r) { return r ? brl(r[0]) + " a " + brl(r[1]) : "sob consulta"; },
     dolar() { return "R$ " + st.valor.toFixed(4).replace(".", ",") + " (" + st.fonte + ", " + st.data + ")"; }
   };
