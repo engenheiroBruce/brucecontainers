@@ -109,9 +109,9 @@
   const FECHAR_CHIP = "Quero iniciar meu projeto";
   const AJUSTE = {
     oi: { r: "Olá! Sou a <b>Avrill</b>, assistente global da <b>Bruce Containers</b> e assistente global pessoal do Engenheiro Bruce Flôres, filho do patriarca, o Engenheiro Elbio Flores, o grande herói que iniciou essa trajetória maravilhosa no vasto campo das engenharias. Trabalhamos fidedignamente com engenharia disruptiva de ponta e complacente à proveniência de todas as atualizações necessárias, afinco. Fique à vontade e sem pressa nenhuma: pode me perguntar sobre como iniciar meu projeto e como posso ter uma ideia de começar o meu projeto. Eu irei te ajudar em todas as etapas detalhadamente, com muita atenção e respeito exímio. Você também pode me perguntar sobre preço, prazo, prefeitura, normas, estrutura, fundação, conforto térmico, transporte ou financiamento. Eu respondo uma pergunta de cada vez, com calma. Por onde você gostaria de começar? Tenha um lindo dia na presença de Jesus, o Deus Todo-Poderoso, Criador dos Céus e da Terra. Ahhh! E não se esqueça: sem Jesus, nada feito! Definitivamente.", s: ["Como iniciar meu projeto?", "Como ter uma ideia para começar meu projeto?", "Quanto custa uma casa container por m²?", "O que está incluso no preço?", "Container compensa mais que alvenaria?", "Quero comprar um container: quais vocês vendem?", "Container novo (one trip) ou usado: qual escolher?", "Como funciona o frete e o içamento até o terreno?", "20 ou 40 pés, Dry ou High Cube: qual usar?", "Precisa aprovar na prefeitura?", "Container esquenta? Como fica o conforto térmico?", "Qual fundação o container precisa?", "Container enferruja com o tempo?", "Quanto tempo leva a obra?", "Dá para financiar ou parcelar?", "O que vem no Projeto Gold?"] },
-    contato: { r: "Com todo prazer. Para qualquer dúvida, eu estou aqui 24 horas, com a engenharia do Eng. Bruce Flôres. Se preferir e-mail, escreva para <b>{email}</b>, de preferência já com o seu croqui: o Eng. Bruce responde pessoalmente. O contato direto com ele acontece na etapa do contrato, depois que todas as suas dúvidas estiverem esclarecidas.", s: ["Como funciona o projeto pelo croqui?", "Quanto custa uma casa container?"] },
-    fechar: { r: "Que alegria saber do seu interesse! Antes do fechamento, eu esclareço com calma todas as suas dúvidas e preparo com você as informações do seu projeto. Quando estiver tudo claro, seguimos para a etapa do contrato.", s: ["Quero iniciar meu projeto", "O que vem no projeto?"] },
-    robo: { r: "Eu sou a <b>Avrill</b>, assistente virtual 24h da Bruce Containers, com a engenharia do Eng. Bruce Flôres. O meu trabalho é esclarecer com calma todas as suas dúvidas técnicas, de preço, prazo e documentação, e acompanhar você em cada etapa até o seu projeto estar pronto para o contrato.", s: ["Quanto custa uma casa container?", "Como funciona o projeto pelo croqui?"] }
+    contato: { r: "Com todo o prazer. Para qualquer dúvida, estou aqui 24 horas, com a engenharia do Eng. Bruce Flôres. Se preferir e-mail, escreva para <b>{email}</b>, de preferência já com o seu croqui: o Eng. Bruce responde pessoalmente. O contato direto com ele acontece na etapa do contrato, depois que todas as suas dúvidas estiverem esclarecidas.", s: ["Como funciona o projeto pelo croqui?", "Quanto custa uma casa container?"] },
+    fechar: { r: "Que alegria imensa saber do seu interesse! Antes do fechamento, eu esclareço com toda a calma as suas dúvidas e preparo com você as informações do seu projeto. Quando tudo estiver claro, seguiremos com elegância para a etapa do contrato.", s: ["Quero iniciar meu projeto", "O que vem no projeto?"] },
+    robo: { r: "Com muito prazer, eu me apresento: sou a <b>Avrill</b>, assistente global da Bruce Containers e do Eng. Bruce Flôres, à sua disposição 24 horas. O meu trabalho é esclarecer com calma todas as suas dúvidas técnicas, de preço, prazo e documentação, e acompanhar você em cada etapa, até o seu projeto estar pronto para o contrato.", s: ["Quanto custa uma casa container?", "Como funciona o projeto pelo croqui?"] }
   };
   KB().forEach(e => {
     if (AJUSTE[e.id]) Object.assign(e, AJUSTE[e.id]);
@@ -159,9 +159,9 @@
     });
   }
   const SEGUE = [
-    ["segue1", "Ficou claro? Se quiser, eu detalho qualquer ponto com calma."],
-    ["segue2", "Pode perguntar à vontade. Estou aqui sem pressa nenhuma."],
-    ["segue3", "Quer que eu explique mais algum detalhe sobre isso?"]
+    ["segue1", "Ficou claro? Se desejar, terei o prazer de detalhar qualquer ponto, com toda a calma."],
+    ["segue2", "Fique à vontade para perguntar o que quiser. Estou aqui inteiramente à sua disposição, sem pressa alguma."],
+    ["segue3", "Deseja que eu explique mais algum detalhe sobre isso? Será um prazer."]
   ];
   const MENU_CHIP = "Ver todas as perguntas";
   function acompanhar() { if (P.resp % 2 === 1) { const s = SEGUE[P.seg++ % SEGUE.length]; guardar(); responder(s[1], [MENU_CHIP], null, s[0]); } }
@@ -179,10 +179,10 @@
   function fontes(id) {
     const f = (ARQ_VOZ[id] || id) + ".mp3", l = [];
     if (window.BC_AUDIO && window.BC_AUDIO[id]) l.push(window.BC_AUDIO[id]);
-    l.push((C.vozBase || "https://cdn.jsdelivr.net/gh/" + REPO + "@main/voz3/") + f,
-      "https://fastly.jsdelivr.net/gh/" + REPO + "@main/voz3/" + f,
-      "https://fastly.jsdelivr.net/gh/" + REPO + "@main/voz3/" + f + "?r=" + Date.now(),
-      "https://cdn.jsdelivr.net/gh/" + REPO + "@main/voz3/" + f + "?r=" + Date.now());
+    l.push((C.vozBase || "https://cdn.jsdelivr.net/gh/" + REPO + "@main/voz4/") + f,
+      "https://fastly.jsdelivr.net/gh/" + REPO + "@main/voz4/" + f,
+      "https://fastly.jsdelivr.net/gh/" + REPO + "@main/voz4/" + f + "?r=" + Date.now(),
+      "https://cdn.jsdelivr.net/gh/" + REPO + "@main/voz4/" + f + "?r=" + Date.now());
     return [...new Set(l)];
   }
   let falaAtual = Promise.resolve(), vez = 0, fimAtual = null;
@@ -253,27 +253,27 @@
   /* ---------- entrevista do projeto (filtro para o contato pessoal) ---------- */
   const MIN_DUVIDAS = 3;
   const E = [
-    { k: "solucao", id: "e1", q: "Com calma, vamos lá. <b>Etapa 1 de 12</b> — Qual destas soluções você deseja contratar?", o: ["Projeto exclusivo customizado", "Projeto + execução da obra", "Ainda estou avaliando"], ok: t => /projeto|execu|obra/.test(t) && !/avaliand/.test(t), nao: "avaliando" },
-    { k: "uso", id: "e2", q: "<b>Etapa 2 de 12</b> — Qual será o uso principal do seu projeto?", o: ["Moradia", "Casa de campo ou lazer", "Kitnets para renda", "Comércio ou escritório", "Outro uso"] },
-    { k: "cidade", id: "e3", q: "<b>Etapa 3 de 12</b> — Em qual <b>cidade e estado</b> será a obra? Pode digitar com calma." },
-    { k: "terreno", id: "e4", q: "<b>Etapa 4 de 12</b> — Sobre o terreno: ele já é seu e está com a documentação (escritura ou matrícula) em ordem?", o: ["Sim, terreno próprio e documentado", "Estou comprando, em negociação", "Ainda não tenho terreno"], ok: t => /\bsim\b|proprio|documentad|escritura|matricula|ja tenho|ja e meu/.test(t) && !/\bnao\b|negocia|compran|financiand/.test(t), nao: "terreno" },
-    { k: "lote", id: "e5", q: "<b>Etapa 5 de 12</b> — Me conta as medidas aproximadas do terreno (frente × fundo) e se é lote de rua, condomínio ou área rural." },
-    { k: "croqui", id: "e6", q: "<b>Etapa 6 de 12</b> — Você já tem um croqui, um desenho à mão ou referências do que deseja?", o: ["Sim, já tenho o croqui", "Tenho fotos e referências", "Ainda não tenho nada"], ok: t => !/ainda nao|nada/.test(t), nao: "croqui" },
-    { k: "prazo", id: "e7", q: "<b>Etapa 7 de 12</b> — Para quando você pretende iniciar o projeto?", o: ["Imediatamente", "Em até 30 dias", "Em até 90 dias", "Mais de 90 dias"], ok: t => !/mais de|ano que vem|nao sei|sem pressa/.test(t), nao: "prazo" },
-    { k: "investimento", id: "e8", q: "<b>Etapa 8 de 12</b> — O investimento para o projeto e para a obra já está definido e reservado?", o: ["Sim, o investimento está reservado", "Preciso saber o valor antes", "Depende de financiamento ainda não aprovado"], ok: t => /\bsim\b|reservad|definid|tenho o valor|a vista/.test(t) && !/\bnao\b|preciso saber|depende|financiamento/.test(t), nao: "investimento" },
-    { k: "decisor", id: "e9", q: "<b>Etapa 9 de 12</b> — A decisão de contratar é sua, ou já está alinhada com quem decide junto com você?", o: ["Sim, a decisão é minha", "Decido com outra pessoa, já alinhada", "Ainda preciso conversar com alguém"], ok: t => !/ainda preciso|conversar/.test(t), nao: "decisor" },
-    { k: "contrato", id: "e10", q: "<b>Etapa 10 de 12</b> — O projeto exclusivo é contratado formalmente: contrato de prestação de serviços, sinal de entrada para iniciar e ART do engenheiro responsável. Você está pronto para assinar o contrato e iniciar agora?", o: ["Sim, estou pronto para assinar", "Ainda não"], ok: t => /\bsim\b|pront/.test(t) && !/\bnao\b|ainda/.test(t), nao: "contrato" },
-    { k: "duvidas", id: "e11", q: "<b>Etapa 11 de 12</b> — Antes do último passo, sem pressa: ficou alguma dúvida sobre prazos, prefeitura, estrutura, conforto térmico ou sobre o que vem no projeto?", o: ["Não, está tudo claro", "Sim, tenho uma dúvida"], pausa: t => /^sim|duvida/.test(t) && !/^nao/.test(t) },
-    { k: "nome", id: "e12", q: "<b>Etapa 12 de 12</b> — Para eu preparar a sua apresentação ao Eng. Bruce: qual é o seu <b>nome completo</b>?" }
+    { k: "solucao", id: "e1", q: "Com toda a calma, vamos começar. <b>Etapa 1 de 12</b>: qual destas soluções você deseja contratar?", o: ["Projeto exclusivo customizado", "Projeto + execução da obra", "Ainda estou avaliando"], ok: t => /projeto|execu|obra/.test(t) && !/avaliand/.test(t), nao: "avaliando" },
+    { k: "uso", id: "e2", q: "<b>Etapa 2 de 12</b>: qual será o uso principal do seu projeto?", o: ["Moradia", "Casa de campo ou lazer", "Kitnets para renda", "Comércio ou escritório", "Outro uso"] },
+    { k: "cidade", id: "e3", q: "<b>Etapa 3 de 12</b>: em qual <b>cidade e estado</b> será a obra? Pode digitar com toda a calma." },
+    { k: "terreno", id: "e4", q: "<b>Etapa 4 de 12</b>: sobre o terreno, ele já é seu e está com a documentação, escritura ou matrícula, em ordem?", o: ["Sim, terreno próprio e documentado", "Estou comprando, em negociação", "Ainda não tenho terreno"], ok: t => /\bsim\b|proprio|documentad|escritura|matricula|ja tenho|ja e meu/.test(t) && !/\bnao\b|negocia|compran|financiand/.test(t), nao: "terreno" },
+    { k: "lote", id: "e5", q: "<b>Etapa 5 de 12</b>: por gentileza, informe as medidas aproximadas do terreno, frente por fundo, e se é lote de rua, de condomínio ou área rural." },
+    { k: "croqui", id: "e6", q: "<b>Etapa 6 de 12</b>: você já tem um croqui, um desenho à mão ou referências do que deseja?", o: ["Sim, já tenho o croqui", "Tenho fotos e referências", "Ainda não tenho nada"], ok: t => !/ainda nao|nada/.test(t), nao: "croqui" },
+    { k: "prazo", id: "e7", q: "<b>Etapa 7 de 12</b>: para quando você pretende iniciar o projeto?", o: ["Imediatamente", "Em até 30 dias", "Em até 90 dias", "Mais de 90 dias"], ok: t => !/mais de|ano que vem|nao sei|sem pressa/.test(t), nao: "prazo" },
+    { k: "investimento", id: "e8", q: "<b>Etapa 8 de 12</b>: o investimento para o projeto e para a obra já está definido e reservado?", o: ["Sim, o investimento está reservado", "Preciso saber o valor antes", "Depende de financiamento ainda não aprovado"], ok: t => /\bsim\b|reservad|definid|tenho o valor|a vista/.test(t) && !/\bnao\b|preciso saber|depende|financiamento/.test(t), nao: "investimento" },
+    { k: "decisor", id: "e9", q: "<b>Etapa 9 de 12</b>: a decisão de contratar é sua, ou já está alinhada com quem decide junto com você?", o: ["Sim, a decisão é minha", "Decido com outra pessoa, já alinhada", "Ainda preciso conversar com alguém"], ok: t => !/ainda preciso|conversar/.test(t), nao: "decisor" },
+    { k: "contrato", id: "e10", q: "<b>Etapa 10 de 12</b>: o projeto exclusivo é contratado formalmente, com contrato de prestação de serviços, sinal de entrada para iniciar e ART do engenheiro responsável. Deseja assinar o contrato e iniciar agora?", o: ["Sim, estou pronto para assinar", "Ainda não"], ok: t => /\bsim\b|pront/.test(t) && !/\bnao\b|ainda/.test(t), nao: "contrato" },
+    { k: "duvidas", id: "e11", q: "<b>Etapa 11 de 12</b>: antes do último passo, com toda a tranquilidade, ficou alguma dúvida sobre prazos, prefeitura, estrutura, conforto térmico ou sobre o que vem no projeto?", o: ["Não, está tudo claro", "Sim, tenho uma dúvida"], pausa: t => /^sim|duvida/.test(t) && !/^nao/.test(t) },
+    { k: "nome", id: "e12", q: "<b>Etapa 12 de 12</b>: para que eu prepare com carinho a sua apresentação ao Eng. Bruce, qual é o seu <b>nome completo</b>?" }
   ];
   const SAIDA = {
-    avaliando: ["s_avaliando", "Perfeito, avaliar com calma é o melhor caminho. Eu continuo aqui para esclarecer tudo o que você quiser, quantas vezes precisar. E, se quiser, monte agora a prévia A1 do seu projeto para visualizar a ideia.", "previa"],
-    terreno: ["s_terreno", "Entendo, e faz todo sentido. O projeto exclusivo é desenvolvido sobre os dados reais do terreno: medidas, recuos e zoneamento da prefeitura. Assim que o terreno estiver documentado, podemos retomar daqui. Enquanto isso, posso te orientar sobre o que observar na escolha do lote e sobre a aprovação na prefeitura.", null],
-    croqui: ["s_croqui", "Sem problema nenhum. Um bom começo é montar a prévia A1 aqui no site e, depois, fazer um desenho simples à mão com os ambientes que você deseja. Quando tiver o croqui, me avise que seguimos com calma.", "previa"],
-    prazo: ["s_prazo", "Ótimo planejar com antecedência. Como o início ainda está mais distante, o melhor caminho agora é enviar o seu croqui pelo formulário: o Eng. Bruce analisa e te responde por e-mail. E eu sigo aqui para qualquer dúvida técnica.", "croqui"],
-    investimento: ["s_invest", "Faz todo sentido. O valor do projeto exclusivo é definido depois da análise do croqui, porque depende da área, do número de módulos e do nível de entrega. O caminho certo é enviar o croqui pelo formulário: você recebe a proposta por e-mail, com calma, para avaliar. Enquanto isso, o simulador te dá uma estimativa da obra.", "croqui"],
-    decisor: ["s_decisor", "Combinado. Converse com calma com quem decide junto com você. Se ajudar, gere a prévia A1 aqui no site para mostrar a ideia. Quando estiverem alinhados, é só me dizer que retomamos daqui.", "previa"],
-    contrato: ["s_contrato", "Tudo bem, sem pressa nenhuma. Quando estiver pronto para o contrato, retomamos daqui. Enquanto isso, sigo à disposição para todas as suas dúvidas.", null]
+    avaliando: ["s_avaliando", "Perfeito, avaliar com calma é sempre o melhor caminho. Continuo aqui à sua disposição para esclarecer tudo o que desejar, quantas vezes precisar. E, se quiser, monte agora a prévia A1 do seu projeto para visualizar a ideia.", "previa"],
+    terreno: ["s_terreno", "Compreendo perfeitamente, e faz todo o sentido. O projeto exclusivo é desenvolvido sobre os dados reais do terreno: medidas, recuos e zoneamento da prefeitura. Assim que o terreno estiver documentado, retomaremos daqui com todo o prazer. Enquanto isso, posso orientar você sobre o que observar na escolha do lote e sobre a aprovação na prefeitura.", null],
+    croqui: ["s_croqui", "Sem problema algum. Um belo começo é montar a prévia A1 aqui no site e, depois, fazer um desenho simples à mão com os ambientes que você deseja. Quando tiver o croqui, me avise, e seguiremos com toda a calma.", "previa"],
+    prazo: ["s_prazo", "Que bom planejar com antecedência. Como o início ainda está mais distante, o melhor caminho agora é enviar o seu croqui pelo formulário: o Eng. Bruce analisa pessoalmente e responde por e-mail. E eu sigo aqui, à sua disposição, para qualquer dúvida técnica.", "croqui"],
+    investimento: ["s_invest", "Faz todo o sentido. O valor do projeto exclusivo é definido depois da análise do croqui, porque depende da área, do número de módulos e do nível de entrega. O caminho ideal é enviar o croqui pelo formulário: você recebe a proposta por e-mail, para avaliar com toda a calma. Enquanto isso, o simulador oferece uma pré-avaliação indicativa da obra.", "croqui"],
+    decisor: ["s_decisor", "Combinado. Converse com toda a calma com quem decide junto com você. Se ajudar, gere a prévia A1 aqui no site para apresentar a ideia. Quando estiverem alinhados, basta me dizer, e retomaremos daqui.", "previa"],
+    contrato: ["s_contrato", "Tudo bem, sem pressa alguma. Quando chegar o momento do contrato, retomaremos daqui com todo o prazer. Enquanto isso, sigo inteiramente à sua disposição para todas as suas dúvidas.", null]
   };
   function perguntaEntrevista(retomar) {
     const p = E[P.ent.passo];
@@ -282,10 +282,10 @@
   function iniciarEntrevista() {
     if (P.qual) return finalizar(true);
     if (P.resp < MIN_DUVIDAS) {
-      return responder("Que bom saber do seu interesse! Antes de preparar o seu fechamento, faço questão de que todas as suas dúvidas estejam esclarecidas, porque é assim que o Eng. Bruce trabalha. Me conta com calma: o que você ainda gostaria de saber sobre preço, prazo, prefeitura, estrutura ou conforto térmico?", ["Quanto custa uma casa container?", "Qual o prazo da obra?", "Precisa aprovar na prefeitura?", "O que vem no projeto?"], null, "pre_fechar");
+      return responder("Que alegria saber do seu interesse! Antes de preparar o seu fechamento, faço questão de que todas as suas dúvidas estejam esclarecidas, porque é assim que o Eng. Bruce trabalha. Conte-me, com toda a calma: o que você ainda gostaria de saber sobre preço, prazo, prefeitura, estrutura ou conforto térmico?", ["Quanto custa uma casa container?", "Qual o prazo da obra?", "Precisa aprovar na prefeitura?", "O que vem no projeto?"], null, "pre_fechar");
     }
     P.ent = { passo: 0, dados: {} }; guardar();
-    responder("Será um prazer preparar o seu projeto. Vou fazer algumas perguntas, uma de cada vez e sem pressa. São elas que garantem que o Eng. Bruce receba o seu projeto já pronto para o contrato.", null, null, "ent_ini");
+    responder("Será um prazer preparar o seu projeto. Farei algumas perguntas, uma de cada vez e sem pressa alguma. São elas que garantem que o Eng. Bruce receba o seu projeto já pronto para o contrato.", null, null, "ent_ini");
     perguntaEntrevista();
   }
   function passoEntrevista(txt) {
@@ -294,7 +294,7 @@
     if (!p.o || !p.o.some(o => norm(o) === t)) {
       if (/\?$/.test(txt.trim()) || (p.o && buscar(txt).length && buscar(txt)[0].sc >= 3)) { responderDuvida(txt); return perguntaEntrevista(true); }
     }
-    if (p.pausa && p.pausa(t)) { responder("Claro, com todo prazer. Pode me perguntar, uma dúvida de cada vez. Quando terminar, é só tocar em “Continuar a entrevista”.", ["Continuar a entrevista"], null, "e_pausa"); P.ent.pausado = true; guardar(); return; }
+    if (p.pausa && p.pausa(t)) { responder("Claro, com todo o prazer. Pode me perguntar, uma dúvida de cada vez. Quando terminar, basta tocar em “Continuar a entrevista”.", ["Continuar a entrevista"], null, "e_pausa"); P.ent.pausado = true; guardar(); return; }
     if (p.ok && !p.ok(t)) { const s = SAIDA[p.nao]; P.ent = null; P.nq = p.nao; guardar(); return responder(s[1], null, s[2], s[0]); }
     P.ent.dados[p.k] = txt.slice(0, 160); P.ent.passo++; guardar();
     if (P.ent.passo < E.length) return perguntaEntrevista();
@@ -305,7 +305,7 @@
     if (!ja) {
       P.dados = d; P.ent = { passo: E.length, dados: d, conf: true }; guardar();
       const nome = (d.nome || "").replace(/^(meu nome e|me chamo|sou o|sou a)\s*/i, "").split(" ")[0];
-      return responder(`Muito prazer, <b>${nome.replace(/</g, "")}</b>! Revisando com calma o seu projeto:<br>• Solução: ${d.solucao}<br>• Uso: ${d.uso}<br>• Cidade: ${d.cidade}<br>• Terreno: ${d.lote}<br>• Início: ${d.prazo}<br><br>Para concluir, confirme por favor:`, ["Confirmo: quero fechar o contrato do projeto", "Ainda não"], null, "e_conf");
+      return responder(`Muito prazer, <b>${nome.replace(/</g, "")}</b>! Revisando com toda a calma o seu projeto:<br>• Solução: ${d.solucao}<br>• Uso: ${d.uso}<br>• Cidade: ${d.cidade}<br>• Terreno: ${d.lote}<br>• Início: ${d.prazo}<br><br>Para concluir, por gentileza, confirme:`, ["Confirmo: quero fechar o contrato do projeto", "Ainda não"], null, "e_conf");
     }
     P.qual = true; P.ent = null; guardar();
     try { sessionStorage.setItem("bc_qual", "1"); } catch (e) { }
@@ -313,7 +313,7 @@
     window.BC_avisar && window.BC_avisar("Cliente pronto para fechar o contrato", resumo);
     const url = "https://wa.me/" + C.whatsapp + "?text=" + encodeURIComponent(resumo);
     fila = fila.then(() => digitando(1800)).then(() => {
-      const el = bolha(`Perfeito! Está tudo pronto para o seu contrato. Agora sim, você fala diretamente com o <b>Eng. Bruce Flôres</b> para fechar o seu projeto exclusivo. Toque no botão abaixo: a conversa já abre com o resumo do seu atendimento. Se tiver o croqui, envie por lá mesmo.`, "bot");
+      const el = bolha(`Perfeito! Está tudo pronto para o seu contrato. Agora sim, você fala diretamente com o <b>Eng. Bruce Flôres</b> para fechar o seu projeto exclusivo. Toque no botão abaixo: a conversa já abre com o resumo do seu atendimento. Se tiver o croqui, envie por lá mesmo. Foi uma honra atender você.`, "bot");
       const a = document.createElement("a"); a.className = "chat-wa"; a.href = url; a.target = "_blank"; a.rel = "noopener"; a.textContent = "Falar com o Eng. Bruce para fechar o contrato"; el.appendChild(a); corpo.scrollTop = corpo.scrollHeight;
       falar("", el, "e_ok"); return esperaFala();
     });
@@ -323,9 +323,9 @@
   function pedidoContato() {
     P.insist++; guardar();
     if (P.qual) return finalizar(true);
-    if (P.insist === 1) return responder("Entendo perfeitamente a vontade de falar direto com o engenheiro. Para que o Eng. Bruce dedique atenção integral a cada projeto, eu cuido de toda a fase de esclarecimento com a engenharia dele, e o contato pessoal acontece na etapa do contrato. Me conta com calma: qual é a sua principal dúvida agora?", ["Quanto custa uma casa container?", "Precisa aprovar na prefeitura?", "Como funciona o projeto pelo croqui?"], null, "c1");
-    if (P.insist === 2) return responder("Fico muito feliz com o seu interesse. O contato direto com o Eng. Bruce é reservado à assinatura do contrato, e é justamente por isso que ele consegue cuidar de cada projeto com tanto cuidado. Eu tenho toda a engenharia dele aqui para te responder agora. Se preferir, também pode enviar o seu croqui pelo formulário e receber a resposta por e-mail, em {email}.", ["Como funciona o projeto pelo croqui?", "O que vem no projeto?"], "croqui", "c2");
-    return responder("Se você já está decidido a contratar o seu projeto, eu conduzo agora a entrevista do projeto, com calma. Ao final, estando tudo pronto para o contrato, eu mesma te encaminho ao Eng. Bruce.", [FECHAR_CHIP], null, "c3");
+    if (P.insist === 1) return responder("Compreendo perfeitamente o desejo de falar diretamente com o engenheiro. Para que o Eng. Bruce dedique atenção integral a cada projeto, eu cuido de toda a fase de esclarecimento com a engenharia dele, e o contato pessoal acontece na etapa do contrato. Conte-me, com toda a calma: qual é a sua principal dúvida agora?", ["Quanto custa uma casa container?", "Precisa aprovar na prefeitura?", "Como funciona o projeto pelo croqui?"], null, "c1");
+    if (P.insist === 2) return responder("Fico muito feliz com o seu interesse. O contato direto com o Eng. Bruce é reservado à assinatura do contrato, e é justamente por isso que ele consegue cuidar de cada projeto com tanto esmero. Tenho toda a engenharia dele aqui para responder a você agora. Se preferir, também pode enviar o seu croqui pelo formulário e receber a resposta por e-mail, em {email}.", ["Como funciona o projeto pelo croqui?", "O que vem no projeto?"], "croqui", "c2");
+    return responder("Se a sua decisão de contratar o projeto já está tomada, conduzirei agora a entrevista do projeto, com toda a calma. Ao final, estando tudo pronto para o contrato, eu mesma terei a honra de encaminhar você ao Eng. Bruce.", [FECHAR_CHIP], null, "c3");
   }
 
   /* ---------- resposta a uma dúvida ---------- */
@@ -341,7 +341,7 @@
       // duas respostas próximas e diferentes: pergunta antes de responder
       if (r[1] && r[1].e.id !== r[0].e.id && r[1].sc >= r[0].sc * 0.85 && r[0].sc < 6) {
         const tit = e => (e.k.find(k => k.split(" ").length > 1) || e.k[0]);
-        return responder("Quero te responder exatamente o que você precisa. Você quer saber sobre:", [r[0].e.k[0] === "oi" ? tit(r[1].e) : tit(r[0].e), tit(r[1].e)].map(x => x[0].toUpperCase() + x.slice(1) + "?"), null, "qual_tema");
+        return responder("Quero responder exatamente o que você precisa. Você deseja saber sobre:", [r[0].e.k[0] === "oi" ? tit(r[1].e) : tit(r[0].e), tit(r[1].e)].map(x => x[0].toUpperCase() + x.slice(1) + "?"), null, "qual_tema");
       }
       const e = r[0].e; P.resp++; guardar();
       return responder(e.r, e.s, e.acao, e.id);
@@ -357,7 +357,7 @@
     if (t === norm("Continuar a entrevista") && P.ent) { P.ent.pausado = false; P.ent.passo = E.findIndex(x => x.k === "duvidas") + 1; guardar(); return perguntaEntrevista(); }
     if (P.ent && P.ent.conf) {
       if (/^confirmo|quero fechar|^sim/.test(t)) return finalizar(true);
-      P.ent = null; guardar(); return responder("Tudo bem, sem pressa nenhuma. Seguimos com calma: estou aqui para qualquer dúvida, e quando estiver pronto é só me dizer.", null, null, "s_contrato");
+      P.ent = null; guardar(); return responder("Tudo bem, sem pressa alguma. Quando chegar o momento do contrato, retomaremos daqui com todo o prazer. Enquanto isso, sigo inteiramente à sua disposição para todas as suas dúvidas.", null, null, "s_contrato");
     }
     if (P.ent && !P.ent.pausado) return passoEntrevista(txt);
     if (/(falar|conversar|contato|ligar|chamar).{0,25}(engenheiro|bruce|humano|pessoa|alguem|atendente|dono|responsavel)|whats|zap|telefone|me liga|ligacao/.test(t)) return pedidoContato();
@@ -367,16 +367,16 @@
     const feito = responderDuvida(txt);
     if (feito) {
       falhas = 0;
-      if (P.ent && P.ent.pausado) responder("Ficou mais alguma dúvida? Quando quiser, seguimos com a entrevista.", ["Continuar a entrevista"], null, "e_volta");
-      else { acompanhar(); if (P.resp >= MIN_DUVIDAS + 2 && !P.conv) { P.conv = 1; guardar(); responder("Quando você se sentir seguro com todas as respostas, posso preparar com calma o seu projeto exclusivo.", [FECHAR_CHIP], null, "conv"); } }
+      if (P.ent && P.ent.pausado) responder("Ficou mais alguma dúvida? Quando desejar, seguiremos com a entrevista.", ["Continuar a entrevista"], null, "e_volta");
+      else { acompanhar(); if (P.resp >= MIN_DUVIDAS + 2 && !P.conv) { P.conv = 1; guardar(); responder("Quando você se sentir em total segurança com todas as respostas, terei a honra de preparar com calma o seu projeto exclusivo.", [FECHAR_CHIP], null, "conv"); } }
       return;
     }
     const resp = await cerebro(txt);
     if (resp) { falhas = 0; P.resp++; guardar(); const seguro = String(resp).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/\n/g, "<br>"); return responder(seguro, null, null, "generico"); }
     falhas++;
-    if (falhas < 2) return responder("Quero te responder com precisão. Me conta um pouco mais, com as suas palavras: a sua dúvida é sobre <b>preço</b>, <b>prazo</b>, <b>prefeitura e documentação</b>, <b>estrutura e fundação</b>, <b>conforto térmico</b>, <b>instalações</b> ou <b>compra de container</b>?", ["Quanto custa uma casa container?", "Precisa aprovar na prefeitura?", "Container esquenta muito?", "Como é feita a fundação?"], null, "falha1");
+    if (falhas < 2) return responder("Quero responder a você com toda a precisão. Conte-me um pouco mais, com as suas palavras: a sua dúvida é sobre <b>preço</b>, <b>prazo</b>, <b>prefeitura e documentação</b>, <b>estrutura e fundação</b>, <b>conforto térmico</b>, <b>instalações</b> ou <b>compra de container</b>?", ["Quanto custa uma casa container?", "Precisa aprovar na prefeitura?", "Container esquenta muito?", "Como é feita a fundação?"], null, "falha1");
     falhas = 0;
-    responder("Essa é uma questão bem específica do seu caso, e merece a análise pessoal do engenheiro. Envie a sua pergunta junto com o croqui, ou com fotos do terreno, pelo formulário: o Eng. Bruce responde por e-mail com a orientação técnica completa. E eu continuo aqui para as demais dúvidas.", ["Quanto custa uma casa container?", "O que vem no projeto?"], "croqui", "falha2");
+    responder("Essa é uma questão muito específica do seu caso, e merece a análise pessoal do engenheiro. Por gentileza, envie a sua pergunta com o croqui, ou com fotos do terreno, pelo formulário: o Eng. Bruce responde por e-mail com a orientação técnica completa. E eu continuo aqui, à sua disposição, para as demais dúvidas.", ["Quanto custa uma casa container?", "O que vem no projeto?"], "croqui", "falha2");
   }
 
   function abrir() {
