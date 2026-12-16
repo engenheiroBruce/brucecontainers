@@ -50,7 +50,7 @@ window.BC_CONFIG = {
      Com ele ligado, o atendimento responde qualquer pergunta fora da base técnica.
      Deixe "" para usar só a base técnica própria do site. */
   cerebroURL: "",
-  vozBase: "https://cdn.jsdelivr.net/gh/Brucecps/brucecontainers@main/voz3/", // falas da Avrill
+  vozBase: "https://cdn.jsdelivr.net/gh/Brucecps/brucecontainers@main/voz4/", // falas da Avrill
 
   /* ---------- PRÉ-AVALIAÇÃO ORÇAMENTÁRIA INDICATIVA (R$) ----------
      Referências não vinculantes. O orçamento definitivo é sempre do Eng. Bruce Flôres.
