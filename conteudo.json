@@ -1,7 +1,7 @@
 {
   "aviso": "",
   "musicaDeHoje": {
-    "arquivo": "https://cdn.jsdelivr.net/gh/Brucecps/brucecontainers@main/musica/situation.mp3",
+    "arquivo": "arquivo": "situation.mp3",,
     "titulo": "Situation"
   },
   "programacaoSemanal": {},
