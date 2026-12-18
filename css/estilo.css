@@ -405,3 +405,4 @@ input:focus,select:focus,textarea:focus{border-color:var(--lar);outline:none}
 @media (max-width:1100px){.som-trocar{margin-left:4px}}
 
 .rod-base .bt{font:800 17px var(--cond);letter-spacing:.32em;color:var(--lar);text-shadow:0 0 14px rgba(242,138,30,.45)}
+.card-sol li.preco-def{font-size:13px;line-height:1.45;color:#FFD9A8;border-bottom:0;margin-top:6px}
