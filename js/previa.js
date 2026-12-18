@@ -212,7 +212,7 @@
     lin("Cobertura", o.cobertura ? "Independente termoacústica" : "Teto do container tratado");
     lin("Pré-avaliação indicativa", brl(o.est[0]) + " a " + brl(o.est[1]));
     ly += mm(6); g.fillStyle = "#0D192A"; g.fillRect(cxr, ly, cwr, mm(12)); g.fillStyle = "#fff"; g.font = F("700", 5.6); g.fillText("NO PROJETO EXCLUSIVO VOCÊ RECEBE", cxr + mm(5), ly + mm(8.2)); ly += mm(21);
-    ["Plantas humanizadas, cortes e fachadas", "Maquete 3D interativa para passear pela casa", "Filme de apresentação e imagens fotorrealistas", "Projeto legal para a prefeitura e executivo", "Quantitativos e orçamento otimizado", "ART e responsabilidade técnica do engenheiro"].forEach(t => { g.fillStyle = "#F28A1E"; g.fillRect(cxr + mm(6), ly - mm(3), mm(2.6), mm(2.6)); g.fillStyle = "#0E1828"; g.font = F("500", 4.8, "Barlow, Arial, sans-serif"); g.fillText(t, cxr + mm(12), ly); ly += mm(8.4); });
+    ["Plantas humanizadas, cortes e fachadas", "Maquete 3D interativa para passear pela casa", "Filme de apresentação e imagens fotorrealistas", "Projeto legal para a prefeitura e executivo", "Manual técnico executivo e prévia orçamentária", "ART e responsabilidade técnica do engenheiro"].forEach(t => { g.fillStyle = "#F28A1E"; g.fillRect(cxr + mm(6), ly - mm(3), mm(2.6), mm(2.6)); g.fillStyle = "#0E1828"; g.font = F("500", 4.8, "Barlow, Arial, sans-serif"); g.fillText(t, cxr + mm(12), ly); ly += mm(8.4); });
     // notas
     const ny = ry + rh + mm(6), nw = X1 - mm(2) - mm(186) - rx;
     g.fillStyle = "#FFF4E8"; g.fillRect(rx, ny, nw, Y1 - mm(2) - ny); g.fillStyle = "#F28A1E"; g.fillRect(rx, ny, mm(1.8), Y1 - mm(2) - ny);
