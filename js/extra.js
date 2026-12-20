@@ -8,6 +8,7 @@
   const SERV = [
     ["gold", "Projeto Exclusivo Customizado Gold"],
     ["obra", "Projeto + Execução da Obra"],
+    ["hosp", "Pousada ou hotel em containers · projeto exclusivo e execução"],
     ["container", "Compra de container (Dry, High Cube, Reefer, Open Top)"],
     ["art", "Confecção de ART · precificação a combinar diretamente com o Eng. Bruce Flôres"],
     ["outro", "Outro serviço de engenharia (laudo, regularização, consultoria)"]
