@@ -440,3 +440,6 @@ input:focus,select:focus,textarea:focus{border-color:var(--lar);outline:none}
 .mem-vazio,.mem-fim{text-align:center;color:#C9D3DE;font-style:italic}
 .dir-op input,.dir-conf input{display:inline-block;flex:none;width:18px;height:18px;margin:2px 0 0;accent-color:#F28A1E}
 .dir-op,.dir-conf{flex-direction:row!important}.dir-op span,.dir-conf span{display:inline;flex:1}.mem-vazio{grid-column:1/-1}.mem-intro{margin-left:auto;margin-right:auto;text-align:center}.mem-pag>p:last-child{text-align:center}
+.hero-hosp{margin:8px 0 0;font:700 19px var(--cond);letter-spacing:.06em;color:#FFD9A8}.hero-hosp b{color:#F28A1E}
+.faixa-int .fx-hosp{color:#F28A1E;font-weight:800}
+.faixa-hosp{margin-top:34px}
