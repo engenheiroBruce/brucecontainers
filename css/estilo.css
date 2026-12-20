@@ -443,3 +443,16 @@ input:focus,select:focus,textarea:focus{border-color:var(--lar);outline:none}
 .hero-hosp{margin:8px 0 0;font:700 19px var(--cond);letter-spacing:.06em;color:#FFD9A8}.hero-hosp b{color:#F28A1E}
 .faixa-int .fx-hosp{color:#F28A1E;font-weight:800}
 .faixa-hosp{margin-top:34px}
+.mem-lista{grid-template-columns:repeat(auto-fit,minmax(320px,1fr))}
+.mem-card.sem-img{max-width:860px;width:100%;justify-self:center}
+.mem-card.sem-img .mem-txt{padding:34px 44px 38px;text-align:center}
+.mem-cruz{font-size:34px;color:#F28A1E;margin:0}
+.mem-tit{font:600 13px var(--cond);letter-spacing:.32em;text-transform:uppercase;color:#C9D3DE;margin:6px 0 0}
+.mem-txt h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:48px;letter-spacing:.01em;line-height:1.1;margin:6px 0 0}
+.mem-per{text-transform:uppercase}
+.mem-hist{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:21px;line-height:1.6;text-align:justify}
+.mem-card.sem-img .mem-hist{text-align:center}
+.mem-hist b{font-weight:600;font-style:italic;color:#fff}
+.mem-dest{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-size:1.22em;color:#FFD9A8}
+.mem-ass{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;font-size:24px;color:#F28A1E;margin:22px 0 0}
+@media(max-width:600px){.mem-card.sem-img .mem-txt{padding:26px 20px}.mem-txt h3{font-size:38px}.mem-hist{font-size:19px}}
