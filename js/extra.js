@@ -70,8 +70,11 @@
       p.forEach(x => {
         const a = el("article", "mem-card");
         const foto = /^[\w.-]+\.(jpe?g|png|webp)$/i.test(x.foto || "") ? `memoria/${x.foto}` : "";
-        a.innerHTML = (foto ? `<figure><img src="${foto}" alt="${esc(x.nome)}" loading="lazy"></figure>` : `<figure class="sem-foto"><span>✝</span></figure>`) +
-          `<div class="mem-txt"><h3>${esc(x.nome)}</h3>${x.periodo ? `<p class="mem-per">${esc(x.periodo)}</p>` : ""}${x.relacao ? `<p class="mem-rel">${esc(x.relacao)}</p>` : ""}<p class="mem-hist">${esc(String(x.texto || "").slice(0, 1000))}</p></div>`;
+        let t = String(x.texto || ""); if (t.replace(/\*\*|__/g, "").length > 1000) t = t.slice(0, 1000);
+        const rico = esc(t).replace(/\*\*(.+?)\*\*/g, "<b>$1</b>").replace(/__(.+?)__/g, '<span class="mem-dest">$1</span>');
+        if (!foto) a.classList.add("sem-img");
+        a.innerHTML = (foto ? `<figure><img src="${foto}" alt="${esc(x.nome)}" loading="lazy"></figure>` : "") +
+          `<div class="mem-txt">${foto ? "" : '<p class="mem-cruz" aria-hidden="true">✝</p>'}${x.titulo ? `<p class="mem-tit">${esc(x.titulo)}</p>` : ""}<h3>${esc(x.nome)}</h3>${x.periodo ? `<p class="mem-per">${esc(x.periodo)}</p>` : ""}${x.relacao ? `<p class="mem-rel">${esc(x.relacao)}</p>` : ""}<p class="mem-hist">${rico}</p>${x.assinatura ? `<p class="mem-ass">${esc(x.assinatura)}</p>` : ""}</div>`;
         lista.appendChild(a);
       });
     }).catch(() => lista.appendChild(el("p", "mem-vazio", "Não foi possível carregar as homenagens agora. Tente novamente em instantes.")));
