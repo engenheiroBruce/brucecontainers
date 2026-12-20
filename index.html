@@ -25,17 +25,18 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/estilo.css?v=13">
+<link rel="stylesheet" href="css/estilo.css?v=15">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"HomeAndConstructionBusiness","name":"Bruce Containers","slogan":"Do aço ao seu lar.","url":"https://www.brucecontainers.com.br/","image":"https://www.brucecontainers.com.br/img/compartilhar.jpg","logo":"https://www.brucecontainers.com.br/img/icone-512.png","email":"brucecontainers@outlook.com","address":{"@type":"PostalAddress","addressLocality":"Campinas","addressRegion":"SP","addressCountry":"BR"},"areaServed":["Campinas","Região Metropolitana de Campinas","São Paulo","Brasil"],"founder":{"@type":"Person","name":"Bruce Flôres","jobTitle":"Engenheiro Civil"},"makesOffer":[{"@type":"Offer","itemOffered":{"@type":"Service","name":"Projeto exclusivo customizado em container"}},{"@type":"Offer","itemOffered":{"@type":"Service","name":"Projeto e execução de casas e comércios em container"}},{"@type":"Offer","itemOffered":{"@type":"Product","name":"Venda de containers 20' e 40' Dry, High Cube, Reefer e Open Top"}}]}
 </script>
-<script src="config.js?v=13" defer></script>
-<script src="js/dados.js?v=13" defer></script>
+<script src="config.js?v=15" defer></script>
+<script src="js/dados.js?v=15" defer></script>
 <script src="vendor/three.min.js" defer></script>
-<script src="js/maquete360.js?v=13" defer></script>
-<script src="js/site.js?v=13" defer></script>
-<script src="js/atendimento.js?v=13" defer></script>
-<script src="js/previa.js?v=13" defer></script>
+<script src="js/maquete360.js?v=15" defer></script>
+<script src="js/site.js?v=15" defer></script>
+<script src="js/extra.js?v=15" defer></script>
+<script src="js/atendimento.js?v=15" defer></script>
+<script src="js/previa.js?v=15" defer></script>
 </head>
 <body>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -54,6 +55,7 @@
     <a href="#orcamento">Orçamento</a>
     <a href="#duvidas">Dúvidas</a>
     <a href="esboco.html">Criar meu esboço</a>
+    <a href="memoria.html">In Memoriam</a>
     <a href="#croqui" class="menu-cta">Enviar croqui</a>
   </nav>
   <button class="som" id="som" type="button" aria-label="Ligar ou desligar a música" title="Música ambiente"><span class="ondas"><i></i><i></i><i></i><i></i></span><span class="som-txt">Música</span></button>
@@ -66,7 +68,7 @@
   <div class="hero-texto">
     <p class="selo">ENGENHARIA DE VERDADE DENTRO DE CADA CONTAINER</p>
     <h1>Do aço ao seu <span>lar.</span></h1>
-    <p class="lead">Seu croqui vira um <b>projeto exclusivo</b> — com maquete 3D, filme e engenharia completa. Executamos a obra do início ao fim e vendemos o container certo para o seu projeto.</p>
+    <p class="lead">Seu croqui vira um <b>projeto exclusivo</b> — com filme de 90 ou 180 segundos, imagens fotorrealistas e engenharia completa. Executamos a obra do início ao fim e vendemos o container certo para o seu projeto.</p>
     <div class="hero-cta">
       <a class="btn btn-laranja" href="esboco.html">Criar o esboço do meu projeto</a>
       <a class="btn btn-linha" href="#croqui">Enviar meu croqui</a>
@@ -121,9 +123,10 @@
         <li>Estudo, anteprojeto e/ou projeto legal e executivo</li>
         <li>Filme de 90 ou 180 segundos</li>
         <li>Imagens fotorrealistas</li>
-        <li>Quantitativos e orçamento otimizado</li>
-        <li>Carta técnica com a instrução detalhada da etapa de executividade</li>
+        <li>Manual Descritivo Técnico Executivo Completo</li>
+        <li>Quantitativos e Prévia Orçamentária</li>
         <li>ART inclusa</li>
+        <li class="preco-def"><b>Precificação definitiva do Projeto Exclusivo somente após a avaliação técnica exímia do Eng. Bruce Flôres</b>, formalizada em orçamento prévio, discriminado e por escrito (CDC, art. 40).</li>
       </ul>
       <a class="btn btn-laranja" href="#croqui">Quero meu projeto</a>
     </article>
@@ -137,6 +140,7 @@
         <li>Elétrica, hidráulica, drywall, pisos e esquadrias</li>
         <li>Cronograma, medições e diário de obra com fotos</li>
         <li>Contrato de empreitada com ART e garantia</li>
+        <li class="preco-def"><b>Valor definitivo somente após a avaliação técnica exímia do Eng. Bruce Flôres</b>, formalizado em orçamento prévio, discriminado e por escrito (CDC, art. 40); valores de referência do site são indicativos.</li>
       </ul>
       <a class="btn btn-laranja" href="#orcamento">Simular minha obra</a>
     </article>
@@ -150,9 +154,14 @@
         <li>Vistoria com laudo e fotos antes da compra</li>
         <li>Frete em carreta e descarga com munck</li>
         <li>Ficha técnica completa de cada modelo</li>
+        <li class="preco-def"><b>Valor definitivo somente após a avaliação técnica exímia do Eng. Bruce Flôres</b>, formalizado em orçamento prévio, discriminado e por escrito (CDC, art. 40); valores de referência do site são indicativos.</li>
       </ul>
       <a class="btn btn-laranja" href="#comprar">Pedir cotação</a>
     </article>
+  </div>
+  <div class="faixa-art">
+    <p><b>Confecção de ART</b> (Anotação de Responsabilidade Técnica · CREA-SP · Lei 6.496/1977) para projetos, laudos, execução e regularizações. <b>Precificação a combinar diretamente com o Eng. Bruce Flôres</b>, conforme o escopo técnico do serviço.</p>
+    <a class="btn btn-laranja" href="#" data-direto="art">Solicitar ART</a>
   </div>
 </section>
 
@@ -167,7 +176,7 @@
   <ol class="passos">
     <li><b>1</b><h4>Croqui</h4><p>Desenho à mão, foto do papel ou só a ideia. Envie aqui com a cidade e fotos do terreno.</p></li>
     <li><b>2</b><h4>Análise e proposta</h4><p>Analiso o croqui, o terreno e as regras da prefeitura. Você recebe escopo, prazo e valor fechados.</p></li>
-    <li><b>3</b><h4>Projeto completo</h4><p>Plantas, cortes, fachadas, maquete 3D interativa, filme, imagens e orçamento otimizado.</p></li>
+    <li><b>3</b><h4>Projeto completo</h4><p>Plantas, cortes, fachadas, filme de 90 ou 180 segundos, imagens fotorrealistas, Manual Descritivo Técnico Executivo, quantitativos e prévia orçamentária.</p></li>
     <li><b>4</b><h4>Aprovação</h4><p>Projeto legal no padrão da sua prefeitura, ART e acompanhamento até o alvará.</p></li>
     <li><b>5</b><h4>Execução e entrega</h4><p>Oficina e terreno em paralelo, montagem, acabamento e entrega com manual de uso.</p></li>
   </ol>
@@ -279,7 +288,7 @@
     </div>
     <div class="linha2">
       <label>Solução desejada*<select name="Solucao" required><option value="">Selecione</option><option>Projeto exclusivo customizado</option><option>Projeto exclusivo + execução da obra</option></select></label>
-      <label>Nível do projeto<select name="Nivel"><option>Ainda não sei · quero orientação</option><option>Estudo preliminar</option><option>Anteprojeto (com maquete 3D e filme)</option><option>Projeto legal para aprovação na prefeitura</option><option>Projeto executivo</option></select></label>
+      <label>Nível do projeto<select name="Nivel"><option>Ainda não sei · quero orientação</option><option>Estudo preliminar</option><option>Anteprojeto (com filme de 90 ou 180 segundos)</option><option>Projeto legal para aprovação na prefeitura</option><option>Projeto executivo</option></select></label>
     </div>
     <div class="linha2">
       <label>Terreno<select name="Terreno"><option>Já tenho o terreno</option><option>Estou comprando</option><option>Em condomínio</option><option>Ainda não tenho</option></select></label>
