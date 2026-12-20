@@ -116,3 +116,10 @@ window.BC_CONFIG = {
     dolar() { return "R$ " + st.valor.toFixed(4).replace(".", ",") + " (" + st.fonte + ", " + st.data + ")"; }
   };
 })();
+
+/* Falas da Avrill gravadas em 20/dez/2026 (voz Clara), servidas pelo próprio site: id da resposta → arquivo */
+window.BC_AUDIO = Object.assign(window.BC_AUDIO || {}, {
+  estado_civil: "audio/estado_civil.mp3", time_bruce: "audio/time_bruce.mp3", preferencia_bruce: "audio/preferencia_bruce.mp3",
+  vida_pessoal: "audio/vida_pessoal.mp3", como_e_bruce: "audio/como_e_bruce.mp3",
+  servicos: "audio/servicos2.mp3", entregaveis: "audio/entregaveis2.mp3"
+});
