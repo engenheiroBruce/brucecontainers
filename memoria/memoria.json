@@ -1,3 +1,13 @@
 {
-  "pessoas": []
+  "pessoas": [
+    {
+      "titulo": "Em memória de",
+      "nome": "Valter F. Schenck",
+      "periodo": "† 23 de setembro de 2026",
+      "relacao": "",
+      "foto": "",
+      "texto": "__Existem pessoas que passam pela nossa vida. E existem aquelas que a constroem.__ **Meu tio Valter me construiu.**\nDesde o dia em que nasci, ele esteve ali: me ensinando a ser cidadão, a ser homem e, acima de tudo, a ser profissional. Foi **o melhor CEO que já conheci**, um líder de visão rara, de integridade inabalável, poliglota, uma mente extraordinária que nunca deixou de ser coração.\nEle não apenas me mostrou o caminho. __Ele me forjou para percorrê-lo.__\nHoje, cada projeto que assino leva a sua marca invisível. Cada decisão difícil carrega a sua voz. Cada conquista é, antes de tudo, dele.\nA saudade dói. __Mas o legado é maior que a dor.__ **Eu sempre irei te amar meu Grande Herói, sempre!**\nDescanse em paz, meu herói. Sigo em frente com a sua luz, para honrar o homem que você foi e o que me ensinou a ser.",
+      "assinatura": "Eng. Bruce Flôres"
+    }
+  ]
 }
