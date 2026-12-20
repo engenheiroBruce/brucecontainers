@@ -212,7 +212,7 @@
     lin("Cobertura", o.cobertura ? "Independente termoacústica" : "Teto do container tratado");
     lin("Pré-avaliação indicativa", brl(o.est[0]) + " a " + brl(o.est[1]));
     ly += mm(6); g.fillStyle = "#0D192A"; g.fillRect(cxr, ly, cwr, mm(12)); g.fillStyle = "#fff"; g.font = F("700", 5.6); g.fillText("NO PROJETO EXCLUSIVO VOCÊ RECEBE", cxr + mm(5), ly + mm(8.2)); ly += mm(21);
-    ["Plantas humanizadas, cortes e fachadas", "Maquete 3D interativa para passear pela casa", "Filme de apresentação e imagens fotorrealistas", "Projeto legal para a prefeitura e executivo", "Manual técnico executivo e prévia orçamentária", "ART e responsabilidade técnica do engenheiro"].forEach(t => { g.fillStyle = "#F28A1E"; g.fillRect(cxr + mm(6), ly - mm(3), mm(2.6), mm(2.6)); g.fillStyle = "#0E1828"; g.font = F("500", 4.8, "Barlow, Arial, sans-serif"); g.fillText(t, cxr + mm(12), ly); ly += mm(8.4); });
+    ["Plantas humanizadas, cortes e fachadas", "Filme de apresentação de 90 ou 180 segundos", "Imagens fotorrealistas de cada ambiente", "Projeto legal para a prefeitura e executivo", "Manual técnico executivo e prévia orçamentária", "ART e responsabilidade técnica do engenheiro"].forEach(t => { g.fillStyle = "#F28A1E"; g.fillRect(cxr + mm(6), ly - mm(3), mm(2.6), mm(2.6)); g.fillStyle = "#0E1828"; g.font = F("500", 4.8, "Barlow, Arial, sans-serif"); g.fillText(t, cxr + mm(12), ly); ly += mm(8.4); });
     // notas
     const ny = ry + rh + mm(6), nw = X1 - mm(2) - mm(186) - rx;
     g.fillStyle = "#FFF4E8"; g.fillRect(rx, ny, nw, Y1 - mm(2) - ny); g.fillStyle = "#F28A1E"; g.fillRect(rx, ny, mm(1.8), Y1 - mm(2) - ny);
@@ -220,7 +220,7 @@
     g.font = F("500", 4.6, "Barlow, Arial, sans-serif"); g.fillStyle = "#36445a";
     const notas = ["Prévia conceitual instantânea, montada a partir das opções que você escolheu. Imagem ilustrativa.",
       "No projeto exclusivo, o Eng. Bruce Flôres desenvolve tudo sobre o seu croqui e o seu terreno: plantas, cortes,",
-      "fachadas, maquete 3D interativa, filme de apresentação, imagens fotorrealistas, engenharia completa e ART.",
+      "fachadas, filme de 90 ou 180 segundos, imagens fotorrealistas, engenharia completa e ART.",
       "Estimativa de referência de mercado; o valor fechado sai da análise do croqui. Normas: NBR 15575 · 8800 · 6122 · 16752."];
     notas.forEach((t, i) => g.fillText(t, rx + mm(8), ny + mm(24 + i * 7.4)));
     g.fillStyle = "#D9601A"; g.font = F("800", 7.6); g.fillText("www.brucecontainers.com.br  ·  " + C.email, rx + mm(8), ny + mm(62));
