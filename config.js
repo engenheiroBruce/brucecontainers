@@ -121,5 +121,7 @@ window.BC_CONFIG = {
 window.BC_AUDIO = Object.assign(window.BC_AUDIO || {}, {
   estado_civil: "audio/estado_civil.mp3", time_bruce: "audio/time_bruce.mp3", preferencia_bruce: "audio/preferencia_bruce.mp3",
   vida_pessoal: "audio/vida_pessoal.mp3", como_e_bruce: "audio/como_e_bruce.mp3",
-  servicos: "audio/servicos2.mp3", entregaveis: "audio/entregaveis2.mp3"
+  servicos: "audio/servicos3.mp3", entregaveis: "audio/entregaveis3.mp3", croqui: "audio/croqui2.mp3", prazo_projeto: "audio/prazo_projeto2.mp3",
+  calculo_estrutural: "audio/calculo_estrutural2.mp3", fundacao: "audio/fundacao2.mp3", prefeitura: "audio/prefeitura2.mp3",
+  silver: "audio/silver.mp3", gold_premium: "audio/gold_premium.mp3"
 });
