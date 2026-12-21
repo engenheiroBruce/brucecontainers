@@ -7,6 +7,8 @@
   /* ---------- Atendimento direto com o Eng. Bruce Flôres ---------- */
   const SERV = [
     ["gold", "Projeto Exclusivo Customizado Gold"],
+    ["premium", "Projeto Exclusivo Gold Premium · com aprovação na prefeitura"],
+    ["silver", "Projeto Exclusivo Silver · instalações aparentes, o mais acessível"],
     ["obra", "Projeto + Execução da Obra"],
     ["hosp", "Pousada ou hotel em containers · projeto exclusivo e execução"],
     ["container", "Compra de container (Dry, High Cube, Reefer, Open Top)"],
@@ -20,7 +22,7 @@
     { n: "dprazo", t: "Quando você pretende fechar o contrato?", o: [["ja", "Imediatamente, nos próximos 30 dias", 1], ["90", "Em até 90 dias", 1], ["pesq", "Ainda estou pesquisando, sem prazo definido", 0]] },
     { n: "dinv", t: "O investimento para o serviço já está definido?", o: [["res", "Sim, tenho o recurso reservado ou o financiamento aprovado", 1], ["neg", "Estou em fase final de aprovação do crédito", 1], ["nao", "Ainda não tenho o investimento definido", 0]] },
     { n: "ddec", t: "Quem decide a contratação?", o: [["eu", "Eu decido (ou decidimos juntos e já estamos de acordo)", 1], ["out", "Ainda preciso consultar outras pessoas", 0]] },
-    { n: "dter", t: "Situação do terreno ou do local da obra", so: ["gold", "obra", "hosp"], o: [["doc", "Próprio e documentado (matrícula ou contrato)", 1], ["comp", "Em compra, com contrato assinado", 1], ["sem", "Ainda não tenho o terreno", 0]] },
+    { n: "dter", t: "Situação do terreno ou do local da obra", so: ["gold", "premium", "silver", "obra", "hosp"], o: [["doc", "Próprio e documentado (matrícula ou contrato)", 1], ["comp", "Em compra, com contrato assinado", 1], ["sem", "Ainda não tenho o terreno", 0]] },
     { n: "dprop", t: "Você está pronto para receber a proposta formal e assinar o contrato, com sinal e ART?", o: [["sim", "Sim, estou pronto para fechar", 1], ["talvez", "Quero apenas conhecer valores, por enquanto", 0]] }
   ];
   function abrir(pre) {

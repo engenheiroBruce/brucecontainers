@@ -175,7 +175,7 @@
   function pararVoz() { vez++; const f = fimAtual; fimAtual = null; try { AUD.pause(); } catch (e) { } if (f) f(); try { AUD.removeAttribute("src"); AUD.load(); } catch (e) { } try { if ("speechSynthesis" in window) speechSynthesis.cancel(); } catch (e) { } document.querySelectorAll(".msg.falando").forEach(x => x.classList.remove("falando")); }
   const REPO = "Brucecps/brucecontainers";
   // fala regravada = arquivo com NOME NOVO (nunca sobrescrever um áudio publicado: navegadores e servidores guardam o antigo)
-  const ARQ_VOZ = { oi: "oi2", preco: "preco2", venda: "venda2" };
+  const ARQ_VOZ = { oi: "oi2", preco: "preco2", venda: "venda2", servicos: "servicos3", croqui: "croqui2", entregaveis: "entregaveis3", prazo_projeto: "prazo_projeto2", calculo_estrutural: "calculo_estrutural2", fundacao: "fundacao2", prefeitura: "prefeitura2" };
   function fontes(id) {
     const f = (ARQ_VOZ[id] || id) + ".mp3", l = [];
     if (window.BC_AUDIO && window.BC_AUDIO[id]) l.push(window.BC_AUDIO[id]);
