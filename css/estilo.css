@@ -458,3 +458,10 @@ input:focus,select:focus,textarea:focus{border-color:var(--lar);outline:none}
 @media(max-width:600px){.mem-card.sem-img .mem-txt{padding:26px 20px}.mem-txt h3{font-size:38px}.mem-hist{font-size:19px}}
 .dir-grupo{border:0;padding:0;margin:14px 0 0;min-width:0}.dir-grupo[hidden]{display:none}.dir-grupo legend{padding:0}
 .dir-aviso{margin:4px 0 14px;padding:14px 16px;border-left:4px solid #F28A1E;background:#122134;border-radius:8px;font-size:14px;line-height:1.55;color:#E8EDF3}.dir-aviso[hidden]{display:none}.dir-acoes{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.dir-acoes .btn{font-size:14px;padding:9px 14px}
+
+/* v20 · quatro frentes e selo Silver */
+.cards3.c5{grid-template-columns:repeat(3,1fr)}
+.card-sol h3 .silver{display:inline-block;margin-left:6px;padding:2px 10px;border-radius:999px;font-size:.62em;letter-spacing:.14em;vertical-align:middle;color:#0D192A;background:linear-gradient(135deg,#FFFFFF,#C9D3DF 55%,#8A97A8);box-shadow:0 2px 10px rgba(201,211,223,.35)}
+@media (max-width:1100px){.cards3.c5{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:700px){.cards3.c5{grid-template-columns:1fr}}
+.card-sol .num{pointer-events:none}
