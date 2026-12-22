@@ -256,7 +256,7 @@
    "cenas": [
     {
      "k": "prancha",
-     "src": "exclusivos/pranchas/pr-03.webp",
+     "src": "exclusivos/pranchas/pr-03.webp?v=2",
      "v": [
       [
        0,
@@ -308,14 +308,14 @@
     },
     {
      "k": "a4",
-     "src": "exclusivos/folhas/calculo-05.webp",
+     "src": "exclusivos/folhas/calculo-05.webp?v=2",
      "fim": 0.772,
      "t": 14,
      "rot": "Folha de cálculo 5 de 21"
     },
     {
      "k": "a4",
-     "src": "exclusivos/folhas/calculo-06.webp",
+     "src": "exclusivos/folhas/calculo-06.webp?v=2",
      "fim": 0.752,
      "t": 14,
      "rot": "Folha de cálculo 6 de 21"
@@ -331,7 +331,7 @@
    "cenas": [
     {
      "k": "prancha",
-     "src": "exclusivos/pranchas/pr-04.webp",
+     "src": "exclusivos/pranchas/pr-04.webp?v=2",
      "v": [
       [
        0,
@@ -501,7 +501,7 @@
    "cenas": [
     {
      "k": "prancha",
-     "src": "exclusivos/pranchas/pr-06.webp",
+     "src": "exclusivos/pranchas/pr-06.webp?v=2",
      "v": [
       [
        0,
@@ -556,7 +556,7 @@
    "cenas": [
     {
      "k": "prancha",
-     "src": "exclusivos/pranchas/pr-06.webp",
+     "src": "exclusivos/pranchas/pr-06.webp?v=2",
      "v": [
       [
        26,
@@ -588,7 +588,7 @@
     },
     {
      "k": "a4",
-     "src": "exclusivos/folhas/calculo-19.webp",
+     "src": "exclusivos/folhas/calculo-19.webp?v=2",
      "fim": 0.754,
      "t": 14,
      "rot": "Folha de cálculo 19 de 21"
