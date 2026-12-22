@@ -97,12 +97,6 @@
     const g = new T.ExtrudeGeometry(f, { depth: H - .2, bevelEnabled: false }); g.rotateX(PI / 2); g.translate(0, H - .2, 0);
     return cascos[comp] = g;
   }
-  // cabeceira com portas de carga: 2 folhas, 4 varões e manípulos
-  function portas(x, zc, y0) {
-    cx(.03, H - .36, W - .34, x, y0 + H / 2, zc, M.porta);
-    cx(.05, H - .36, .03, x + .012, y0 + H / 2, zc, M.moldura, false);
-    [-.82, -.36, .36, .82].forEach(dz => { cx(.035, H - .3, .035, x + .045, y0 + H / 2, zc + dz, M.inox, false); cx(.03, .035, .3, x + .07, y0 + 1.15, zc + dz - Math.sign(dz) * .13, M.inox, false); });
-  }
   function container(xc, zc, y0, mat, comprimento = L) {
     const casco = new T.Mesh(cascoGeo(comprimento), mat); casco.position.set(xc, y0 + .1, zc); casco.castShadow = true; casco.receiveShadow = true; G.add(casco);
     [-1, 1].forEach(sx => [-1, 1].forEach(sz => [y0 + .06, y0 + H - .06].forEach(y => cx(.186, .124, .17, xc + sx * (comprimento / 2 - .089), y, zc + sz * (W / 2 - .081), M.canto))));
@@ -113,20 +107,10 @@
   // térreo: dois corten lado a lado em bases de concreto
   cx(L + .6, B, 2 * W + .6, 0, B / 2, -W / 2, M.conc);
   container(0, 0, B, M.corten); container(0, -W, B, M.corten);
-  portas(L / 2 + .02, 0, B); portas(L / 2 + .02, -W, B);
   // vigas de transição: o pavimento superior apoia nelas (antes havia um vão de 12 cm)
   [-5.95, -2, 2, 5.95].forEach(x => cx(.2, H2 - B - H, 2 * W - .04, x, B + H + (H2 - B - H) / 2, -W / 2, M.moldura));
   // pavimento superior: dois grafite com balanços de 3 m e 4 m
   container(-3, 0, H2, M.grafite); container(4, -W, H2, M.grafite);
-  // fachadas de vidro (frente +Z) com luz quente interna
-  function vidro(x, w, y, h, z) { cx(w + .1, h + .1, .06, x, y + h / 2, z, M.moldura); cx(w, h, .07, x, y + h / 2, z + .01, M.vidro, false); const n = Math.max(1, Math.round(w / 1.6)); for (let i = 1; i < n; i++) cx(.05, h, .09, x - w / 2 + i * w / n, y + h / 2, z + .02, M.moldura); }
-  vidro(-1.5, 8.4, B + .2, 2.4, W / 2 + .03); vidro(-4.2, 6.6, H2 + .2, 2.4, W / 2 + .03); vidro(7.6, 4.2, H2 + .2, 2.4, -W / 2 + .03 + 0.0);
-  // cabeceiras em vidro
-  [[-3 - L / 2, 0, -1], [4 + L / 2, -W, 1]].forEach(([xf, zc, s]) => {
-    cx(.1, H - .3, W - .32, xf - s * .05, H2 + H / 2, zc, M.moldura);
-    cx(.05, H - .46, W - .48, xf + s * .012, H2 + H / 2, zc, M.vidro, false);
-    cx(.07, H - .46, .05, xf + s * .02, H2 + H / 2, zc, M.moldura);
-  });
   // frisos de LED sob os balanços e na laje
   [[-3, 0], [4, -W]].forEach(([xc, zc]) => {
     cx(L - .5, .035, .035, xc, H2 - .02, zc + W / 2 - .05, M.led, false);
@@ -153,28 +137,28 @@
     return t;
   })();
   const vertLaser = "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }";
-  const LUZ = "uniform sampler2D m; uniform float t; uniform float lum; uniform float k; varying vec2 vUv;"
+  const LUZ = "uniform sampler2D m; uniform float t; uniform float lum; uniform float k; uniform float peso; varying vec2 vUv;"
     // focos brancos que nascem no centro do corte e explodem para as pontas
     + "float focos(vec2 p){ float d = length((p - .5) * vec2(1.6, 1.)); float o = fract(t * .55); float o2 = fract(t * .55 + .5);"
     + " return exp(-pow((d - o * .95) * 7., 2.)) * (1. - o) + exp(-pow((d - o2 * .95) * 7., 2.)) * (1. - o2); }";
-  function assinaturaLaser(x, y, z, larg, giro) {
+  function assinaturaLaser(x, y, z, larg, giro, camadas = 30) {
     const g = new T.Group(); g.position.set(x, y, z); g.rotation.y = giro; G.add(g);
     const pl = new T.PlaneGeometry(larg, larg * .625), feixes = [];
-    const mat = (frag, k, extra) => new T.ShaderMaterial(Object.assign({ uniforms: { m: { value: recorte }, t: { value: 0 }, lum: { value: 1 }, k: { value: k } }, vertexShader: vertLaser, fragmentShader: LUZ + frag, transparent: true, depthWrite: false }, extra));
+    const mat = (frag, k, extra) => new T.ShaderMaterial(Object.assign({ uniforms: { m: { value: recorte }, t: { value: 0 }, lum: { value: 1 }, k: { value: k }, peso: { value: 30 / camadas } }, vertexShader: vertLaser, fragmentShader: LUZ + frag, transparent: true, depthWrite: false }, extra));
     // borda escura do corte (espessura da chapa) e caixa de luz por dentro
     const borda = new T.Mesh(pl, mat("void main(){ float a = texture2D(m, vUv + vec2(-.004, .007)).r; gl_FragColor = vec4(0., 0., 0., a * .9); }", 0)); borda.position.z = .004; borda.renderOrder = 40; g.add(borda);
     const corte = new T.Mesh(pl, mat("void main(){ float a = texture2D(m, vUv).r; float i = .42 + .58 * lum + focos(vUv) * 1.2 * lum; gl_FragColor = vec4(vec3(min(i, 1.)), a); }", 0)); corte.position.z = .008; corte.renderOrder = 41; g.add(corte);
     const halo = new T.Mesh(pl, mat("void main(){ vec4 c = texture2D(m, vUv); float i = (c.g * .42 + c.b * .5) * lum * (.6 + focos(vUv) * .8); gl_FragColor = vec4(vec3(1.), i); }", 0, { blending: T.AdditiveBlending })); halo.position.z = .012; halo.renderOrder = 5; g.add(halo);
     // raios volumétricos: a luz sai pelo recorte e abre para fora da lâmina
-    for (let n = 0; n < 30; n++) {
-      const q = (n + 1) / 30, r = new T.Mesh(pl, mat("void main(){ vec4 c = texture2D(m, vUv); float o = fract(t * .55) * 1.25; float onda = .4 + 1.5 * exp(-pow((k - o) * 4., 2.)); gl_FragColor = vec4(vec3(1.), (c.r * .035 + c.g * .085) * (1. - k) * (1. - k) * onda * lum * lum); }", q, { blending: T.AdditiveBlending }));
+    for (let n = 0; n < camadas; n++) {
+      const q = (n + 1) / camadas, r = new T.Mesh(pl, mat("void main(){ vec4 c = texture2D(m, vUv); float o = fract(t * .55) * 1.25; float onda = .4 + 1.5 * exp(-pow((k - o) * 4., 2.)); gl_FragColor = vec4(vec3(1.), (c.r * .035 + c.g * .085) * peso * (1. - k) * (1. - k) * onda * lum * lum); }", q, { blending: T.AdditiveBlending }));
       r.position.z = .012 + q * .8; r.scale.setScalar(1 + q * .9); r.renderOrder = 6 + n; g.add(r); feixes.push(r);
     }
-    const luz = new T.PointLight(0xffffff, 1, 6, 2); luz.position.set(0, .1, 1.3); if (!giro) g.add(luz);
+    const luz = new T.PointLight(0xffffff, 1, 6, 2); luz.position.set(0, .1, 1.3); if (!giro && camadas === 30) g.add(luz);
     laser.push({ mats: [borda, corte, halo, ...feixes].map(o => o.material), luz });
   }
-  function lamina(xTopo, zc, sentido) {
-    const D = 2.3, LT = 1.6, prof = W - .2, topo = H2 - PISO, X = u => xTopo - sentido * (D - u);
+  function lamina(xTopo, zc, sentido, o_ = {}) {
+    const k = o_.k || 1, PISO = o_.piso || .061, D = 2.3 * k, LT = 1.6 * k, prof = o_.prof || W - .2, topo = (o_.topo || H2) - PISO, X = u => xTopo - sentido * (D - u);
     // borda externa: vertical no topo e tangente ao piso na ponta · borda interna: barriga suave até a mesma ponta
     const ext = new T.CubicBezierCurve(new T.Vector2(D, topo), new T.Vector2(D, topo * .42), new T.Vector2(D * .62, 0), new T.Vector2(0, 0));
     const int = new T.CubicBezierCurve(new T.Vector2(0, 0), new T.Vector2(D * .42, topo * .12), new T.Vector2(D * .66, topo * .62), new T.Vector2(D - LT, topo));
@@ -185,7 +169,7 @@
     const ge = new T.BufferGeometry(); ge.setAttribute("position", new T.Float32BufferAttribute(v, 3)); ge.setIndex(ix); ge.computeVertexNormals(); G.add(new T.Mesh(ge, M.ambar));
     // filete de LED branco nas duas arestas da curva externa
     [-1, 1].forEach(s => { const cur = new T.CatmullRomCurve3(pe.map(p => new T.Vector3(X(p.x), PISO + p.y + .012, zc + s * prof / 2))); G.add(new T.Mesh(new T.TubeGeometry(cur, 60, .016, 6), M.ledBranco)); });
-    [-1, 1].forEach(s => assinaturaLaser(X(s * sentido > 0 ? 1.668 : 1.53), PISO + topo * .81, zc + s * (prof / 2), s * sentido > 0 ? 1.27 : 1.43, s > 0 ? 0 : PI));
+    [-1, 1].forEach(s => assinaturaLaser(X((s * sentido > 0 ? 1.668 : 1.53) * k), PISO + topo * .81, zc + s * (prof / 2), (s * sentido > 0 ? 1.27 : 1.43) * k, s > 0 ? 0 : PI, o_.camadas));
   }
   lamina(-9.0, 0, -1); lamina(10.0, -W, 1);
   // piso sob a lâmina direita, contínuo com o pátio
@@ -256,7 +240,7 @@
 
   // moving heads de balada no perímetro: giram 360° o tempo todo e trocam de cor
   const heads = [], cores = [0xff2d6f, 0x2f7bff, 0x22ffb0, 0xffb000, 0xb84dff, 0xff5a1f, 0x30e0ff, 0xff3cf0];
-  const CEN = new T.Vector3(3.5, 0, 1.5), MIRA = new T.Vector3(2.6, 0, .8);
+  const CEN = new T.Vector3(3.5, 0, 1.5), MIRA = new T.Vector3(3.2, 0, .9);
   for (let i = 0; i < 8; i++) {
     const a = i / 8 * PI * 2, r = 19;
     const base = new T.Group(); base.position.set(CEN.x + Math.cos(a) * r, 0, CEN.z + Math.sin(a) * r); G.add(base);
@@ -378,6 +362,186 @@
     for (let k = 0; k < 8; k++) { const f = feixe(cores[k]); f.scale.set(.45, .45, .38); const g = new T.Group(); g.position.set(jaz.x, DK.y + .85, jaz.z); g.add(f); G.add(g); jacuzzi.fachos.push({ g, f, k }); }
   })();
 
+  // ---------- JANELAS DE ALTO PADRÃO (caixilho preto minimalista, contorno de luz e interiores acesos) ----------
+  const YV = H2 + .13;
+  const interiorTex = canvasTex(1536, 768, (g, w, h) => {
+    const n = 4, l = w / n;
+    for (let k = 0; k < n; k++) {
+      g.save(); g.beginPath(); g.rect(k * l, 0, l, h); g.clip(); g.translate(k * l, 0);
+      const p = g.createLinearGradient(0, 0, 0, h); p.addColorStop(0, "#ffd9a0"); p.addColorStop(.35, "#c98a4c"); p.addColorStop(.78, "#7d4c26"); p.addColorStop(.8, "#5a3a22"); p.addColorStop(1, "#2c1b10");
+      g.fillStyle = p; g.fillRect(0, 0, l, h);
+      g.fillStyle = "#fff3d8"; g.fillRect(0, 16, l, 9); // sanca iluminada
+      if (k % 2) for (let i = 0; i < 9; i++) { g.fillStyle = i % 2 ? "rgba(70,38,16,.5)" : "rgba(255,214,150,.18)"; g.fillRect(i * l / 9, 25, l / 9, h * .77); } // painel ripado
+      const luz = (x, y, r) => { const q = g.createRadialGradient(x, y, 0, x, y, r); q.addColorStop(0, "rgba(255,246,220,1)"); q.addColorStop(.12, "rgba(255,226,160,.85)"); q.addColorStop(1, "rgba(255,190,100,0)"); g.fillStyle = q; g.fillRect(x - r, y - r, r * 2, r * 2); };
+      (k === 0 ? [.3, .52, .74] : k === 2 ? [.55] : [.4]).forEach((f, i) => { const y = h * (.24 + .05 * (i % 2)); g.strokeStyle = "rgba(30,18,8,.8)"; g.lineWidth = 2; g.beginPath(); g.moveTo(f * l, 25); g.lineTo(f * l, y); g.stroke(); luz(f * l, y, 120); });
+      const rr = (cor, x, y, w_, h_, q) => { g.fillStyle = cor; g.beginPath(); g.moveTo(x + q, y); g.arcTo(x + w_, y, x + w_, y + h_, q); g.arcTo(x + w_, y + h_, x, y + h_, q); g.arcTo(x, y + h_, x, y, q); g.arcTo(x, y, x + w_, y, q); g.fill(); };
+      g.fillStyle = "#3a2415";
+      if (k === 0) { g.fillRect(l * .18, h * .66, l * .66, 14); g.fillRect(l * .24, h * .66, 9, h * .16); g.fillRect(l * .76, h * .66, 9, h * .16); } // mesa de jantar
+      if (k === 1) { rr("#a98a68", l * .1, h * .52, l * .8, h * .15, 22); rr("#c4a582", l * .13, h * .61, l * .36, h * .1, 14); rr("#c4a582", l * .51, h * .61, l * .36, h * .1, 14); rr("#8f7152", l * .06, h * .58, l * .09, h * .15, 14); rr("#8f7152", l * .85, h * .58, l * .09, h * .15, 14); rr("#c2651c", l * .2, h * .56, l * .12, h * .08, 10); } // sofá
+      if (k === 2) { g.fillStyle = "#10151d"; g.fillRect(l * .12, h * .34, l * .3, h * .2); g.strokeStyle = "#ff9a35"; g.lineWidth = 4; g.strokeRect(l * .12, h * .34, l * .3, h * .2); g.fillStyle = "#24170d"; g.fillRect(l * .06, h * .7, l * .7, h * .09); }
+      if (k === 3) { rr("#4a2d18", l * .24, h * .42, l * .9, h * .24, 18); rr("#d9c3a2", l * .3, h * .56, l * .28, h * .08, 14); rr("#d9c3a2", l * .62, h * .56, l * .28, h * .08, 14); rr("#bfa27e", l * .24, h * .62, l * .9, h * .13, 16); rr("#7a4f2c", l * .24, h * .69, l * .9, h * .07, 8); luz(l * .16, h * .5, 90); } // suíte
+      // cortina de linho recolhida
+      for (let i = 0; i < 9; i++) { const x = (k % 2 ? l - 9 * 9 : 0) + i * 9; g.fillStyle = i % 2 ? "rgba(255,240,215,.82)" : "rgba(214,184,146,.85)"; g.fillRect(x, 25, 9, h * .79); }
+      g.restore();
+    }
+  });
+  const matVidraca = new T.MeshStandardMaterial({ color: 0x05070b, metalness: .85, roughness: .06, emissive: 0xffffff, emissiveMap: interiorTex, emissiveIntensity: .62, envMapIntensity: .55 });
+  const vitrais = [0, 1, 2, 3].map(k => { const g = new T.PlaneGeometry(1, 1), u = g.attributes.uv; for (let i = 0; i < 4; i++) u.setX(i, (k + u.getX(i)) / 4); return g; });
+  const barras = [], luzes = []; let nv = 0;
+  function janela(x, y, z, w, h, giro) {
+    const M4 = new T.Matrix4().makeRotationY(giro).setPosition(x, y + h / 2, z);
+    const b = (lista, lx, ly, lz, sx, sy, sz) => lista.push(M4.clone().multiply(new T.Matrix4().makeTranslation(lx, ly, lz)).multiply(new T.Matrix4().makeScale(sx, sy, sz)));
+    b(barras, 0, 0, -.045, w, h, .05); // fundo do caixilho
+    b(barras, 0, h / 2 - .03, .0, w, .06, .1); b(barras, 0, -h / 2 + .03, .0, w, .06, .1); b(barras, -w / 2 + .03, 0, 0, .06, h - .12, .1); b(barras, w / 2 - .03, 0, 0, .06, h - .12, .1);
+    b(luzes, 0, h / 2 - .07, .03, w - .12, .018, .02);
+    const n = Math.max(1, Math.round(w / 1.45)), l = (w - .12) / n;
+    for (let i = 0; i < n; i++) {
+      const v = new T.Mesh(vitrais[nv++ % 4], matVidraca); v.matrixAutoUpdate = false;
+      v.matrix.copy(M4).multiply(new T.Matrix4().makeTranslation(-w / 2 + .06 + l * (i + .5), 0, -.005)).multiply(new T.Matrix4().makeScale(l, h - .12, 1)); G.add(v);
+      if (i) b(barras, -w / 2 + .06 + l * i, 0, .0, .035, h - .12, .07);
+    }
+  }
+  const zf = W / 2 + .045, yT = B + .2, yS = H2 + .2;
+  // frentes
+  janela(-1.5, yT, zf, 8.4, 2.4, 0); janela(-3.6, yS, zf, 5.9, 2.4, 0); janela(6.55, yS, -W / 2 + .045, 6.2, 2.4, 0);
+  // fachada posterior: térreo, pavimento superior e suíte com saída para a sacada
+  janela(-3.05, yT, -1.5 * W - .045, 5.0, 2.4, PI); janela(3.05, yT, -1.5 * W - .045, 5.0, 2.4, PI);
+  janela(.95, yS, -1.5 * W - .045, 5.2, 2.4, PI); janela(7.05, yS, -1.5 * W - .045, 5.2, 2.4, PI);
+  janela(-7.6, yS, -W / 2 - .045, 2.4, 2.4, PI); janela(-4.1, yS, -W / 2 - .045, 3.4, 2.4, PI);
+  // laterais dos quatro containers, encaixadas entre os montantes
+  [[-L / 2, 0, B, -1], [-L / 2, -W, B, -1], [L / 2, 0, B, 1], [L / 2, -W, B, 1], [-3 - L / 2, 0, H2, -1], [-3 + L / 2, 0, H2, 1], [4 - L / 2, -W, H2, -1], [4 + L / 2, -W, H2, 1]]
+    .forEach(([x, z, y, s]) => janela(x + s * .012, y + .15, z, W - .3, H - .3, s * PI / 2));
+  const caixa1 = new T.BoxGeometry(1, 1, 1);
+  [[barras, M.moldura], [luzes, M.led]].forEach(([l, m]) => { const o = new T.InstancedMesh(caixa1, m, l.length); l.forEach((q, i) => o.setMatrixAt(i, q)); o.frustumCulled = false; o.receiveShadow = true; G.add(o); });
+
+  // ---------- SACADAS, VARANDA EM "S" E PONTE AÉREA EM "S" ----------
+  const pulsos = [];
+  (function () {
+    const ripado = canvasTex(512, 512, (g, w) => { for (let i = 0; i < 8; i++) { const t = 118 + (i * 41 % 34); g.fillStyle = `rgb(${t + 34},${t - 14},${t - 58})`; g.fillRect(0, i * 64, w, 64); for (let k = 0; k < 60; k++) { g.fillStyle = `rgba(60,30,10,${Math.random() * .16})`; g.fillRect(Math.random() * w, i * 64 + Math.random() * 64, 60 + Math.random() * 160, 1.5); } g.fillStyle = "rgba(20,10,4,.75)"; g.fillRect(0, i * 64, w, 3); } }, [.8, .8]);
+    const mPiso = new T.MeshStandardMaterial({ map: ripado, roughness: .55, envMapIntensity: .35 });
+    const mFita = new T.MeshStandardMaterial({ color: 0xe9edf1, metalness: .55, roughness: .3, envMapIntensity: .8 });
+    const mTecido = new T.MeshStandardMaterial({ color: 0xf4ecdf, roughness: .92, envMapIntensity: .2 }), mBase = new T.MeshStandardMaterial({ color: 0x3a2618, roughness: .5 });
+    const mAlm = new T.MeshStandardMaterial({ color: 0xe8741a, roughness: .9 }), mAlm2 = new T.MeshStandardMaterial({ color: 0x1c3450, roughness: .9 });
+    const mGuarda = new T.MeshPhysicalMaterial({ color: 0xcfeaff, transparent: true, opacity: .16, roughness: .02, envMapIntensity: 1.2, side: T.DoubleSide, depthWrite: false });
+    const azul = new T.MeshBasicMaterial({ color: 0x3fa0ff, toneMapped: false }), quente = new T.MeshBasicMaterial({ color: 0xffdca6, toneMapped: false });
+    const add = (g, m, sombra) => { const o = new T.Mesh(g, m); o.castShadow = !!sombra; o.receiveShadow = true; G.add(o); return o; };
+    const tubo = (pts, r, m, dy = 0) => add(new T.TubeGeometry(new T.CatmullRomCurve3(pts.map(p => new T.Vector3(p.x, p.y + dy, p.z)), false, "centripetal"), Math.max(8, pts.length * 2), r, 6), m);
+    function fita(a, b, m) { // superfície entre duas linhas de pontos
+      const v = [], u = [], ix = []; let s = 0;
+      a.forEach((p, k) => { if (k) s += p.distanceTo(a[k - 1]); v.push(p.x, p.y, p.z, b[k].x, b[k].y, b[k].z); u.push(s, 0, s, 1); if (k) { const i = k * 2 - 2; ix.push(i, i + 1, i + 2, i + 1, i + 3, i + 2); } });
+      const g = new T.BufferGeometry(); g.setAttribute("position", new T.Float32BufferAttribute(v, 3)); g.setAttribute("uv", new T.Float32BufferAttribute(u, 2)); g.setIndex(ix); g.computeVertexNormals(); return add(g, m);
+    }
+    const sobe = (pts, dy) => pts.map(p => new T.Vector3(p.x, p.y + dy, p.z));
+    // guarda-corpo de 1,10 m: vidro, corrimão de inox e luz embutida na base e sob o corrimão
+    function guarda(pts, luz) { fita(sobe(pts, .02), sobe(pts, 1.06), mGuarda); tubo(pts, .028, M.inox, 1.08); tubo(pts, .013, luz, 1.045); tubo(pts, .018, luz, .02); }
+    function laje(pts, y, e) { const f = new T.Shape(pts.map(p => new T.Vector2(p[0], p[1]))), g = new T.ExtrudeGeometry(f, { depth: e, bevelEnabled: false, curveSegments: 24 }); g.rotateX(PI / 2); const o = add(g, [mPiso, mFita], true); o.position.y = y; return o; }
+    const arred = (x0, z0, x1, z1, r) => { // borda livre com cantos arredondados, de (x0,z0) a (x1,z0), avançando até z1
+      const s = Math.sign(z1 - z0), l = [[x0, z0]], c = (cx_, cz, a, b) => { for (let i = 0; i <= 10; i++) { const t = a + (b - a) * i / 10; l.push([cx_ + Math.cos(t) * r, cz + Math.sin(t) * r * s]); } };
+      c(x0 + r, z1 - s * r, PI, PI / 2); c(x1 - r, z1 - s * r, PI / 2, 0); l.push([x1, z0]); return l;
+    };
+    // --- mobiliário de luxo
+    function estofado(w, d, h, m, r = .07) { const f = new T.Shape(), a = w / 2 - r, b = d / 2 - r, q = .1; f.moveTo(-a + q, -b); f.lineTo(a - q, -b); f.quadraticCurveTo(a, -b, a, -b + q); f.lineTo(a, b - q); f.quadraticCurveTo(a, b, a - q, b); f.lineTo(-a + q, b); f.quadraticCurveTo(-a, b, -a, b - q); f.lineTo(-a, -b + q); f.quadraticCurveTo(-a, -b, -a + q, -b); const g = new T.ExtrudeGeometry(f, { depth: h - 2 * r, bevelThickness: r, bevelSize: r, bevelSegments: 4, curveSegments: 6 }); g.rotateX(-PI / 2); g.translate(0, r, 0); const o = new T.Mesh(g, m); o.castShadow = o.receiveShadow = true; return o; }
+    function por(g, o, x, y, z, rx = 0, ry = 0) { o.position.set(x, y, z); o.rotation.set(rx, ry, 0); g.add(o); return o; }
+    function sofa(x, y, z, giro, comp, chaise) { // frente do assento voltada para +z local
+      const g = new T.Group(); g.position.set(x, y, z); g.rotation.y = giro; G.add(g); const n = Math.round(comp / .85), l = (comp - .4) / n;
+      por(g, new T.Mesh(new T.BoxGeometry(comp - .12, .1, .84), mBase), 0, .1, 0); por(g, new T.Mesh(new T.BoxGeometry(comp - .2, .02, .8), quente), 0, .04, 0);
+      por(g, estofado(comp, .22, .72, mTecido), 0, .13, -.4); [-1, 1].forEach(s => por(g, estofado(.2, .98, .5, mTecido), s * (comp / 2 - .1), .13, 0));
+      for (let i = 0; i < n; i++) { const px = -comp / 2 + .2 + l * (i + .5); por(g, estofado(l - .015, .78, .28, mTecido), px, .16, .09); por(g, estofado(l - .04, .18, .46, mTecido), px, .43, -.21, -.16); }
+      [[-1, mAlm], [1, mAlm2]].forEach(([s, m]) => por(g, estofado(.44, .15, .42, m, .06), s * (comp / 2 - .45), .45, -.02, -.3, s * -.25));
+      if (chaise) { const s = chaise; por(g, new T.Mesh(new T.BoxGeometry(.86, .1, .9), mBase), s * (comp / 2 - .55), .1, .86); por(g, estofado(.92, 1.0, .28, mTecido), s * (comp / 2 - .55), .16, .95); }
+    }
+    function mesa(x, y, z, r) { const g = new T.Group(); g.position.set(x, y, z); G.add(g); por(g, new T.Mesh(new T.CylinderGeometry(r, r, .05, 40), M.preto), 0, .36, 0); por(g, new T.Mesh(new T.CylinderGeometry(r * .45, r * .6, .33, 32), M.inox), 0, .17, 0); por(g, new T.Mesh(new T.TorusGeometry(r, .012, 6, 40), quente), 0, .335, 0, PI / 2); por(g, new T.Mesh(new T.SphereGeometry(.07, 14, 10), quente), r * .3, .45, 0); }
+    function vaso(x, y, z, h = 1) { const g = new T.Group(); g.position.set(x, y, z); G.add(g); por(g, new T.Mesh(new T.CylinderGeometry(.24, .17, .5, 24), M.preto), 0, .25, 0); por(g, new T.Mesh(new T.TorusGeometry(.235, .012, 6, 28), quente), 0, .49, 0, PI / 2); const lam = new T.ConeGeometry(.055, h, 5); lam.translate(0, h / 2, 0); const fl = new T.InstancedMesh(lam, M.folha, 16), o = new T.Object3D(); o.rotation.order = "YXZ"; o.position.y = .46; for (let i = 0; i < 16; i++) { o.rotation.y = i * 2.4; o.rotation.x = .18 + (i % 4) * .2; o.updateMatrix(); fl.setMatrixAt(i, o.matrix); } fl.castShadow = true; g.add(fl); }
+    function luminaria(x, y, z) { cx(.05, .5, .05, x, y + .25, z, M.preto, false); cx(.13, .16, .13, x, y + .56, z, quente, false); }
+
+    function cama(x, z) { // cama redonda de descanso
+      const g = new T.Group(); g.position.set(x, YV, z); G.add(g); por(g, new T.Mesh(new T.CylinderGeometry(.72, .66, .16, 40), mBase), 0, .12, 0); por(g, new T.Mesh(new T.TorusGeometry(.66, .014, 6, 44), quente), 0, .04, 0, PI / 2);
+      const f = new T.Shape(); f.absarc(0, 0, .7, 0, PI * 2); const q = new T.ExtrudeGeometry(f, { depth: .14, bevelThickness: .07, bevelSize: .07, bevelSegments: 4, curveSegments: 36 }); q.rotateX(-PI / 2); por(g, new T.Mesh(q, mTecido), 0, .27, 0);
+      [[-.25, mAlm], [.25, mAlm2]].forEach(([dx, m]) => por(g, estofado(.44, .15, .42, m, .06), dx, .5, -.42, -.3)); }
+    // borda livre em "S" contínua: passa pelos pontos com curvatura suave e chega perpendicular à parede
+    const bordaS = l => new T.CatmullRomCurve3(l.map(p => new T.Vector3(p[0], YV, p[1])), false, "catmullrom", .5).getPoints(l.length * 9);
+    function sacadaS(livres, parede, e, lado) {
+      const p = bordaS(livres), o = p.map(q => [q.x, q.z]); laje(o.concat(parede), YV, e); guarda(p, quente); tubo(p, .022, M.ledBranco, -e - .005);
+      const n = p.map((q, i) => { const u = p[Math.max(0, i - 1)], v = p[Math.min(p.length - 1, i + 1)], dx = v.x - u.x, dz = v.z - u.z, h = Math.hypot(dx, dz); return new T.Vector3(q.x + dz / h * .3 * lado, YV, q.z - dx / h * .3 * lado); });
+      tubo(n.slice(5, -5), .012, quente, .008); // filete de luz no piso acompanhando o "S"
+    }
+    // --- SACADA 1 (frente, suíte): "S" de 6,45 m de frente e até 3,0 m de profundidade, atirantada
+    {
+      sacadaS([[-6.75, zf - .02], [-6.8, 2.35], [-6.35, 3.6], [-5.2, 4.3], [-3.9, 4.1], [-2.8, 3.32], [-1.85, 2.98], [-.85, 2.98], [-.3, 2.3], [-.3, zf - .02]], [], .22, 1);
+      sofa(-4.62, YV, 1.95, 0, 3.0, 1); mesa(-5.05, YV, 3.05, .36); cama(-1.45, 2.05); vaso(-6.42, YV, 1.62, .7); vaso(-2.6, YV, 1.58, .8); luminaria(-5.75, YV, 3.6);
+      [[-6.45, 3.0], [-.62, 2.1]].forEach(([x, z]) => { const a = new T.Vector3(x, H2 + H - .07, W / 2), c = new T.Vector3(x, YV - .1, z), d = c.clone().sub(a), o = add(new T.CylinderGeometry(.022, .022, d.length(), 10), M.inox); o.position.copy(a).addScaledVector(d, .5); o.quaternion.setFromUnitVectors(new T.Vector3(0, 1, 0), d.clone().normalize()); });
+    }
+    // --- SACADA 2 (posterior): "S" de 10 m ligando as duas suítes, apoiada no teto do térreo
+    { const z0 = -W / 2 - .03, z1 = -1.5 * W - .03;
+      sacadaS([[-6.15, z0], [-6.2, -2.5], [-5.95, -4.3], [-5.0, -5.75], [-3.5, -6.2], [-2.0, -5.7], [-.8, -4.95], [.5, -4.85], [1.9, -5.7], [3.1, -5.75], [3.85, -4.95], [3.9, z1]], [[-2.13, z1], [-2.13, z0]], .25, -1);
+      sofa(-3.95, YV, -2.5, PI, 3.0, 1); mesa(-3.5, YV, -3.68, .34); cama(-3.3, -5.2); sofa(1.9, YV, -4.25, PI, 2.4, 0); mesa(1.9, YV, -5.12, .27); vaso(-5.82, YV, -1.6, .75); vaso(-.5, YV, -4.05, .8); vaso(3.5, YV, -4.2, .7); luminaria(-5.3, YV, -4.95);
+    }
+    // --- VARANDA-LOUNGE EM "S" na saída do pavimento superior
+    const SV = new T.CubicBezierCurve(new T.Vector2(3.13, 2.0), new T.Vector2(5.2, 4.5), new T.Vector2(7.3, .1), new T.Vector2(10.3, 1.75)), pv = SV.getPoints(48);
+    const z0 = -W / 2 + .1, livre = pv.map(p => [p.x, p.y]); for (let i = 1; i <= 8; i++) { const t = PI / 2 * (1 - i / 8) ; livre.push([10.3 + Math.cos(t) * .55, 1.2 + Math.sin(t) * .55]); } livre.push([10.85, -1.0]);
+    const X0 = 8.1, meia = .68, zS = x => { for (let i = 1; i < pv.length; i++) if (pv[i].x >= x) { const f = (x - pv[i - 1].x) / (pv[i].x - pv[i - 1].x); return pv[i - 1].y + (pv[i].y - pv[i - 1].y) * f; } };
+    // a laje é dividida pelo caminho de vidro, que nasce na porta do container
+    const cE = [X0 - meia, zS(X0 - meia)], cD = [X0 + meia, zS(X0 + meia)], lE = livre.filter(p => p[0] < cE[0] - .01).concat([cE]), lD = [cD].concat(livre.filter(p => p[0] > cD[0] + .01));
+    laje([[3.13, z0]].concat(lE, [[cE[0], z0]]), YV, .25); laje([[cD[0], z0]].concat(lD, [[10.85, z0]]), YV, .25);
+    const P3 = l => l.map(p => new T.Vector3(p[0], YV, p[1]));
+    guarda(P3([[3.13, zf + .05]].concat(lE)), quente); guarda(P3(lD.concat([[10.85, z0]])), quente);
+    tubo(P3(lE), .022, M.ledBranco, -.255); tubo(P3(lD), .022, M.ledBranco, -.255);
+{ const fio = pv.map((p, i) => { const t = SV.getTangent(i / 48); return [p.x + t.y * .32, p.y - t.x * .32]; }).filter(p => p[0] > 3.3);
+      [fio.filter(p => p[0] < X0 - meia - .05), fio.filter(p => p[0] > X0 + meia + .05)].forEach(l => tubo(P3(l), .012, quente, .008)); }
+    { // sofá curvo voltado para a piscina, com lareira ecológica ao centro
+      const g = new T.Group(); g.position.set(5.15, YV, 1.15); G.add(g);
+      const setor = (r0, r1, a0, a1, h, m, r = .06) => { const f = new T.Shape(); f.absarc(0, 0, r1 - r, a0, a1, false); f.absarc(0, 0, r0 + r, a1, a0, true); const q = new T.ExtrudeGeometry(f, { depth: h - 2 * r, bevelThickness: r, bevelSize: r, bevelSegments: 4, curveSegments: 28 }); q.rotateX(-PI / 2); q.translate(0, r, 0); const o = new T.Mesh(q, m); o.castShadow = o.receiveShadow = true; g.add(o); return o; };
+      const a0 = -.12, a1 = PI + .12, n = 5; setor(.95, 1.72, a0, a1, .14, mBase, .02).position.y = .05; setor(1.0, 1.68, a0, a1, .03, quente, .005).position.y = .02;
+      for (let i = 0; i < n; i++) { const p = (a1 - a0) / n, s = a0 + p * i + .02, f = s + p - .04; setor(.9, 1.56, s, f, .28, mTecido).position.y = .17; setor(1.42, 1.62, s, f, .44, mTecido).position.y = .42; }
+      setor(1.58, 1.78, a0, a1, .68, mTecido).position.y = .12;
+      [.35, 1.1, 2.05, 2.8].forEach((a, i) => { const o = estofado(.42, .15, .4, i % 2 ? mAlm2 : mAlm, .06); o.position.set(Math.cos(a) * 1.3, .46, -Math.sin(a) * 1.3); o.rotation.order = "YXZ"; o.rotation.y = a - PI / 2; o.rotation.x = -.28; g.add(o); });
+      por(g, new T.Mesh(new T.CylinderGeometry(.44, .36, .34, 40), M.preto), 0, .17, 0); por(g, new T.Mesh(new T.TorusGeometry(.44, .013, 6, 44), quente), 0, .34, 0, PI / 2);
+      const cone = new T.LatheGeometry([[0, 0], [.035, .03], [.05, .1], [.04, .2], [.018, .31], [0, .4]].map(q => new T.Vector2(q[0], q[1])), 10);
+      const fogo = new T.ShaderMaterial({ transparent: true, depthWrite: false, blending: T.AdditiveBlending, vertexShader: "varying float a; void main(){ a = position.y / .4; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }", fragmentShader: "varying float a; void main(){ gl_FragColor = vec4(mix(vec3(1., .5, .1), vec3(.9, .13, .0), a), .5 * (1. - a)); }" });
+      const ch = []; for (let i = 0; i < 9; i++) { const o = new T.Mesh(cone, fogo); o.position.set(Math.cos(i * 2.4) * .2 * Math.sqrt(i / 9), .34, Math.sin(i * 2.4) * .2 * Math.sqrt(i / 9)); g.add(o); ch.push(o); }
+      pulsos.push(t => ch.forEach((o, i) => o.scale.set(1, .65 + .45 * Math.sin(t * 7 + i * 1.9) * Math.sin(t * 4.3 + i), 1)));
+    }
+    cama(9.95, .1);
+    vaso(3.55, YV, -.75); vaso(10.42, YV, -.8, .8);
+    if (!movel) { const l = new T.PointLight(0xffc98a, 1.1, 8, 2); l.position.set(5.2, YV + 1.9, 1.4); G.add(l); }
+
+    // --- PONTE AÉREA EM "S": piso de vidro, luz azul por baixo, rampa de 8,33 % e avanço de 50 cm sobre a água
+    const zBorda = P.z0 + .125 + .5, LP = 1.3;
+    const zIni = pv.reduce((a, p) => Math.abs(p.x - X0) < Math.abs(a.x - X0) ? p : a).y - .02;
+    const eixo = new T.CubicBezierCurve(new T.Vector2(X0, zIni), new T.Vector2(X0, zIni + 2.8), new T.Vector2(13.3, zBorda - 2.7), new T.Vector2(13.3, zBorda)), N = 72;
+    const cen = [], esq = [], dir = []; let s = 0;
+    const nR = 20, zP = -W / 2 + .07; // trecho reto, em nível, da porta do container até a borda da varanda
+    for (let i = 0; i < nR; i++) { const z = zP + (zIni - zP) * i / nR; cen.push(new T.Vector3(X0, YV, z)); esq.push(new T.Vector3(X0 + LP / 2, YV, z)); dir.push(new T.Vector3(X0 - LP / 2, YV, z)); }
+    for (let i = 0; i <= N; i++) { const p = eixo.getPoint(i / N), t = eixo.getTangent(i / N); if (i) s += Math.hypot(p.x - cen[nR + i - 1].x, p.y - cen[nR + i - 1].z); const y = YV - s * .0833; cen.push(new T.Vector3(p.x, y, p.y)); esq.push(new T.Vector3(p.x + t.y * LP / 2, y, p.y - t.x * LP / 2)); dir.push(new T.Vector3(p.x - t.y * LP / 2, y, p.y + t.x * LP / 2)); }
+    const mPisoVidro = new T.MeshPhysicalMaterial({ color: 0xd8f0ff, transparent: true, opacity: .14, roughness: .02, envMapIntensity: 1.4, side: T.DoubleSide, depthWrite: false });
+    fita(esq, dir, mPisoVidro).renderOrder = 3; fita(sobe(esq, -.045), sobe(dir, -.045), mPisoVidro).renderOrder = 2;
+    [esq, dir].forEach(l => { fita(sobe(l, 0), sobe(l, -.3), M.inox); guarda(l.slice(nR), azul); tubo(l, .02, azul, -.31); });
+    // longarinas e travessas esbeltas sob o vidro
+    const mTrav = new T.MeshStandardMaterial({ color: 0x10264a, metalness: .6, roughness: .35, emissive: 0x0f4dff, emissiveIntensity: .8 }), F = nR + N, nT = Math.round((s + zIni - zP) / .6); for (let k = 0; k <= nT; k++) { const i = Math.round(k * F / nT), a = esq[i], b = dir[i], o = cx(.05, .12, LP - .06, cen[i].x, cen[i].y - .12, cen[i].z, mTrav, false); o.rotation.y = Math.atan2(b.x - a.x, b.z - a.z); }
+    // luz azul em várias tonalidades, com lúmens variando ao longo do percurso
+    const mAzul = new T.ShaderMaterial({ uniforms: { t: { value: 0 }, f: { value: 1 } }, transparent: true, depthWrite: false, side: T.DoubleSide,
+      vertexShader: "varying vec2 q; void main(){ q = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.); }",
+      fragmentShader: "uniform float t; uniform float f; varying vec2 q; void main(){ float s = q.x, v = abs(q.y - .5) * 2.;"
+        + " float a = .5 + .5 * sin(s * 2.1 - t * 1.7), b = .5 + .5 * sin(s * 5.3 + t * 2.6 + 1.3), c = .5 + .5 * sin(s * .9 - t * .8);"
+        + " vec3 cor = mix(vec3(.01, .07, .85), vec3(.0, .36, 1.), a); cor = mix(cor, vec3(.15, .85, 1.), b * b * .7); cor = mix(cor, vec3(.05, .16, 1.), c * .3);"
+        + " float fio = exp(-pow(fract(s * 3.333) - .5, 2.) * 26.); float lum = (.3 + .7 * a * c + .35 * b) * (.45 + .55 * fio) * (.55 + .75 * v * v); gl_FragColor = vec4(cor * (.45 + 1.15 * lum), (.42 + .4 * min(lum, 1.)) * f); }" });
+    fita(sobe(esq, -.2), sobe(dir, -.2), mAzul).renderOrder = 1; pulsos.push(t => { mAzul.uniforms.t.value = t; });
+    // reflexo azul projetado no pátio e na água
+    const chaoAzul = mAzul.clone(); chaoAzul.uniforms.f.value = .3; const no = (l, y) => l.map(p => new T.Vector3(p.x, y, p.z)); const seco = cen.map((p, i) => i).filter(i => Math.max(esq[i].z, dir[i].z) < P.z0 - .15);
+    fita(no(seco.map(i => esq[i]), .125), no(seco.map(i => dir[i]), .125), chaoAzul); pulsos.push(t => { chaoAzul.uniforms.t.value = t; });
+    const la = new T.PointLight(0x2a7bff, 2, 9, 2); la.position.set(10.8, 2.3, 2.6); G.add(la); pulsos.push(t => { la.intensity = 1.5 + .9 * Math.sin(t * 1.7) * Math.sin(t * .9); });
+    // borda de salto: perfil de inox com luz e alças; poço de salto sinalizado na água
+    const fimE = esq[F], fimD = dir[F]; tubo([fimE, fimE.clone().lerp(fimD, .5), fimD], .022, azul, -.03);
+    const poco = add(new T.CircleGeometry(1.5, 48), new T.MeshBasicMaterial({ color: 0x012a66, transparent: true, opacity: .42, depthWrite: false })); poco.rotation.x = -PI / 2; poco.position.set(13.3, P.h + .012, 5.95); poco.renderOrder = 2;
+    const aro = add(new T.RingGeometry(1.47, 1.53, 64), new T.MeshBasicMaterial({ color: 0x9fe0ff, transparent: true, opacity: .8, depthWrite: false })); aro.rotation.x = -PI / 2; aro.position.set(13.3, P.h + .016, 5.95); aro.renderOrder = 3;
+    // uma única lâmina oficial, a 1,00 m do fim do caminho, transversal à ponte: recebe as duas longarinas
+    let iL = F, d = 0; while (d < 1) { d += cen[iL].distanceTo(cen[iL - 1]); iL--; }
+    { const c = cen[iL], topoY = c.y - .3, k = (topoY - .115) / (H2 - PISO); lamina(c.x + .8 * k, c.z - .04, 1, { k, prof: .36, piso: .115, topo: topoY, camadas: movel ? 8 : 14 }); }
+    // ancoragem no container: chapas de topo com chumbadores nas longarinas, fixadas na viga inferior e na lâmina da casa
+    [-1, 1].forEach(q => { const x = X0 + q * LP / 2; cx(.3, .34, .16, x, YV - .24, -W / 2 - .03, M.canto); cx(.12, .3, .1, x, YV - .16, -W / 2 + .06, M.inox, false);
+      [-.1, .1].forEach(dx => [-.13, -.33].forEach(dy => { const p = add(new T.CylinderGeometry(.022, .022, .04, 6), M.inox); p.rotation.x = PI / 2; p.position.set(x + dx, YV + dy, -W / 2 + .065); })); });
+  })();
+
   // ---------- drone vigia de alta tecnologia ----------
   const D = new T.Group(); D.scale.setScalar(.65); cena.add(D);
   (function () {
@@ -493,7 +657,7 @@
     for (let k = 0; k < 11; k++) { const a = k / 11 * PI * 2 + h; const f = new T.Mesh(folhaGeo, M.folha); f.position.set(x, h, z); f.rotation.y = a; f.castShadow = true; G.add(f); }
     if (!movel) { const up = new T.PointLight(0xffc27a, .6, 7, 2); up.position.set(x + .5, .3, z + .5); cena.add(up); }
   }
-  [[2.6, -32.2, 6.4], [-12.9, -28.3, 5.8], [-25.1, -17.2, 6.6], [-30.4, -0.4, 6.0], [-26.3, 16.8, 6.5], [-13.4, 29.7, 5.8], [31, 7.5, 5.8]].forEach(p => palmeira(...p));
+  [[2.6, -32.2, 6.4], [-12.9, -28.3, 5.8], [-25.1, -17.2, 6.6], [-30.4, -0.4, 6.0], [-26.3, 16.8, 6.5], [-13.4, 29.7, 5.8], [25, -27, 6.2]].forEach(p => palmeira(...p));
   for (let i = 0; i < 18; i++) { const x = -14 + i * 2.4; const b = new T.Mesh(new T.CylinderGeometry(.07, .07, .4, 8), M.led); b.position.set(x, .2, 13.2); G.add(b); }
 
   // ---------- totem Bruce Containers (igual ao do filme) ----------
@@ -536,7 +700,7 @@
     tempo += dt;
     if (auto && !reduzir) alvoAng += dt * 0.11; // ~57 s por volta completa
     ang += (alvoAng - ang) * 0.06;
-    const perto = Math.max(0, Math.cos(ang - 1.85)), R = (cam.aspect < 1 ? 36 : 27.5) + 13 * perto * perto;
+    const perto = Math.max(0, Math.cos(ang - 1.85)), R = (cam.aspect < 1 ? 37 : 29) + 13 * perto * perto;
     cam.position.set(MIRA.x + Math.sin(ang) * R, 8.4 + Math.sin(ang * .5) * 1.4 + perto * perto * 4, MIRA.z + Math.cos(ang) * R);
     cam.lookAt(MIRA.x + perto * 1.5, 2.9, MIRA.z);
 
@@ -580,6 +744,7 @@
       e.g.rotation.set(0, 0, 0); e.g.rotation.order = "YXZ"; e.g.rotation.y = az; e.g.rotation.x = -(e.el + Math.sin(tempo * 1.3 + e.fase) * .08);
       e.f.material.uniforms.forca.value = .8 + Math.sin(tempo * 3 + e.fase) * .35;
     });
+    pulsos.forEach(f => f(tempo));
     // assinatura a laser: lúmens sobem ao máximo, estouram e recuam ao mínimo
     laser.forEach((l, k) => {
       const f = (tempo * .275 + (k >> 1) * .5) % 1, sobe = f < .32 ? f / .32 : f < .5 ? 1 : Math.max(0, 1 - (f - .5) / .42);
