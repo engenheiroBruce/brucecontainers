@@ -310,7 +310,7 @@
     for (let k = 0; k < 11; k++) { const a = k / 11 * PI * 2 + h; const f = new T.Mesh(folhaGeo, M.folha); f.position.set(x, h, z); f.rotation.y = a; f.castShadow = true; G.add(f); }
     if (!movel) { const up = new T.PointLight(0xffc27a, .6, 7, 2); up.position.set(x + .5, .3, z + .5); cena.add(up); }
   }
-  [[-12, 8, 7], [-13, -6, 8], [18, 11, 7.5], [-6, 12, 6.5], [13, -8, 8], [30, 6, 7]].forEach(p => palmeira(...p));
+  [[-12, 8, 7], [-13, -6, 8], [18, 11, 7.5], [-19, 14, 6.5], [13, -8, 8], [30, 6, 7]].forEach(p => palmeira(...p));
   for (let i = 0; i < 18; i++) { const x = -14 + i * 2.4; const b = new T.Mesh(new T.CylinderGeometry(.07, .07, .4, 8), M.led); b.position.set(x, .2, 13.2); G.add(b); }
 
   // ---------- totem Bruce Containers (igual ao do filme) ----------
