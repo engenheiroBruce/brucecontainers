@@ -58,13 +58,14 @@
   /* ---------- vitrine (tela dividida com carrossel) ---------- */
   function vitrine() {
     const box = $("#vit-slides"), leg = $("#vit-legenda"), pts = $("#vit-pontos");
-    const S = [{ img: "img/bruce-containers-capa.jpg", titulo: "Bruce Containers · engenharia em cada detalhe", pos: "center 35%" }].concat(D.projetos.map(p => ({ img: p.img, titulo: p.titulo, pos: "center" })));
-    box.innerHTML = S.map((s, i) => `<figure class="${i ? "" : "on"}"><img src="${esc(s.img)}" alt="${esc(s.titulo)}" loading="${i < 2 ? "eager" : "lazy"}" decoding="async" data-pos="${esc(s.pos)}"></figure>`).join("");
-    box.querySelectorAll("img").forEach(im => im.style.objectPosition = im.dataset.pos);
+    const S = [{ img: "img/bruce-containers-capa.jpg", video: "img/capa-assinatura-laser.mp4", dur: 9600, titulo: "Bruce Containers · engenharia em cada detalhe", pos: "center 35%" }].concat(D.projetos.map(p => ({ img: p.img, titulo: p.titulo, pos: "center" })));
+    box.innerHTML = S.map((s, i) => `<figure class="${i ? "" : "on"}">${s.video ? `<video muted playsinline preload="auto" poster="${esc(s.img)}" src="${esc(s.video)}" aria-label="${esc(s.titulo)}" data-pos="${esc(s.pos)}"></video>` : `<img src="${esc(s.img)}" alt="${esc(s.titulo)}" loading="${i < 2 ? "eager" : "lazy"}" decoding="async" data-pos="${esc(s.pos)}">`}</figure>`).join("");
+    box.querySelectorAll("img,video").forEach(im => im.style.objectPosition = im.dataset.pos);
+    box.querySelectorAll("video").forEach(v => { Object.assign(v.style, { width: "100%", height: "100%", objectFit: "cover", display: "block" }); v.muted = true; });
     pts.innerHTML = S.map((_, i) => `<button type="button" class="${i ? "" : "on"}" aria-label="Imagem ${i + 1}"></button>`).join("");
     let at = 0, t, pausa = false;
-    const vai = i => { at = (i + S.length) % S.length; box.querySelectorAll("figure").forEach((f, k) => f.classList.toggle("on", k === at)); pts.querySelectorAll("button").forEach((b, k) => b.classList.toggle("on", k === at)); leg.textContent = S[at].titulo; };
-    const ciclo = () => { clearInterval(t); t = setInterval(() => { if (!pausa && !document.hidden) vai(at + 1); }, 5200); };
+    const vai = i => { at = (i + S.length) % S.length; box.querySelectorAll("figure").forEach((f, k) => { f.classList.toggle("on", k === at); const v = f.querySelector("video"); if (v) { if (k === at) { try { v.currentTime = 0; } catch (e) {} const p = v.play(); if (p && p.catch) p.catch(() => {}); } else v.pause(); } }); pts.querySelectorAll("button").forEach((b, k) => b.classList.toggle("on", k === at)); leg.textContent = S[at].titulo; };
+    const ciclo = () => { clearTimeout(t); t = setTimeout(function passo() { if (!pausa && !document.hidden) vai(at + 1); t = setTimeout(passo, S[at].dur || 5200); }, S[at].dur || 5200); };
     pts.onclick = e => { const b = e.target.closest("button"); if (!b) return; vai([...pts.children].indexOf(b)); ciclo(); };
     const tela = $("#vit-tela"); tela.addEventListener("mouseenter", () => pausa = true); tela.addEventListener("mouseleave", () => pausa = false);
     let x0 = null; tela.addEventListener("touchstart", e => x0 = e.touches[0].clientX, { passive: true }); tela.addEventListener("touchend", e => { if (x0 == null) return; const dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 40) { vai(at + (dx < 0 ? 1 : -1)); ciclo(); } x0 = null; });
