@@ -1,0 +1,717 @@
+{
+ "trilha": "exclusivos/trilha.mp3",
+ "capitulos": [
+  {
+   "sigla": "",
+   "titulo": "Projetos exclusivos",
+   "tela": "cheia",
+   "texto": "Como se cria um projeto de alto padrão em containers, etapa por etapa, do zero absoluto ao produto final.",
+   "cenas": [
+    {
+     "k": "img",
+     "src": "exclusivos/img/mansao-7.jpg",
+     "t": 7,
+     "rot": ""
+    },
+    {
+     "k": "img",
+     "src": "exclusivos/img/mansao-0.jpg",
+     "t": 7,
+     "rot": ""
+    }
+   ],
+   "voz": "audio/ex01.mp3",
+   "vozSeg": 9.9
+  },
+  {
+   "sigla": "ABNT NBR 16636-1 e 16636-2",
+   "titulo": "O caminho é definido por norma",
+   "texto": "Um projeto não começa no desenho. Ele percorre etapas normatizadas, e nenhuma libera a seguinte antes de estar resolvida.",
+   "cenas": [
+    {
+     "k": "etapas",
+     "t": 20,
+     "itens": [
+      [
+       "LV-PRE",
+       "Levantamento de informações preliminares"
+      ],
+      [
+       "PGN",
+       "Programa geral de necessidades"
+      ],
+      [
+       "EVE",
+       "Estudo de viabilidade do empreendimento"
+      ],
+      [
+       "LVIT-ARQ",
+       "Levantamento de informações técnicas específicas"
+      ],
+      [
+       "LV-ARQ",
+       "Levantamento de dados para arquitetura"
+      ],
+      [
+       "PN-ARQ",
+       "Programa de necessidades de arquitetura"
+      ],
+      [
+       "EV-ARQ",
+       "Estudo de viabilidade de arquitetura"
+      ],
+      [
+       "EP-ARQ",
+       "Estudo preliminar"
+      ],
+      [
+       "AP-ARQ",
+       "Anteprojeto"
+      ],
+      [
+       "PL-ARQ",
+       "Projeto para licenciamentos"
+      ],
+      [
+       "PE-ARQ",
+       "Projeto para execução"
+      ]
+     ]
+    }
+   ],
+   "voz": "audio/ex02.mp3",
+   "vozSeg": 11.5
+  },
+  {
+   "sigla": "LV-PRE · PGN",
+   "titulo": "Análise e levantamento",
+   "texto": "Terreno, sol, vento, solo, acessos, legislação municipal e o modo de vida de quem vai morar. Tudo o que não for levantado aqui aparece mais tarde como custo de obra.",
+   "cenas": [
+    {
+     "k": "img",
+     "src": "exclusivos/img/traco0.jpg",
+     "t": 12,
+     "rot": "Traço de concepção"
+    }
+   ],
+   "voz": "audio/ex03.mp3",
+   "vozSeg": 10.9
+  },
+  {
+   "sigla": "EVE · EV-ARQ",
+   "titulo": "Viabilidade técnica e estrutural",
+   "texto": "O container nasce para carregar peso pelos quatro cantos. Deslocar um sobre o outro, abrir vãos e pendurar sacadas muda o caminho das cargas. A viabilidade responde se a ideia fica de pé antes de ela virar desenho.",
+   "cenas": [
+    {
+     "k": "img",
+     "src": "exclusivos/img/traco4.jpg",
+     "t": 8,
+     "rot": "Ponte de vidro, estudo de apoio"
+    },
+    {
+     "k": "img",
+     "src": "exclusivos/img/mansao-3.jpg",
+     "t": 8,
+     "rot": ""
+    }
+   ],
+   "voz": "audio/ex04.mp3",
+   "vozSeg": 17.7
+  },
+  {
+   "sigla": "EP-ARQ",
+   "titulo": "Concepção",
+   "texto": "Quatro containers de 40 pés High Cube, balanços opostos, sacadas em “S”, ponte de vidro sobre a água e uma lâmina curva de aço. O mesmo ângulo, do traço ao fotorrealismo.",
+   "cenas": [
+    {
+     "k": "comp",
+     "a": "exclusivos/img/traco0.jpg",
+     "b": "exclusivos/img/mansao-0.jpg",
+     "t": 13,
+     "rot": "Do traço ao render"
+    },
+    {
+     "k": "comp",
+     "a": "exclusivos/img/traco4.jpg",
+     "b": "exclusivos/img/mansao-4.jpg",
+     "t": 13,
+     "rot": "Do traço ao render"
+    }
+   ],
+   "voz": "audio/ex05.mp3",
+   "vozSeg": 15.8
+  },
+  {
+   "sigla": "AP-ARQ · NBR 6492 · NBR 16752",
+   "titulo": "Implantação e elevações",
+   "texto": "A concepção passa a ter medida. Planta, quadro de áreas, níveis e as quatro elevações saem do mesmo modelo tridimensional, em folha normatizada, com cotas pela NBR 17068.",
+   "cenas": [
+    {
+     "k": "prancha",
+     "src": "exclusivos/pranchas/pr-01.webp",
+     "v": [
+      [
+       0,
+       0,
+       841,
+       594
+      ],
+      [
+       28,
+       18,
+       650,
+       378
+      ],
+      [
+       26,
+       414,
+       620,
+       170
+      ],
+      [
+       655,
+       384,
+       180,
+       204
+      ],
+      [
+       0,
+       0,
+       841,
+       594
+      ]
+     ],
+     "t": 29,
+     "rot": "Prancha PR-01"
+    },
+    {
+     "k": "prancha",
+     "src": "exclusivos/pranchas/pr-02.webp",
+     "v": [
+      [
+       0,
+       0,
+       841,
+       594
+      ],
+      [
+       30,
+       14,
+       700,
+       178
+      ],
+      [
+       30,
+       196,
+       700,
+       180
+      ],
+      [
+       30,
+       388,
+       620,
+       200
+      ],
+      [
+       0,
+       0,
+       841,
+       594
+      ]
+     ],
+     "t": 29,
+     "rot": "Prancha PR-02"
+    }
+   ],
+   "voz": "audio/ex06.mp3",
+   "vozSeg": 13.4
+  },
+  {
+   "sigla": "NBR 6120 · NBR 8681",
+   "titulo": "Ações e combinações",
+   "texto": "Primeiro, quanto pesa. O que é permanente, o que é uso e como essas parcelas se combinam no estado-limite último. O raciocínio vem escrito ao lado da conta.",
+   "cenas": [
+    {
+     "k": "a4",
+     "src": "exclusivos/folhas/calculo-01.webp",
+     "fim": 0.796,
+     "t": 14,
+     "rot": "Folha de cálculo 1 de 21"
+    },
+    {
+     "k": "a4",
+     "src": "exclusivos/folhas/calculo-02.webp",
+     "fim": 0.364,
+     "t": 10,
+     "rot": "Folha de cálculo 2 de 21"
+    }
+   ],
+   "voz": "audio/ex07.mp3",
+   "vozSeg": 13.7
+  },
+  {
+   "sigla": "NBR 6123 · NBR 8800",
+   "titulo": "Vento, estabilidade e balanço",
+   "texto": "Com vento de 45 m/s a casa resiste ao tombamento pelo peso próprio, com segurança de 1,52. Na viga de borda, o perfil mais leve passava na resistência, mas reprovou na flecha. Foi trocado.",
+   "cenas": [
+    {
+     "k": "prancha",
+     "src": "exclusivos/pranchas/pr-03.webp",
+     "v": [
+      [
+       0,
+       0,
+       841,
+       594
+      ],
+      [
+       28,
+       14,
+       620,
+       142
+      ],
+      [
+       26,
+       158,
+       310,
+       425
+      ],
+      [
+       334,
+       158,
+       312,
+       425
+      ],
+      [
+       0,
+       0,
+       841,
+       594
+      ]
+     ],
+     "t": 29,
+     "rot": "Prancha PR-03"
+    },
+    {
+     "k": "a4",
+     "src": "exclusivos/folhas/calculo-03.webp",
+     "fim": 0.781,
+     "t": 14,
+     "rot": "Folha de cálculo 3 de 21"
+    },
+    {
+     "k": "a4",
+     "src": "exclusivos/folhas/calculo-04.webp",
+     "fim": 0.837,
+     "t": 15,
+     "rot": "Folha de cálculo 4 de 21"
+    },
+    {
+     "k": "a4",
+     "src": "exclusivos/folhas/calculo-05.webp",
+     "fim": 0.772,
+     "t": 14,
+     "rot": "Folha de cálculo 5 de 21"
+    },
+    {
+     "k": "a4",
+     "src": "exclusivos/folhas/calculo-06.webp",
+     "fim": 0.752,
+     "t": 14,
+     "rot": "Folha de cálculo 6 de 21"
+    }
+   ],
+   "voz": "audio/ex08.mp3",
+   "vozSeg": 16.3
+  },
+  {
+   "sigla": "NBR 8800 · análise de grelha",
+   "titulo": "Sacada em “S”",
+   "texto": "Uma borda curva flete e torce ao mesmo tempo. Por isso ela foi calculada como grelha, não como viga reta. Resistência, flecha e frequência foram verificadas: 7,7 Hz, acima do limite adotado de 4 Hz.",
+   "cenas": [
+    {
+     "k": "prancha",
+     "src": "exclusivos/pranchas/pr-04.webp",
+     "v": [
+      [
+       0,
+       0,
+       841,
+       594
+      ],
+      [
+       32,
+       32,
+       360,
+       188
+      ],
+      [
+       394,
+       32,
+       262,
+       200
+      ],
+      [
+       26,
+       248,
+       358,
+       336
+      ],
+      [
+       380,
+       242,
+       265,
+       340
+      ],
+      [
+       0,
+       0,
+       841,
+       594
+      ]
+     ],
+     "t": 36,
+     "rot": "Prancha PR-04"
+    },
+    {
+     "k": "a4",
+     "src": "exclusivos/folhas/calculo-07.webp",
+     "fim": 0.813,
+     "t": 14,
+     "rot": "Folha de cálculo 7 de 21"
+    },
+    {
+     "k": "a4",
+     "src": "exclusivos/folhas/calculo-08.webp",
+     "fim": 0.439,
+     "t": 11,
+     "rot": "Folha de cálculo 8 de 21"
+    },
+    {
+     "k": "a4",
+     "src": "exclusivos/folhas/calculo-09.webp",
+     "fim": 0.723,
+     "t": 14,
+     "rot": "Folha de cálculo 9 de 21"
+    }
+   ],
+   "voz": "audio/ex09.mp3",
+   "vozSeg": 13.4
+  },
+  {
+   "sigla": "NBR 8800 · NBR 7199 · NBR 9050",
+   "titulo": "Ponte de vidro e lâmina de aço",
+   "texto": "Nove metros e trinta e seis de vidro em curva, engastados no container e apoiados em uma única lâmina. O vão foi testado com três arranjos de carga, e valeu o pior deles.",
+   "cenas": [
+    {
+     "k": "prancha",
+     "src": "exclusivos/pranchas/pr-05.webp",
+     "v": [
+      [
+       0,
+       0,
+       841,
+       594
+      ],
+      [
+       26,
+       18,
+       425,
+       335
+      ],
+      [
+       425,
+       18,
+       235,
+       372
+      ],
+      [
+       26,
+       384,
+       620,
+       200
+      ],
+      [
+       0,
+       0,
+       841,
+       594
+      ]
+     ],
+     "t": 29,
+     "rot": "Prancha PR-05"
+    },
+    {
+     "k": "a4",
+     "src": "exclusivos/folhas/calculo-10.webp",
+     "fim": 0.802,
+     "t": 14,
+     "rot": "Folha de cálculo 10 de 21"
+    },
+    {
+     "k": "a4",
+     "src": "exclusivos/folhas/calculo-11.webp",
+     "fim": 0.432,
+     "t": 11,
+     "rot": "Folha de cálculo 11 de 21"
+    },
+    {
+     "k": "a4",
+     "src": "exclusivos/folhas/calculo-12.webp",
+     "fim": 0.729,
+     "t": 14,
+     "rot": "Folha de cálculo 12 de 21"
+    },
+    {
+     "k": "a4",
+     "src": "exclusivos/folhas/calculo-13.webp",
+     "fim": 0.326,
+     "t": 10,
+     "rot": "Folha de cálculo 13 de 21"
+    },
+    {
+     "k": "a4",
+     "src": "exclusivos/folhas/calculo-14.webp",
+     "fim": 0.768,
+     "t": 14,
+     "rot": "Folha de cálculo 14 de 21"
+    },
+    {
+     "k": "a4",
+     "src": "exclusivos/folhas/calculo-15.webp",
+     "fim": 0.754,
+     "t": 14,
+     "rot": "Folha de cálculo 15 de 21"
+    },
+    {
+     "k": "a4",
+     "src": "exclusivos/folhas/calculo-16.webp",
+     "fim": 0.257,
+     "t": 9,
+     "rot": "Folha de cálculo 16 de 21"
+    }
+   ],
+   "voz": "audio/ex10.mp3",
+   "vozSeg": 14.4
+  },
+  {
+   "sigla": "NBR 6118 · NBR 6122 · NBR 10339",
+   "titulo": "Piscina elevada e fundação",
+   "texto": "Noventa e nove metros cúbicos de água acima do terreno. Na parede da piscina quem governa não é a resistência, é a estanqueidade: abertura de fissura de 0,015 mm para um limite de 0,20 mm.",
+   "cenas": [
+    {
+     "k": "prancha",
+     "src": "exclusivos/pranchas/pr-06.webp",
+     "v": [
+      [
+       0,
+       0,
+       841,
+       594
+      ],
+      [
+       26,
+       14,
+       620,
+       140
+      ],
+      [
+       26,
+       148,
+       620,
+       186
+      ],
+      [
+       0,
+       0,
+       841,
+       594
+      ]
+     ],
+     "t": 23,
+     "rot": "Prancha PR-06"
+    },
+    {
+     "k": "a4",
+     "src": "exclusivos/folhas/calculo-17.webp",
+     "fim": 0.721,
+     "t": 13,
+     "rot": "Folha de cálculo 17 de 21"
+    },
+    {
+     "k": "a4",
+     "src": "exclusivos/folhas/calculo-18.webp",
+     "fim": 0.815,
+     "t": 14,
+     "rot": "Folha de cálculo 18 de 21"
+    }
+   ],
+   "voz": "audio/ex11.mp3",
+   "vozSeg": 11.6
+  },
+  {
+   "sigla": "12 contraprovas independentes",
+   "titulo": "A prova dos nove",
+   "texto": "Nenhum resultado vale antes de sair igual por outro caminho. Doze valores foram recalculados por métodos independentes, e os doze fecharam.",
+   "cenas": [
+    {
+     "k": "prancha",
+     "src": "exclusivos/pranchas/pr-06.webp",
+     "v": [
+      [
+       26,
+       334,
+       620,
+       250
+      ],
+      [
+       26,
+       334,
+       330,
+       130
+      ],
+      [
+       330,
+       334,
+       316,
+       130
+      ],
+      [
+       26,
+       334,
+       620,
+       250
+      ]
+     ],
+     "t": 20,
+     "rot": "Prancha PR-06, quadro de contraprovas"
+    },
+    {
+     "k": "a4",
+     "src": "exclusivos/folhas/calculo-19.webp",
+     "fim": 0.754,
+     "t": 14,
+     "rot": "Folha de cálculo 19 de 21"
+    },
+    {
+     "k": "a4",
+     "src": "exclusivos/folhas/calculo-20.webp",
+     "fim": 0.75,
+     "t": 14,
+     "rot": "Folha de cálculo 20 de 21"
+    },
+    {
+     "k": "a4",
+     "src": "exclusivos/folhas/calculo-21.webp",
+     "fim": 0.332,
+     "t": 10,
+     "rot": "Folha de cálculo 21 de 21"
+    }
+   ],
+   "voz": "audio/ex12.mp3",
+   "vozSeg": 11.3
+  },
+  {
+   "sigla": "BIM e compatibilização",
+   "titulo": "De seis a nove softwares, ao mesmo tempo",
+   "texto": "O modelo, o cálculo e a imagem conversam entre si durante todo o projeto. Mudou uma medida, tudo é conferido de novo.",
+   "cenas": [
+    {
+     "k": "soft",
+     "t": 16,
+     "itens": [
+      [
+       "Projeto e BIM",
+       [
+        "Revit",
+        "AutoCAD",
+        "SketchUp"
+       ]
+      ],
+      [
+       "Estrutura",
+       [
+        "TQS",
+        "Análise de steel frame"
+       ]
+      ],
+      [
+       "Imagem e filme",
+       [
+        "Enscape",
+        "Twinmotion",
+        "Blender"
+       ]
+      ]
+     ]
+    }
+   ],
+   "voz": "audio/ex13.mp3",
+   "vozSeg": 11.8
+  },
+  {
+   "sigla": "PL-ARQ · PE-ARQ",
+   "titulo": "Projeto executivo completo",
+   "texto": "As seis pranchas são a síntese. O projeto executivo completo contempla mais de 26 pranchas, emitidas após sondagem, levantamento planialtimétrico e ART.",
+   "cenas": [
+    {
+     "k": "prancha",
+     "src": "exclusivos/pranchas/pr-01.webp",
+     "v": [
+      [
+       684,
+       384,
+       146,
+       80
+      ],
+      [
+       0,
+       0,
+       841,
+       594
+      ]
+     ],
+     "t": 10,
+     "rot": "Escopo do projeto executivo"
+    },
+    {
+     "k": "img",
+     "src": "exclusivos/img/mansao-2.jpg",
+     "t": 7,
+     "rot": ""
+    }
+   ],
+   "voz": "audio/ex14.mp3",
+   "vozSeg": 16.0
+  },
+  {
+   "sigla": "",
+   "titulo": "Para chegar a este filme foram várias madrugadas de afinco do Engenheiro Bruce Flôres.",
+   "tela": "cheia",
+   "frase": 1,
+   "texto": "A presente demonstração expõe, em abordagem linear e sequencial, a compatibilização das etapas do processo de criação. Tem caráter estritamente parcial e fracionado, sem pretensão de totalidade: o projeto executivo completo contempla mais de 26 pranchas, da arquitetura e da estrutura às fundações, instalações e detalhamento construtivo.",
+   "cenas": [
+    {
+     "k": "img",
+     "src": "exclusivos/img/mansao-1.jpg",
+     "t": 14,
+     "rot": ""
+    }
+   ],
+   "voz": "audio/ex15.mp3",
+   "vozSeg": 25.6
+  },
+  {
+   "sigla": "",
+   "titulo": "O filme",
+   "tela": "filme",
+   "texto": "",
+   "cenas": [
+    {
+     "k": "filme",
+     "t": 90
+    }
+   ]
+  }
+ ]
+}
