@@ -40,7 +40,6 @@
   })();
   // ---------- texturas procedurais ----------
   function canvasTex(w, h, fn, rep) { const c = document.createElement("canvas"); c.width = w; c.height = h; fn(c.getContext("2d"), w, h); const t = new T.CanvasTexture(c); t.encoding = T.sRGBEncoding; t.anisotropy = 8; if (rep) { t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(rep[0], rep[1]); } return t; }
-  const ondulada = (r, g_, b) => canvasTex(256, 8, (g, w) => { for (let x = 0; x < w; x++) { const k = 0.78 + Math.sin(x / w * PI * 16) * 0.22; g.fillStyle = `rgb(${r * k | 0},${g_ * k | 0},${b * k | 0})`; g.fillRect(x, 0, 1, 8); } }, [3, 1]);
   const porcelanato = canvasTex(512, 512, (g, w) => { g.fillStyle = "#cfc8bd"; g.fillRect(0, 0, w, w); for (let i = 0; i < 1600; i++) { g.fillStyle = `rgba(${150 + Math.random() * 60 | 0},${140 + Math.random() * 50 | 0},${130 + Math.random() * 40 | 0},.18)`; g.fillRect(Math.random() * w, Math.random() * w, 3, 3); } g.strokeStyle = "rgba(60,55,50,.55)"; g.lineWidth = 2; for (let i = 0; i <= 4; i++) { g.beginPath(); g.moveTo(i * 128, 0); g.lineTo(i * 128, w); g.stroke(); g.beginPath(); g.moveTo(0, i * 128); g.lineTo(w, i * 128); g.stroke(); } }, [10, 10]);
   const escovado = canvasTex(256, 256, (g, w) => { g.fillStyle = "#c9cdd2"; g.fillRect(0, 0, w, w); for (let y = 0; y < w; y++) { g.fillStyle = `rgba(${Math.random() < .5 ? 255 : 90},${Math.random() < .5 ? 255 : 95},${Math.random() < .5 ? 255 : 100},${Math.random() * .18})`; g.fillRect(0, y, w, 1); } }, [1, 3]);
   const aguaTex = canvasTex(256, 256, (g, w) => { g.fillStyle = "#0a7fa8"; g.fillRect(0, 0, w, w); for (let i = 0; i < 260; i++) { const x = Math.random() * w, y = Math.random() * w, r = 6 + Math.random() * 26; const gr = g.createRadialGradient(x, y, 0, x, y, r); gr.addColorStop(0, "rgba(140,240,255,.55)"); gr.addColorStop(1, "rgba(140,240,255,0)"); g.fillStyle = gr; g.fillRect(x - r, y - r, r * 2, r * 2); } }, [3, 2]);
@@ -48,8 +47,10 @@
   quedaTex.encoding = T.LinearEncoding;
 
   const M = {
-    corten: new T.MeshStandardMaterial({ map: ondulada(120, 58, 28), metalness: .45, roughness: .62, envMapIntensity: .25 }),
-    grafite: new T.MeshStandardMaterial({ map: ondulada(46, 50, 56), metalness: .65, roughness: .38, envMapIntensity: .35 }),
+    corten: new T.MeshStandardMaterial({ color: 0x7a3a1c, metalness: .4, roughness: .6, envMapIntensity: .3 }),
+    grafite: new T.MeshStandardMaterial({ color: 0x30353c, metalness: .55, roughness: .42, envMapIntensity: .45 }),
+    canto: new T.MeshStandardMaterial({ color: 0x24272c, metalness: .6, roughness: .45 }),
+    porta: new T.MeshStandardMaterial({ color: 0x6b3218, metalness: .4, roughness: .6, envMapIntensity: .3 }),
     moldura: new T.MeshStandardMaterial({ color: 0x17191d, metalness: .7, roughness: .35 }),
     vidro: new T.MeshStandardMaterial({ color: 0x0a0c10, metalness: .9, roughness: .05, emissive: 0xff9c4a, emissiveIntensity: .32, envMapIntensity: .5 }),
     led: new T.MeshBasicMaterial({ color: 0xfff1dc }),
@@ -82,52 +83,130 @@
 
   // ---------- containers ----------
   const L = 12.19, W = 2.44, H = 2.9, B = 0.35, H2 = B + H + 0.12;
+  // chapa trapezoidal na medida real: 278 mm de passo e 36 mm de profundidade nas quatro faces
+  const cascos = {};
+  function cascoGeo(comp) {
+    if (cascos[comp]) return cascos[comp];
+    const a = comp / 2 - .1, b = W / 2 - .03, d = .036, f = new T.Shape(), pts = [];
+    const lado = (x0, z0, x1, z1, nx, nz) => {
+      const l = Math.hypot(x1 - x0, z1 - z0), n = Math.round(l / .278), p = l / n, ux = (x1 - x0) / l, uz = (z1 - z0) / l;
+      for (let i = 0; i < n; i++) [[0, 0], [.25, 0], [.5, 1], [.75, 1]].forEach(([t, k]) => { const q = (i + t) * p; pts.push([x0 + ux * q + nx * d * k, z0 + uz * q + nz * d * k]); });
+    };
+    lado(-a, -b, a, -b, 0, 1); lado(a, -b, a, b, -1, 0); lado(a, b, -a, b, 0, -1); lado(-a, b, -a, -b, 1, 0);
+    pts.forEach((p, i) => i ? f.lineTo(p[0], p[1]) : f.moveTo(p[0], p[1]));
+    const g = new T.ExtrudeGeometry(f, { depth: H - .2, bevelEnabled: false }); g.rotateX(PI / 2); g.translate(0, H - .2, 0);
+    return cascos[comp] = g;
+  }
+  // cabeceira com portas de carga: 2 folhas, 4 varões e manípulos
+  function portas(x, zc, y0) {
+    cx(.03, H - .36, W - .34, x, y0 + H / 2, zc, M.porta);
+    cx(.05, H - .36, .03, x + .012, y0 + H / 2, zc, M.moldura, false);
+    [-.82, -.36, .36, .82].forEach(dz => { cx(.035, H - .3, .035, x + .045, y0 + H / 2, zc + dz, M.inox, false); cx(.03, .035, .3, x + .07, y0 + 1.15, zc + dz - Math.sign(dz) * .13, M.inox, false); });
+  }
   function container(xc, zc, y0, mat, comprimento = L) {
-    cx(comprimento - .2, H - .2, W - .06, xc, y0 + H / 2, zc, mat);
+    const casco = new T.Mesh(cascoGeo(comprimento), mat); casco.position.set(xc, y0 + .1, zc); casco.castShadow = true; casco.receiveShadow = true; G.add(casco);
+    [-1, 1].forEach(sx => [-1, 1].forEach(sz => [y0 + .06, y0 + H - .06].forEach(y => cx(.186, .124, .17, xc + sx * (comprimento / 2 - .089), y, zc + sz * (W / 2 - .081), M.canto))));
+    [-1, 1].forEach(sx => [y0 + .07, y0 + H - .07].forEach(y => cx(.14, .14, W - .3, xc + sx * (comprimento / 2 - .07), y, zc, M.moldura)));
     [[-1, -1], [-1, 1], [1, -1], [1, 1]].forEach(([sx, sz]) => cx(.15, H, .15, xc + sx * (comprimento / 2 - .075), y0 + H / 2, zc + sz * (W / 2 - .075), M.moldura));
     [y0 + .07, y0 + H - .07].forEach(y => { cx(comprimento, .14, .14, xc, y, zc + W / 2 - .07, M.moldura); cx(comprimento, .14, .14, xc, y, zc - W / 2 + .07, M.moldura); });
   }
   // térreo: dois corten lado a lado em bases de concreto
   cx(L + .6, B, 2 * W + .6, 0, B / 2, -W / 2, M.conc);
   container(0, 0, B, M.corten); container(0, -W, B, M.corten);
+  portas(L / 2 + .02, 0, B); portas(L / 2 + .02, -W, B);
+  // vigas de transição: o pavimento superior apoia nelas (antes havia um vão de 12 cm)
+  [-5.95, -2, 2, 5.95].forEach(x => cx(.2, H2 - B - H, 2 * W - .04, x, B + H + (H2 - B - H) / 2, -W / 2, M.moldura));
   // pavimento superior: dois grafite com balanços de 3 m e 4 m
   container(-3, 0, H2, M.grafite); container(4, -W, H2, M.grafite);
-  cx(L + 7.4, .1, .1, 0.5, H2 - .03, W / 2 + .02, M.moldura);
   // fachadas de vidro (frente +Z) com luz quente interna
   function vidro(x, w, y, h, z) { cx(w + .1, h + .1, .06, x, y + h / 2, z, M.moldura); cx(w, h, .07, x, y + h / 2, z + .01, M.vidro, false); const n = Math.max(1, Math.round(w / 1.6)); for (let i = 1; i < n; i++) cx(.05, h, .09, x - w / 2 + i * w / n, y + h / 2, z + .02, M.moldura); }
   vidro(-1.5, 8.4, B + .2, 2.4, W / 2 + .03); vidro(-4.2, 6.6, H2 + .2, 2.4, W / 2 + .03); vidro(7.6, 4.2, H2 + .2, 2.4, -W / 2 + .03 + 0.0);
   // cabeceiras em vidro
-  cx(.07, 2.4, 2.2, -9.1 - .03, H2 + 1.4, 0, M.vidro, false); cx(.07, 2.4, 2.2, 10.1 + .03, H2 + 1.4, -W, M.vidro, false);
+  [[-3 - L / 2, 0, -1], [4 + L / 2, -W, 1]].forEach(([xf, zc, s]) => {
+    cx(.1, H - .3, W - .32, xf - s * .05, H2 + H / 2, zc, M.moldura);
+    cx(.05, H - .46, W - .48, xf + s * .012, H2 + H / 2, zc, M.vidro, false);
+    cx(.07, H - .46, .05, xf + s * .02, H2 + H / 2, zc, M.moldura);
+  });
   // frisos de LED sob os balanços e na laje
-  cx(L + 7.2, .04, .05, 0.5, H2 - .1, W / 2 + .08, M.led, false);
-  cx(6.2, .04, .05, -6.1, H2 + H + .02, W / 2 + .02, M.ledLaranja, false);
-  cx(6.2, .04, .05, 7.1, H2 + H + .02, -W / 2 + .02, M.ledLaranja, false);
-  // lâminas curvas de aço (pilares) sob os balanços
-  function lamina(xTopo, zc, sentido) {
-    const p0 = new T.Vector3(xTopo - sentido * 2.6, 0.02, zc), p1 = new T.Vector3(xTopo - sentido * 0.2, 0.6, zc), p2 = new T.Vector3(xTopo, H2, zc);
-    const curva = new T.QuadraticBezierCurve3(p0, p1, p2);
-    const forma = new T.Shape(); forma.moveTo(-.06, -.32); forma.lineTo(.06, -.32); forma.lineTo(.06, .32); forma.lineTo(-.06, .32); forma.lineTo(-.06, -.32);
-    const geo = new T.ExtrudeGeometry(forma, { steps: 40, extrudePath: curva, bevelEnabled: false });
-    const o = new T.Mesh(geo, M.inox); o.castShadow = true; G.add(o);
+  [[-3, 0], [4, -W]].forEach(([xc, zc]) => {
+    cx(L - .5, .035, .035, xc, H2 - .02, zc + W / 2 - .05, M.led, false);
+    cx(L - .5, .035, .035, xc, H2 + H + .018, zc + W / 2 - .05, M.ledLaranja, false);
+  });
+  // lâminas de aço sob os balanços: larga no topo, afina em curva e morre rente ao piso, sem dente
+  const laser = [], PISO = .061;
+  M.lamina = new T.MeshStandardMaterial({ color: 0x16222e, metalness: .3, roughness: .55, envMapIntensity: .35 });
+  M.ambar = new T.MeshStandardMaterial({ color: 0xc58a4a, metalness: .15, roughness: .6, emissive: 0x9a5518, emissiveIntensity: .35, envMapIntensity: .3, side: T.DoubleSide });
+  M.ledBranco = new T.MeshBasicMaterial({ color: 0xffffff, toneMapped: false });
+  // máscaras da assinatura: r = traço · g = brilho curto · b = brilho largo
+  const recorte = (() => {
+    const c = document.createElement("canvas"); c.width = 1024; c.height = 640; const t = new T.CanvasTexture(c); t.anisotropy = 8;
+    espera.push(() => {
+      const g = c.getContext("2d"), a = document.createElement("canvas"); a.width = 1024; a.height = 640; const h = a.getContext("2d");
+      const camada = (cor, borrao, grosso) => {
+        h.globalCompositeOperation = "source-over"; h.clearRect(0, 0, 1024, 640); h.filter = borrao ? `blur(${borrao}px)` : "none";
+        for (let k = 0; k < 8; k++) h.drawImage(assin, 65 + Math.cos(k * PI / 4) * grosso, 67 + Math.sin(k * PI / 4) * grosso);
+        h.filter = "none"; h.globalCompositeOperation = "source-in"; h.fillStyle = cor; h.fillRect(0, 0, 1024, 640); g.drawImage(a, 0, 0);
+      };
+      g.fillStyle = "#000"; g.fillRect(0, 0, 1024, 640); g.globalCompositeOperation = "lighter";
+      camada("#f00", 0, 3.5); camada("#0f0", 9, 5); camada("#00f", 30, 9); t.needsUpdate = true;
+    });
+    return t;
+  })();
+  const vertLaser = "varying vec2 vUv; void main(){ vUv = uv; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }";
+  const LUZ = "uniform sampler2D m; uniform float t; uniform float lum; uniform float k; varying vec2 vUv;"
+    // focos brancos que nascem no centro do corte e explodem para as pontas
+    + "float focos(vec2 p){ float d = length((p - .5) * vec2(1.6, 1.)); float o = fract(t * .55); float o2 = fract(t * .55 + .5);"
+    + " return exp(-pow((d - o * .95) * 7., 2.)) * (1. - o) + exp(-pow((d - o2 * .95) * 7., 2.)) * (1. - o2); }";
+  function assinaturaLaser(x, y, z, larg, giro) {
+    const g = new T.Group(); g.position.set(x, y, z); g.rotation.y = giro; G.add(g);
+    const pl = new T.PlaneGeometry(larg, larg * .625), feixes = [];
+    const mat = (frag, k, extra) => new T.ShaderMaterial(Object.assign({ uniforms: { m: { value: recorte }, t: { value: 0 }, lum: { value: 1 }, k: { value: k } }, vertexShader: vertLaser, fragmentShader: LUZ + frag, transparent: true, depthWrite: false }, extra));
+    // borda escura do corte (espessura da chapa) e caixa de luz por dentro
+    const borda = new T.Mesh(pl, mat("void main(){ float a = texture2D(m, vUv + vec2(-.004, .007)).r; gl_FragColor = vec4(0., 0., 0., a * .9); }", 0)); borda.position.z = .004; borda.renderOrder = 40; g.add(borda);
+    const corte = new T.Mesh(pl, mat("void main(){ float a = texture2D(m, vUv).r; float i = .42 + .58 * lum + focos(vUv) * 1.2 * lum; gl_FragColor = vec4(vec3(min(i, 1.)), a); }", 0)); corte.position.z = .008; corte.renderOrder = 41; g.add(corte);
+    const halo = new T.Mesh(pl, mat("void main(){ vec4 c = texture2D(m, vUv); float i = (c.g * .42 + c.b * .5) * lum * (.6 + focos(vUv) * .8); gl_FragColor = vec4(vec3(1.), i); }", 0, { blending: T.AdditiveBlending })); halo.position.z = .012; halo.renderOrder = 5; g.add(halo);
+    // raios volumétricos: a luz sai pelo recorte e abre para fora da lâmina
+    for (let n = 0; n < 30; n++) {
+      const q = (n + 1) / 30, r = new T.Mesh(pl, mat("void main(){ vec4 c = texture2D(m, vUv); float o = fract(t * .55) * 1.25; float onda = .4 + 1.5 * exp(-pow((k - o) * 4., 2.)); gl_FragColor = vec4(vec3(1.), (c.r * .035 + c.g * .085) * (1. - k) * (1. - k) * onda * lum * lum); }", q, { blending: T.AdditiveBlending }));
+      r.position.z = .012 + q * .8; r.scale.setScalar(1 + q * .9); r.renderOrder = 6 + n; g.add(r); feixes.push(r);
+    }
+    const luz = new T.PointLight(0xffffff, 1, 6, 2); luz.position.set(0, .1, 1.3); if (!giro) g.add(luz);
+    laser.push({ mats: [borda, corte, halo, ...feixes].map(o => o.material), luz });
   }
-  lamina(-8.6, 0, -1); lamina(9.6, -W, 1);
+  function lamina(xTopo, zc, sentido) {
+    const D = 2.3, LT = 1.6, prof = W - .2, topo = H2 - PISO, X = u => xTopo - sentido * (D - u);
+    // borda externa: vertical no topo e tangente ao piso na ponta · borda interna: barriga suave até a mesma ponta
+    const ext = new T.CubicBezierCurve(new T.Vector2(D, topo), new T.Vector2(D, topo * .42), new T.Vector2(D * .62, 0), new T.Vector2(0, 0));
+    const int = new T.CubicBezierCurve(new T.Vector2(0, 0), new T.Vector2(D * .42, topo * .12), new T.Vector2(D * .66, topo * .62), new T.Vector2(D - LT, topo));
+    const pe = ext.getPoints(48), pi = int.getPoints(48), f = new T.Shape(pe.concat(pi.slice(1)).map(p => new T.Vector2(X(p.x), PISO + p.y)));
+    const o = new T.Mesh(new T.ExtrudeGeometry(f, { depth: prof, bevelEnabled: false }), M.lamina); o.position.z = zc - prof / 2; o.castShadow = true; o.receiveShadow = true; G.add(o);
+    // face externa em âmbar, acompanhando a curva
+    const v = [], ix = []; pe.forEach((p, k) => { const e = .006; [-1, 1].forEach(s => v.push(X(p.x) + sentido * e, PISO + p.y, zc + s * (prof / 2 - .03))); if (k) { const a = k * 2 - 2; ix.push(a, a + 1, a + 2, a + 1, a + 3, a + 2); } });
+    const ge = new T.BufferGeometry(); ge.setAttribute("position", new T.Float32BufferAttribute(v, 3)); ge.setIndex(ix); ge.computeVertexNormals(); G.add(new T.Mesh(ge, M.ambar));
+    // filete de LED branco nas duas arestas da curva externa
+    [-1, 1].forEach(s => { const cur = new T.CatmullRomCurve3(pe.map(p => new T.Vector3(X(p.x), PISO + p.y + .012, zc + s * prof / 2))); G.add(new T.Mesh(new T.TubeGeometry(cur, 60, .016, 6), M.ledBranco)); });
+    [-1, 1].forEach(s => assinaturaLaser(X(s * sentido > 0 ? 1.668 : 1.53), PISO + topo * .81, zc + s * (prof / 2), s * sentido > 0 ? 1.27 : 1.43, s > 0 ? 0 : PI));
+  }
+  lamina(-9.0, 0, -1); lamina(10.0, -W, 1);
+  // piso sob a lâmina direita, contínuo com o pátio
+  cx(4.4, .06, 2.7, 8.6, .03, -2.95, M.piso, false);
 
   // ---------- pátio, deck e jardim ----------
   const chao = new T.Mesh(new T.CircleGeometry(95, 72), M.grama); chao.rotation.x = -PI / 2; chao.receiveShadow = true; G.add(chao);
   const patio = cx(34, .06, 16, 4, .03, 6.4, M.piso, false); patio.receiveShadow = true;
 
   // ---------- piscina elevada 1,60 m com cascata em todo o perímetro ----------
-  const P = { x0: 1, x1: 15, z0: 2.6, z1: 7.8, h: 1.6 };
+  const P = { x0: 1, x1: 15, z0: 3.6, z1: 8.8, h: 1.6 };
   const pw = P.x1 - P.x0, pd = P.z1 - P.z0, pcx = (P.x0 + P.x1) / 2, pcz = (P.z0 + P.z1) / 2;
   cx(pw, P.h, .25, pcx, P.h / 2, P.z0, M.pastilha); cx(pw, P.h, .25, pcx, P.h / 2, P.z1, M.pastilha);
-  cx(.25, P.h, pd, P.x0, P.h / 2, pcz, M.pastilha); cx(.25, P.h, pd, P.x1, P.h / 2, pcz, M.pastilha);
-  const espelho = new T.Mesh(new T.PlaneGeometry(pw - .25, pd - .25), M.agua); espelho.rotation.x = -PI / 2; espelho.position.set(pcx, P.h - .06, pcz); G.add(espelho);
+  cx(.25, P.h, pd - .25, P.x0 + .125, P.h / 2, pcz, M.pastilha); cx(.25, P.h, pd - .25, P.x1 - .125, P.h / 2, pcz, M.pastilha);
+  const espelho = new T.Mesh(new T.PlaneGeometry(pw - .5, pd - .25), M.agua); espelho.rotation.x = -PI / 2; espelho.position.set(pcx, P.h - .06, pcz); G.add(espelho);
   // lâminas d'água descendo pelas paredes externas (perímetro)
   const quedas = [];
   function cortina(w, x, z, ry) { const o = new T.Mesh(new T.PlaneGeometry(w, P.h - .05), M.queda); o.position.set(x, P.h / 2, z); o.rotation.y = ry; G.add(o); quedas.push(o); }
-  cortina(pw, pcx, P.z1 + .2, 0); cortina(pw, pcx, P.z0 - .2, PI); cortina(pd, P.x1 + .2, pcz, PI / 2);
+  cortina(pw, pcx, P.z1 + .2, 0); cortina(pw, pcx, P.z0 - .2, PI); cortina(pd, P.x0 - .06, pcz, -PI / 2);
   // fita de LED azul na borda
-  [[pw + .4, pcx, P.z1 + .16], [pw + .4, pcx, P.z0 - .16]].forEach(([w, x, z]) => cx(w, .04, .04, x, .08, z, new T.MeshBasicMaterial({ color: 0x29c8ff }), false));
+  [[pw, pcx, P.z1 + .16], [pw, pcx, P.z0 - .16]].forEach(([w, x, z]) => cx(w, .04, .04, x, .15, z, new T.MeshBasicMaterial({ color: 0x29c8ff }), false));
   const luzPisc = new T.PointLight(0x2fd0ff, 1.4, 22, 2); luzPisc.position.set(pcx, P.h + .6, pcz); cena.add(luzPisc);
 
   // ---------- CASCATA DE INOX (igual à foto): arco ∩ na cabeça lateral, entrando na piscina ----------
@@ -177,7 +256,7 @@
 
   // moving heads de balada no perímetro: giram 360° o tempo todo e trocam de cor
   const heads = [], cores = [0xff2d6f, 0x2f7bff, 0x22ffb0, 0xffb000, 0xb84dff, 0xff5a1f, 0x30e0ff, 0xff3cf0];
-  const CEN = new T.Vector3(3.5, 0, 1.5);
+  const CEN = new T.Vector3(3.5, 0, 1.5), MIRA = new T.Vector3(2.6, 0, .8);
   for (let i = 0; i < 8; i++) {
     const a = i / 8 * PI * 2, r = 19;
     const base = new T.Group(); base.position.set(CEN.x + Math.cos(a) * r, 0, CEN.z + Math.sin(a) * r); G.add(base);
@@ -209,16 +288,17 @@
   }, [1, 1]);
   const mFaixa = new T.MeshStandardMaterial({ map: madeiraPedra, roughness: .72, metalness: 0, envMapIntensity: .3 });
   (function () {
-    const F = 1.5, e = .1, xa = P.x0 - F, xb = P.x1 + F, za = Math.max(P.z0 - F, 1.32), zb = P.z1 + F;
+    const F = 1.5, e = .1, xa = P.x0 - F, xb = P.x1 + .15, za = P.z0 - F, zb = P.z1 + F;
     const placa = (x0, x1, z0, z1) => { const t = madeiraPedra.clone(); t.needsUpdate = true; t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set((x1 - x0) / 2.4, (z1 - z0) / 2.4); const m = mFaixa.clone(); m.map = t; const o = cx(x1 - x0, e, z1 - z0, (x0 + x1) / 2, e / 2 + .02, (z0 + z1) / 2, m, false); o.receiveShadow = true; };
-    placa(xa, xb, P.z1, zb); placa(xa, xb, za, P.z0); placa(xa, P.x0, P.z0, P.z1); placa(P.x1, xb, P.z0, P.z1);
+    placa(xa, xb, P.z1, zb); placa(xa, xb, za, P.z0); placa(xa, P.x0, P.z0, P.z1);
     // canaleta de inox recebendo a água das cascatas do perímetro
-    [[pw + .6, pcx, P.z1 + .32, 0], [pw + .6, pcx, P.z0 - .32, 0]].forEach(([w, x, z]) => cx(w, .03, .14, x, e + .035, z, M.inox, false));
-    cx(.14, .03, pd + .6, P.x1 + .32, e + .035, pcz, M.inox, false);
+    [[pw, pcx, P.z1 + .32, 0], [pw, pcx, P.z0 - .32, 0]].forEach(([w, x, z]) => cx(w, .03, .14, x, e + .035, z, M.inox, false));
+    // patamar de entrada da casa: vence os 50 cm entre o pátio e o piso interno
+    cx(8.6, .33, .54, -1.5, .165, 1.8, mFaixa);
   })();
 
   // ---------- DECK ELEVADO DE LUXO (nível da borda, 1,60 m) com 4 espreguiçadeiras e jacuzzi ----------
-  const DK = { x0: P.x1 + .15, x1: P.x1 + 6.6, z0: 1.5, z1: P.z1 + 1.5, y: P.h };
+  const DK = { x0: P.x1 + .15, x1: P.x1 + 6.6, z0: 2.5, z1: P.z1 + 1.5, y: P.h };
   const jaz = { x: DK.x1 - 1.75, z: DK.z1 - 1.85, r: 1.35 };
   const jacuzzi = {};
   (function () {
@@ -232,27 +312,50 @@
     cx(.04, .04, d, DK.x1 + .01, DK.y - .16, DK.z0 + d / 2, M.ledLaranja, false);
     // guarda-corpo de vidro com corrimão de inox
     const vidroG = new T.MeshPhysicalMaterial({ color: 0xbfe6ff, transparent: true, opacity: .18, roughness: .02, metalness: 0, envMapIntensity: 1.2, side: T.DoubleSide });
-    [[w, DK.x0 + w / 2, DK.z1, 0], [w - 1.4, DK.x0 + (w + 1.4) / 2, DK.z0, 0]].forEach(([l, x, z]) => { cx(l, 1.0, .03, x, DK.y + .5, z, vidroG, false); cx(l, .05, .07, x, DK.y + 1.02, z, M.inox, false); });
-    cx(.03, 1.0, d, DK.x1, DK.y + .5, DK.z0 + d / 2, vidroG, false); cx(.07, .05, d, DK.x1, DK.y + 1.02, DK.z0 + d / 2, M.inox, false);
+    [[w, DK.x0 + w / 2, DK.z1, 0], [w - 1.4, DK.x0 + (w + 1.4) / 2, DK.z0, 0]].forEach(([l, x, z]) => { cx(l, 1.05, .03, x, DK.y + .525, z, vidroG, false); cx(l, .05, .07, x, DK.y + 1.075, z, M.inox, false); });
+    cx(.03, 1.05, d - .06, DK.x1, DK.y + .525, DK.z0 + d / 2, vidroG, false); cx(.07, .05, d, DK.x1, DK.y + 1.075, DK.z0 + d / 2, M.inox, false);
     // escada de acesso (lado da frente, junto à casa)
-    for (let k = 0; k < 9; k++) { const h = (k + 1) * DK.y / 9; cx(1.3, .06, .32, DK.x0 + .75, h - .03, DK.z0 - .32 * (9 - k) + .16, mDeck); }
+    // 9 espelhos de 17,1 cm e pisos de 29 cm (2e + p = 63 cm), corpo maciço apoiado no pátio e guarda-corpo dos dois lados
+    // fechamento em vidro entre o corrimão direito, o canto do deck e a borda da piscina (e no outro extremo)
+    const fecha = (za, zb) => { cx(.03, 1.05, zb - za, DK.x0 + .035, DK.y + .525, (za + zb) / 2, vidroG, false); cx(.07, .05, zb - za, DK.x0 + .035, DK.y + 1.075, (za + zb) / 2, M.inox, false); };
+    fecha(DK.z0, P.z0 - .125); fecha(P.z1 + .125, DK.z1);
+    cx(.1, 1.05, .03, DK.x0 + .07, DK.y + .525, DK.z0, vidroG, false); cx(.14, .05, .07, DK.x0 + .07, DK.y + 1.075, DK.z0, M.inox, false);
+    const nE = 9, y0E = .06, eE = (DK.y - y0E) / nE, pE = .29, lE = 1.3, xE = DK.x0 + .75, mEsc = new T.MeshStandardMaterial({ color: 0x2b2622, roughness: .8 });
+    for (let k = 0; k < nE - 1; k++) {
+      const topo = y0E + (k + 1) * eE, zc = DK.z0 - pE * (nE - 1 - k) + pE / 2;
+      cx(lE, topo - .05 - y0E + .02, pE, xE, (topo - .05 + y0E - .02) / 2, zc, mEsc); cx(lE + .04, .05, pE + .03, xE, topo - .025, zc - .015, mDeck);
+      cx(lE - .1, .015, .015, xE, topo - .06, zc - pE / 2 - .012, M.ledLaranja, false);
+    }
+    const zBaixo = DK.z0 - pE * (nE - 1), incl = Math.atan2(eE, pE), cE = Math.hypot(DK.z0 - zBaixo, DK.y - y0E - eE);
+    [-1, 1].forEach(sx => {
+      const x = xE + sx * (lE / 2 - .03);
+      for (let k = 0; k < nE - 1; k += 2) { const t = y0E + (k + 1) * eE, z = zBaixo + (k + .5) * pE; cx(.04, 1.08, .04, x, t + .54, z, M.inox, false); }
+      const c = cx(.06, .05, cE, x, (y0E + eE + DK.y) / 2 + 1.0 + eE / 2, (zBaixo + DK.z0) / 2, M.inox, false); c.rotation.x = -incl;
+      // vidro sob o corrimão, acompanhando a inclinação da escada
+      const yk = z => (y0E + eE + DK.y) / 2 + 1.0 + eE / 2 + (z - (zBaixo + DK.z0) / 2) * eE / pE, za = zBaixo + .02, zb = DK.z0 - .02, fv = new T.Shape();
+      fv.moveTo(-za, yk(za) - .82); fv.lineTo(-zb, yk(zb) - .82); fv.lineTo(-zb, yk(zb) - .02); fv.lineTo(-za, yk(za) - .02);
+      const gv = new T.Mesh(new T.ExtrudeGeometry(fv, { depth: .012, bevelEnabled: false }), vidroG); gv.rotation.y = PI / 2; gv.position.x = x - .006; G.add(gv);
+    });
     // 4 espreguiçadeiras de luxo (estrutura em inox escovado, estofado off-white, almofada e toalha laranja)
     const mEst = new T.MeshStandardMaterial({ color: 0xf1ece2, roughness: .85 });
     const mToalha = new T.MeshStandardMaterial({ color: 0xff7a12, roughness: .9 });
     for (let k = 0; k < 4; k++) {
-      const z = DK.z0 + .9 + k * 1.05, x = DK.x0 + 2.2, g = new T.Group(); g.position.set(x, DK.y, z); G.add(g);
+      const z = DK.z0 + 1.15 + k * 1.15, x = DK.x0 + 2.2, g = new T.Group(); g.position.set(x, DK.y, z); G.add(g);
       const base = new T.Mesh(new T.BoxGeometry(1.45, .1, .72), M.inox); base.position.set(.1, .32, 0); g.add(base);
       [[-.55, -.3], [-.55, .3], [.7, -.3], [.7, .3]].forEach(([px, pz]) => { const p = new T.Mesh(new T.CylinderGeometry(.025, .025, .3, 8), M.inox); p.position.set(px, .15, pz); g.add(p); });
       const assento = new T.Mesh(new T.BoxGeometry(1.4, .1, .68), mEst); assento.position.set(.12, .42, 0); assento.castShadow = true; g.add(assento);
       const encosto = new T.Mesh(new T.BoxGeometry(.75, .1, .68), mEst); encosto.position.set(-.82, .62, 0); encosto.rotation.z = -.62; encosto.castShadow = true; g.add(encosto);
       const alm = new T.Mesh(new T.BoxGeometry(.32, .1, .5), mToalha); alm.position.set(-.95, .82, 0); alm.rotation.z = -.62; g.add(alm);
       const toalha = new T.Mesh(new T.BoxGeometry(.5, .02, .69), mToalha); toalha.position.set(.55, .48, 0); g.add(toalha);
-      if (k % 2 === 0) { const mesa = new T.Mesh(new T.CylinderGeometry(.22, .22, .45, 20), M.inox); mesa.position.set(-.4, .225, .55); g.add(mesa); }
+      if (k % 2 === 0) { const mesa = new T.Mesh(new T.CylinderGeometry(.18, .18, .45, 20), M.inox); mesa.position.set(-.4, .225, .575); g.add(mesa); }
     }
     // JACUZZI DE LUXO: casco em pedra clara, borda de inox, água pressurizada em movimento extremo
-    const casco = new T.Mesh(new T.CylinderGeometry(jaz.r + .18, jaz.r + .22, .85, 48), new T.MeshStandardMaterial({ color: 0xd9d2c5, roughness: .4, envMapIntensity: .5 }));
-    casco.position.set(jaz.x, DK.y + .42, jaz.z); casco.castShadow = true; G.add(casco);
-    const aro = new T.Mesh(new T.TorusGeometry(jaz.r + .1, .06, 10, 64), M.inox); aro.rotation.x = PI / 2; aro.position.set(jaz.x, DK.y + .86, jaz.z); G.add(aro);
+    const casco = new T.Mesh(new T.CylinderGeometry(jaz.r + .18, jaz.r + .22, .95, 48, 1, true), new T.MeshStandardMaterial({ color: 0xd9d2c5, roughness: .4, envMapIntensity: .5 }));
+    casco.position.set(jaz.x, DK.y + .475, jaz.z); casco.castShadow = true; G.add(casco);
+    // borda e parede interna: a água fica dentro da cuba, sem atravessar a tampa
+    const borda = new T.Mesh(new T.RingGeometry(jaz.r, jaz.r + .18, 48), casco.material); borda.rotation.x = -PI / 2; borda.position.set(jaz.x, DK.y + .95, jaz.z); G.add(borda);
+    const cuba = new T.Mesh(new T.CylinderGeometry(jaz.r, jaz.r, .5, 48, 1, true), new T.MeshStandardMaterial({ color: 0xd9d2c5, roughness: .4, side: T.BackSide })); cuba.position.set(jaz.x, DK.y + .7, jaz.z); G.add(cuba);
+    const aro = new T.Mesh(new T.TorusGeometry(jaz.r + .1, .06, 10, 64), M.inox); aro.rotation.x = PI / 2; aro.position.set(jaz.x, DK.y + .96, jaz.z); G.add(aro);
     const ledJ = new T.Mesh(new T.TorusGeometry(jaz.r + .2, .025, 6, 64), new T.MeshBasicMaterial({ color: 0xff2d9a })); ledJ.rotation.x = PI / 2; ledJ.position.set(jaz.x, DK.y + .05, jaz.z); G.add(ledJ);
     const planoAgua = new T.RingGeometry(.01, jaz.r, 56, 14); planoAgua.rotateX(-PI / 2);
     const mAguaJ = new T.MeshStandardMaterial({ color: 0x9ff0ff, emissive: 0x1a9fd8, emissiveIntensity: .9, roughness: .05, metalness: .1, transparent: true, opacity: .9 });
@@ -276,7 +379,7 @@
   })();
 
   // ---------- drone vigia de alta tecnologia ----------
-  const D = new T.Group(); cena.add(D);
+  const D = new T.Group(); D.scale.setScalar(.65); cena.add(D);
   (function () {
     const carbono = new T.MeshStandardMaterial({ color: 0x15171b, metalness: .6, roughness: .28 });
     const corpo = new T.Mesh(new T.BoxGeometry(1.1, .32, .7), carbono); corpo.castShadow = true; D.add(corpo);
@@ -390,7 +493,7 @@
     for (let k = 0; k < 11; k++) { const a = k / 11 * PI * 2 + h; const f = new T.Mesh(folhaGeo, M.folha); f.position.set(x, h, z); f.rotation.y = a; f.castShadow = true; G.add(f); }
     if (!movel) { const up = new T.PointLight(0xffc27a, .6, 7, 2); up.position.set(x + .5, .3, z + .5); cena.add(up); }
   }
-  [[-12, 8, 7], [-13, -6, 8], [18, 11, 7.5], [-19, 14, 6.5], [13, -8, 8], [30, 6, 7]].forEach(p => palmeira(...p));
+  [[2.6, -32.2, 6.4], [-12.9, -28.3, 5.8], [-25.1, -17.2, 6.6], [-30.4, -0.4, 6.0], [-26.3, 16.8, 6.5], [-13.4, 29.7, 5.8], [31, 7.5, 5.8]].forEach(p => palmeira(...p));
   for (let i = 0; i < 18; i++) { const x = -14 + i * 2.4; const b = new T.Mesh(new T.CylinderGeometry(.07, .07, .4, 8), M.led); b.position.set(x, .2, 13.2); G.add(b); }
 
   // ---------- totem Bruce Containers (igual ao do filme) ----------
@@ -398,17 +501,17 @@
     const c = document.createElement("canvas"); c.width = 512; c.height = 1024; const g = c.getContext("2d");
     const desenha = () => {
       g.fillStyle = "#0D192A"; g.fillRect(0, 0, 512, 1024);
-      g.fillStyle = "#fff"; g.font = "800 150px 'Barlow Condensed', Arial Narrow, Arial"; g.textAlign = "center"; g.fillText("BRUCE", 256, 250);
-      g.fillStyle = "#F28A1E"; g.font = "600 56px 'Barlow Condensed', Arial Narrow, Arial"; g.fillText("C O N T A I N E R S", 256, 330); g.fillRect(40, 372, 432, 12);
+      g.fillStyle = "#fff"; g.font = "800 150px 'Barlow Condensed', Arial Narrow, Arial"; g.textAlign = "center"; g.fillText("BRUCE", 256, 250, 432);
+      g.fillStyle = "#F28A1E"; g.font = "600 56px 'Barlow Condensed', Arial Narrow, Arial"; g.fillText("C O N T A I N E R S", 256, 330, 432); g.fillRect(40, 372, 432, 12);
       if (assin.complete && assin.naturalWidth) g.drawImage(assin, 36, 450, 440, 249);
       g.fillStyle = "#E9EEF3"; g.font = "600 44px 'Barlow Condensed', Arial"; g.fillText("Eng. Bruce Flôres", 256, 830);
       g.fillStyle = "#9fb0c4"; g.font = "500 30px 'Barlow Condensed', Arial"; g.fillText("Engenheiro Civil", 256, 880);
       tex.needsUpdate = true;
     };
-    const tex = new T.CanvasTexture(c); tex.encoding = T.sRGBEncoding; espera.push(desenha); desenha();
+    const tex = new T.CanvasTexture(c); tex.encoding = T.sRGBEncoding; espera.push(desenha); desenha(); if (document.fonts && document.fonts.load) document.fonts.load("800 150px 'Barlow Condensed'").then(desenha, () => {});
     const face = new T.MeshStandardMaterial({ map: tex, roughness: .5, emissive: 0xffffff, emissiveMap: tex, emissiveIntensity: .45 });
     const o = new T.Mesh(new T.BoxGeometry(1.3, 2.6, .25), [M.moldura, M.moldura, M.moldura, M.moldura, face, M.moldura]);
-    o.position.set(-6.5, 1.3, 11); o.rotation.y = .35; o.castShadow = true; G.add(o);
+    o.position.set(-5.6, 1.36, 9.6); o.rotation.y = .35; o.castShadow = true; G.add(o);
   })();
 
   // ---------- estrelas ----------
@@ -433,9 +536,9 @@
     tempo += dt;
     if (auto && !reduzir) alvoAng += dt * 0.11; // ~57 s por volta completa
     ang += (alvoAng - ang) * 0.06;
-    const R = cam.aspect < 1 ? 44 : 36;
-    cam.position.set(CEN.x + Math.sin(ang) * R, 9 + Math.sin(ang * .5) * 2.2, CEN.z + Math.cos(ang) * R);
-    cam.lookAt(CEN.x, 3.0, CEN.z);
+    const perto = Math.max(0, Math.cos(ang - 1.85)), R = (cam.aspect < 1 ? 36 : 27.5) + 13 * perto * perto;
+    cam.position.set(MIRA.x + Math.sin(ang) * R, 8.4 + Math.sin(ang * .5) * 1.4 + perto * perto * 4, MIRA.z + Math.cos(ang) * R);
+    cam.lookAt(MIRA.x + perto * 1.5, 2.9, MIRA.z);
 
     // água caindo
     quedas.forEach((q, k) => { q.material.map.offset.y = (tempo * (k > 2 ? 1.6 : 1.1)) % 1; });
@@ -476,6 +579,12 @@
       const az = e.az + Math.sin(tempo * .8 + e.fase) * .35;
       e.g.rotation.set(0, 0, 0); e.g.rotation.order = "YXZ"; e.g.rotation.y = az; e.g.rotation.x = -(e.el + Math.sin(tempo * 1.3 + e.fase) * .08);
       e.f.material.uniforms.forca.value = .8 + Math.sin(tempo * 3 + e.fase) * .35;
+    });
+    // assinatura a laser: lúmens sobem ao máximo, estouram e recuam ao mínimo
+    laser.forEach((l, k) => {
+      const f = (tempo * .275 + (k >> 1) * .5) % 1, sobe = f < .32 ? f / .32 : f < .5 ? 1 : Math.max(0, 1 - (f - .5) / .42);
+      const lum = .05 + .95 * sobe * sobe * (3 - 2 * sobe) * (f > .3 && f < .5 ? .88 + .12 * Math.sin(tempo * 34) : 1);
+      l.mats.forEach(m => { m.uniforms.t.value = tempo; m.uniforms.lum.value = lum; }); l.luz.intensity = lum * 1.3;
     });
     C.userData.brilho.intensity = 3 + Math.sin(tempo * 3) * .8;
 
