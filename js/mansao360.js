@@ -5,7 +5,7 @@
   const T = THREE, PI = Math.PI;
   let ren;
   try { ren = new T.WebGLRenderer({ canvas: cv, antialias: true, alpha: false, powerPreference: "high-performance" }); }
-  catch (e) { cv.parentElement.style.background = "url(img/mansao-giro.jpg) center/cover"; return; }
+  catch (e) { cv.parentElement.style.background = "url(img/mansao-helicoptero.jpg) center/cover"; return; }
   const movel = matchMedia("(max-width: 760px)").matches;
   ren.setPixelRatio(Math.min(devicePixelRatio || 1, movel ? 1.5 : 2));
   ren.outputEncoding = T.sRGBEncoding; ren.toneMapping = T.ACESFilmicToneMapping; ren.toneMappingExposure = 0.95;
