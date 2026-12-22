@@ -195,6 +195,86 @@
     explos.push({ g, f, az: -PI / 2 + (i / 13 - .5) * 2.6, el: .15 + (i % 4) * .22, fase: i * .7 });
   }
 
+  // ---------- FAIXA DE 1,5 m EM VOLTA DA PISCINA (pedra tipo madeira antiderrapante) ----------
+  const madeiraPedra = canvasTex(512, 512, (g, w) => {
+    for (let i = 0; i < 8; i++) {
+      const y0 = i * 64, tom = 120 + (i * 37 % 40);
+      const gr = g.createLinearGradient(0, y0, w, y0 + 64); gr.addColorStop(0, `rgb(${tom},${tom * .72 | 0},${tom * .5 | 0})`); gr.addColorStop(1, `rgb(${tom - 22},${(tom - 22) * .72 | 0},${(tom - 22) * .5 | 0})`);
+      g.fillStyle = gr; g.fillRect(0, y0, w, 64);
+      for (let k = 0; k < 40; k++) { g.strokeStyle = `rgba(60,38,22,${.08 + Math.random() * .12})`; g.lineWidth = 1 + Math.random() * 1.5; g.beginPath(); const yy = y0 + Math.random() * 64; g.moveTo(0, yy); g.bezierCurveTo(w * .3, yy + 3, w * .6, yy - 3, w, yy + 1); g.stroke(); }
+      g.fillStyle = "rgba(25,16,10,.75)"; g.fillRect(0, y0 + 62, w, 2);
+      const jx = (i * 173) % w; g.fillRect(jx, y0, 2, 64);
+    }
+    for (let i = 0; i < 2500; i++) { g.fillStyle = `rgba(255,255,255,${Math.random() * .05})`; g.fillRect(Math.random() * w, Math.random() * w, 1, 1); }
+  }, [1, 1]);
+  const mFaixa = new T.MeshStandardMaterial({ map: madeiraPedra, roughness: .72, metalness: 0, envMapIntensity: .3 });
+  (function () {
+    const F = 1.5, e = .1, xa = P.x0 - F, xb = P.x1 + F, za = Math.max(P.z0 - F, 1.32), zb = P.z1 + F;
+    const placa = (x0, x1, z0, z1) => { const t = madeiraPedra.clone(); t.needsUpdate = true; t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set((x1 - x0) / 2.4, (z1 - z0) / 2.4); const m = mFaixa.clone(); m.map = t; const o = cx(x1 - x0, e, z1 - z0, (x0 + x1) / 2, e / 2 + .02, (z0 + z1) / 2, m, false); o.receiveShadow = true; };
+    placa(xa, xb, P.z1, zb); placa(xa, xb, za, P.z0); placa(xa, P.x0, P.z0, P.z1); placa(P.x1, xb, P.z0, P.z1);
+    // canaleta de inox recebendo a água das cascatas do perímetro
+    [[pw + .6, pcx, P.z1 + .32, 0], [pw + .6, pcx, P.z0 - .32, 0]].forEach(([w, x, z]) => cx(w, .03, .14, x, e + .035, z, M.inox, false));
+    cx(.14, .03, pd + .6, P.x1 + .32, e + .035, pcz, M.inox, false);
+  })();
+
+  // ---------- DECK ELEVADO DE LUXO (nível da borda, 1,60 m) com 4 espreguiçadeiras e jacuzzi ----------
+  const DK = { x0: P.x1 + .15, x1: P.x1 + 6.6, z0: 1.5, z1: P.z1 + 1.5, y: P.h };
+  const jaz = { x: DK.x1 - 1.75, z: DK.z1 - 1.85, r: 1.35 };
+  const jacuzzi = {};
+  (function () {
+    const w = DK.x1 - DK.x0, d = DK.z1 - DK.z0;
+    const t = madeiraPedra.clone(); t.needsUpdate = true; t.wrapS = t.wrapT = T.RepeatWrapping; t.repeat.set(w / 2.4, d / 2.4);
+    const mDeck = new T.MeshStandardMaterial({ map: t, roughness: .6, envMapIntensity: .35 });
+    cx(w, .14, d, DK.x0 + w / 2, DK.y - .07, DK.z0 + d / 2, mDeck);
+    // base em pedra escura com fita de LED
+    cx(w - .1, DK.y - .14, d - .1, DK.x0 + w / 2, (DK.y - .14) / 2, DK.z0 + d / 2, new T.MeshStandardMaterial({ color: 0x2b2622, roughness: .8 }));
+    cx(w, .04, .04, DK.x0 + w / 2, DK.y - .16, DK.z1 + .01, M.ledLaranja, false);
+    cx(.04, .04, d, DK.x1 + .01, DK.y - .16, DK.z0 + d / 2, M.ledLaranja, false);
+    // guarda-corpo de vidro com corrimão de inox
+    const vidroG = new T.MeshPhysicalMaterial({ color: 0xbfe6ff, transparent: true, opacity: .18, roughness: .02, metalness: 0, envMapIntensity: 1.2, side: T.DoubleSide });
+    [[w, DK.x0 + w / 2, DK.z1, 0], [w - 1.4, DK.x0 + (w + 1.4) / 2, DK.z0, 0]].forEach(([l, x, z]) => { cx(l, 1.0, .03, x, DK.y + .5, z, vidroG, false); cx(l, .05, .07, x, DK.y + 1.02, z, M.inox, false); });
+    cx(.03, 1.0, d, DK.x1, DK.y + .5, DK.z0 + d / 2, vidroG, false); cx(.07, .05, d, DK.x1, DK.y + 1.02, DK.z0 + d / 2, M.inox, false);
+    // escada de acesso (lado da frente, junto à casa)
+    for (let k = 0; k < 9; k++) { const h = (k + 1) * DK.y / 9; cx(1.3, .06, .32, DK.x0 + .75, h - .03, DK.z0 - .32 * (9 - k) + .16, mDeck); }
+    // 4 espreguiçadeiras de luxo (estrutura em inox escovado, estofado off-white, almofada e toalha laranja)
+    const mEst = new T.MeshStandardMaterial({ color: 0xf1ece2, roughness: .85 });
+    const mToalha = new T.MeshStandardMaterial({ color: 0xff7a12, roughness: .9 });
+    for (let k = 0; k < 4; k++) {
+      const z = DK.z0 + .9 + k * 1.05, x = DK.x0 + 2.2, g = new T.Group(); g.position.set(x, DK.y, z); G.add(g);
+      const base = new T.Mesh(new T.BoxGeometry(1.45, .1, .72), M.inox); base.position.set(.1, .32, 0); g.add(base);
+      [[-.55, -.3], [-.55, .3], [.7, -.3], [.7, .3]].forEach(([px, pz]) => { const p = new T.Mesh(new T.CylinderGeometry(.025, .025, .3, 8), M.inox); p.position.set(px, .15, pz); g.add(p); });
+      const assento = new T.Mesh(new T.BoxGeometry(1.4, .1, .68), mEst); assento.position.set(.12, .42, 0); assento.castShadow = true; g.add(assento);
+      const encosto = new T.Mesh(new T.BoxGeometry(.75, .1, .68), mEst); encosto.position.set(-.82, .62, 0); encosto.rotation.z = -.62; encosto.castShadow = true; g.add(encosto);
+      const alm = new T.Mesh(new T.BoxGeometry(.32, .1, .5), mToalha); alm.position.set(-.95, .82, 0); alm.rotation.z = -.62; g.add(alm);
+      const toalha = new T.Mesh(new T.BoxGeometry(.5, .02, .69), mToalha); toalha.position.set(.55, .48, 0); g.add(toalha);
+      if (k % 2 === 0) { const mesa = new T.Mesh(new T.CylinderGeometry(.22, .22, .45, 20), M.inox); mesa.position.set(-.4, .225, .55); g.add(mesa); }
+    }
+    // JACUZZI DE LUXO: casco em pedra clara, borda de inox, água pressurizada em movimento extremo
+    const casco = new T.Mesh(new T.CylinderGeometry(jaz.r + .18, jaz.r + .22, .85, 48), new T.MeshStandardMaterial({ color: 0xd9d2c5, roughness: .4, envMapIntensity: .5 }));
+    casco.position.set(jaz.x, DK.y + .42, jaz.z); casco.castShadow = true; G.add(casco);
+    const aro = new T.Mesh(new T.TorusGeometry(jaz.r + .1, .06, 10, 64), M.inox); aro.rotation.x = PI / 2; aro.position.set(jaz.x, DK.y + .86, jaz.z); G.add(aro);
+    const ledJ = new T.Mesh(new T.TorusGeometry(jaz.r + .2, .025, 6, 64), new T.MeshBasicMaterial({ color: 0xff2d9a })); ledJ.rotation.x = PI / 2; ledJ.position.set(jaz.x, DK.y + .05, jaz.z); G.add(ledJ);
+    const planoAgua = new T.RingGeometry(.01, jaz.r, 56, 14); planoAgua.rotateX(-PI / 2);
+    const mAguaJ = new T.MeshStandardMaterial({ color: 0x9ff0ff, emissive: 0x1a9fd8, emissiveIntensity: .9, roughness: .05, metalness: .1, transparent: true, opacity: .9 });
+    const agua = new T.Mesh(planoAgua, mAguaJ); agua.position.set(jaz.x, DK.y + .8, jaz.z); G.add(agua);
+    const pa = planoAgua.attributes.position, base0 = new Float32Array(pa.count);
+    for (let i = 0; i < pa.count; i++) base0[i] = Math.hypot(pa.getX(i), pa.getZ(i));
+    jacuzzi.agua = agua; jacuzzi.pos = pa; jacuzzi.r0 = base0; jacuzzi.mat = mAguaJ; jacuzzi.led = ledJ;
+    // espuma/bolhas saltando
+    const nB = 260, pb = new Float32Array(nB * 3), vb = [];
+    for (let i = 0; i < nB; i++) { const a = Math.random() * PI * 2, r = Math.random() * jaz.r * .95; pb[i * 3] = jaz.x + Math.cos(a) * r; pb[i * 3 + 1] = DK.y + .8 + Math.random() * .4; pb[i * 3 + 2] = jaz.z + Math.sin(a) * r; vb.push(.6 + Math.random() * 1.6); }
+    const gb = new T.BufferGeometry(); gb.setAttribute("position", new T.BufferAttribute(pb, 3));
+    const bolhas = new T.Points(gb, new T.PointsMaterial({ color: 0xffffff, size: .07, transparent: true, opacity: .85, depthWrite: false })); G.add(bolhas);
+    jacuzzi.bolhas = bolhas; jacuzzi.vb = vb;
+    // jatos laterais (cones brancos pulsando)
+    jacuzzi.jatos = [];
+    for (let k = 0; k < 6; k++) { const a = k / 6 * PI * 2; const j = new T.Mesh(new T.ConeGeometry(.12, .7, 12, 1, true), new T.MeshBasicMaterial({ color: 0xe8fbff, transparent: true, opacity: .55, depthWrite: false })); j.position.set(jaz.x + Math.cos(a) * jaz.r * .7, DK.y + .95, jaz.z + Math.sin(a) * jaz.r * .7); G.add(j); jacuzzi.jatos.push(j); }
+    // luzes coloridas saindo da jacuzzi
+    jacuzzi.luz = new T.PointLight(0xff2d9a, 2.2, 9, 2); jacuzzi.luz.position.set(jaz.x, DK.y + 1.1, jaz.z); cena.add(jacuzzi.luz);
+    jacuzzi.fachos = [];
+    for (let k = 0; k < 8; k++) { const f = feixe(cores[k]); f.scale.set(.45, .45, .38); const g = new T.Group(); g.position.set(jaz.x, DK.y + .85, jaz.z); g.add(f); G.add(g); jacuzzi.fachos.push({ g, f, k }); }
+  })();
+
   // ---------- drone vigia de alta tecnologia ----------
   const D = new T.Group(); cena.add(D);
   (function () {
@@ -370,6 +450,27 @@
       const c1 = new T.Color().setHSL((tempo * .05 + h.i / 8) % 1, 1, .55), c2 = new T.Color().setHSL((tempo * .05 + h.i / 8 + .4) % 1, 1, .55);
       h.f1.material.uniforms.cor.value.copy(c1); h.f2.material.uniforms.cor.value.copy(c2); h.lente.material.color.copy(c1);
     });
+    // jacuzzi: água pressurizada ondulando forte, bolhas, jatos e luzes coloridas girando
+    if (jacuzzi.pos) {
+      const pa = jacuzzi.pos;
+      for (let i = 0; i < pa.count; i++) {
+        const r = jacuzzi.r0[i]; const x = pa.getX(i), z = pa.getZ(i);
+        const y = r > jaz.r * .97 ? 0 : (Math.sin(r * 9 - tempo * 9) * .045 + Math.sin(x * 7 + tempo * 6.3) * Math.cos(z * 6 - tempo * 7.1) * .05 + (Math.random() - .5) * .025);
+        pa.setY(i, y);
+      }
+      pa.needsUpdate = true; jacuzzi.agua.geometry.computeVertexNormals();
+      const bp = jacuzzi.bolhas.geometry.attributes.position;
+      for (let i = 0; i < bp.count; i++) {
+        let y = bp.getY(i) + jacuzzi.vb[i] * dt;
+        if (y > DK.y + 1.35) { const a = Math.random() * PI * 2, r = Math.random() * jaz.r * .95; bp.setXYZ(i, jaz.x + Math.cos(a) * r, DK.y + .8, jaz.z + Math.sin(a) * r); }
+        else bp.setY(i, y);
+      }
+      bp.needsUpdate = true;
+      jacuzzi.jatos.forEach((j, k) => { const s = .7 + Math.abs(Math.sin(tempo * 8 + k)) * .8; j.scale.set(1, s, 1); j.position.y = DK.y + .82 + .35 * s / 2; });
+      const cj = new T.Color().setHSL((tempo * .12) % 1, 1, .55);
+      jacuzzi.luz.color.copy(cj); jacuzzi.mat.emissive.copy(cj).multiplyScalar(.6); jacuzzi.led.material.color.copy(cj);
+      jacuzzi.fachos.forEach(o => { o.g.rotation.order = "YXZ"; o.g.rotation.y = o.k / 8 * PI * 2 + tempo * 1.4; o.g.rotation.x = -(.9 + Math.sin(tempo * 2 + o.k) * .25); o.f.material.uniforms.cor.value.setHSL((tempo * .12 + o.k / 8) % 1, 1, .55); });
+    }
     // cascata: laranja e amarelo explodindo para fora, pulsando
     explos.forEach(e => {
       const az = e.az + Math.sin(tempo * .8 + e.fase) * .35;
