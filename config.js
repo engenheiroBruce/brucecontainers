@@ -119,7 +119,7 @@ window.BC_CONFIG = {
 
 /* Falas da Avrill gravadas em 20/dez/2026 (voz Clara), servidas pelo próprio site: id da resposta → arquivo */
 window.BC_AUDIO = Object.assign(window.BC_AUDIO || {}, {
-  estado_civil: "audio/estado_civil.mp3", time_bruce: "audio/time_bruce.mp3", preferencia_bruce: "audio/preferencia_bruce.mp3",
+  estado_civil2: "audio/estado_civil2.mp3", time_bruce: "audio/time_bruce.mp3", preferencia_bruce: "audio/preferencia_bruce.mp3",
   vida_pessoal: "audio/vida_pessoal.mp3", como_e_bruce: "audio/como_e_bruce.mp3",
   servicos: "audio/servicos3.mp3", entregaveis: "audio/entregaveis3.mp3", croqui: "audio/croqui2.mp3", prazo_projeto: "audio/prazo_projeto2.mp3",
   calculo_estrutural: "audio/calculo_estrutural2.mp3", fundacao: "audio/fundacao2.mp3", prefeitura: "audio/prefeitura2.mp3",
