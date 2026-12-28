@@ -5,10 +5,12 @@
   const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
 
   /* ---------- Atendimento direto com o Eng. Bruce Flôres ---------- */
+  document.querySelectorAll("[data-solucao]").forEach(b => b.addEventListener("click", () => { const s = document.querySelector("select[name=Solucao]"); if (s) { s.value = b.dataset.solucao; s.dispatchEvent(new Event("change", { bubbles: true })); } }));
   const SERV = [
     ["gold", "Projeto Exclusivo Customizado Gold"],
     ["premium", "Projeto Exclusivo Gold Premium · com aprovação na prefeitura"],
-    ["silver", "Projeto Exclusivo Silver · instalações aparentes, o mais acessível"],
+    ["silver", "Projeto Exclusivo Silver · instalações aparentes"],
+    ["primeirolar", "Estudo Exclusivo Primeiro Lar · 8 pranchas A3, manual ilustrativo, filme de 90 s e ART · R$ 890,00"],
     ["obra", "Projeto + Execução da Obra"],
     ["hosp", "Pousada ou hotel em containers · projeto exclusivo e execução"],
     ["container", "Compra de container (Dry, High Cube, Reefer, Open Top)"],
