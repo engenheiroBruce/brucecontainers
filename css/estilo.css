@@ -466,3 +466,12 @@ input:focus,select:focus,textarea:focus{border-color:var(--lar);outline:none}
 @media (max-width:700px){.cards3.c5{grid-template-columns:1fr}}
 .card-sol .num{pointer-events:none}
 @media (min-width:1101px) and (max-width:1535px){.menu{gap:0}.menu a{white-space:nowrap;font-size:15.5px;padding:8px 7px;letter-spacing:.01em}.topo{gap:12px}.som .som-txt{display:none}}
+
+/* desconto exclusivo anunciado pela Avrill (autorizado só pelo Eng. Bruce) */
+.desc-av{display:grid;grid-template-columns:54px 1fr;gap:10px 12px;align-items:center;margin:14px 0 6px;padding:14px;border:2px solid #F28A1E;border-radius:12px;background:linear-gradient(135deg,rgba(242,138,30,.24),rgba(217,96,26,.10))}
+.desc-av img{width:54px;height:54px;border-radius:50%;object-fit:cover;object-position:top;border:2px solid #F28A1E}
+.desc-av small{display:block;font:700 13px "Barlow Condensed",sans-serif;letter-spacing:1.2px;color:#FFC78A}
+.desc-av .pct{display:block;font:800 30px/1.05 "Barlow Condensed",sans-serif;color:#fff;margin:2px 0 0;white-space:nowrap}
+.desc-av span{grid-column:1/-1;display:block;font-size:13px;line-height:1.4;color:#E9EEF3}
+.desc-av a{grid-column:1/-1;text-align:center;font:700 17px "Barlow Condensed",sans-serif;color:#0D192A;background:#F28A1E;border-radius:8px;padding:9px 12px;text-decoration:none}
+.desc-av a:hover,.desc-av a:focus-visible{background:#FFA23F}

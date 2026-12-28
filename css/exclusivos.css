@@ -93,3 +93,9 @@
 .ex-tela.cheia.frase .ex-lado h1{font-size:clamp(27px,3.7vw,60px);margin-bottom:16px}
 .ex-tela.cheia.frase .ex-texto{font-size:clamp(15px,1.45vw,23px);max-width:46em;padding-right:clamp(0px,18vw,280px)}
 @media(max-width:800px){.ex-tela.cheia.frase .ex-texto{padding-right:0}}
+
+.ex-desc{margin:18px 0!important;border:2px solid #F28A1E;border-radius:12px;padding:14px 16px;background:rgba(242,138,30,.16)}
+.ex-desc>b{display:block;font:800 22px "Barlow Condensed",sans-serif;color:#FFC78A}
+.ex-desc span{display:block;font-size:17px;color:#fff;margin-top:4px}
+.ex-desc span b{white-space:nowrap;color:#F28A1E;font-size:21px}
+.ex-desc small{display:block;margin-top:8px;font-size:13px;line-height:1.4;color:#E9EEF3}
