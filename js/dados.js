@@ -36,6 +36,20 @@ window.BC_DADOS = (function () {
 
   /* ---------------- PROJETOS (galeria) ---------------- */
   const projetos = [
+    /* Coleção Premium 2027 · design ultrarrealista (30/dez/2026) */
+    { img: "img/premium/suite-jardim.jpg", titulo: "Suíte Casal 20' HC · Jardim e Rede", txt: "1 container 20' HC com quarto, copa e banho, pórtico laranja, deck com rede e cordão de luzes, ao lado da piscina natural.", tag: "Hospedagem" },
+    { img: "img/premium/piscina-dia.jpg", titulo: "Hospedagem à Beira d'Água · Entardecer", txt: "Conjunto de módulos 40' e 20' HC de frente para a piscina, com varandas em madeira e espreguiçadeiras.", tag: "Hospedagem" },
+    { img: "img/premium/chale-familia.jpg", titulo: "Chalé Família 40' HC · Dois Quartos", txt: "2 quartos, sala e copa em um só container, com varanda de ponta a ponta voltada para a água.", tag: "Hospedagem" },
+    { img: "img/premium/tres-suites.jpg", titulo: "Três Suítes 40' HC · Entradas Independentes", txt: "3 suítes no mesmo container, cada uma com porta, banheiro e varanda próprios.", tag: "Hospedagem" },
+    { img: "img/premium/varanda.jpg", titulo: "Varanda e Quarto · Um Só Ambiente", txt: "Caixilho piso-teto, ar-condicionado inverter, forro com luz indireta e deck de madeira.", tag: "Acabamento" },
+    { img: "img/premium/quarto.jpg", titulo: "Quarto Premium · Por Dentro do Container", txt: "Paredes e forro isolados, painel de madeira, piso em réguas e luz indireta.", tag: "Interior" },
+    { img: "img/premium/fechadura.jpg", titulo: "Fechadura Digital · Rosto, Cartão e Senha", txt: "Porta em madeira com acesso por reconhecimento facial, cartão ou senha.", tag: "Acabamento" },
+    { img: "img/premium/vila-dia.jpg", titulo: "Vila em Container · Vista Geral", txt: "Suítes de 20' HC em fila, caminho com jardim, piscina, deck e espaço da fogueira.", tag: "Vila" },
+    { img: "img/premium/vila-caminho.jpg", titulo: "Vila em Container · Caminho das Suítes", txt: "Caminho iluminado, trepadeiras floridas e totem da Bruce Containers na entrada.", tag: "Vila" },
+    { img: "img/premium/suite-varanda.jpg", titulo: "Suíte Casal 20' HC · Varanda", txt: "Compacta e completa, com porta de vidro para o jardim e brise ripado.", tag: "Hospedagem" },
+    { img: "img/premium/piscina-noite.jpg", titulo: "Hospedagem à Beira d'Água · Noite", txt: "Iluminação cênica nas varandas, na piscina e no paisagismo.", tag: "Hospedagem" },
+    { img: "img/premium/vila-noite.jpg", titulo: "Vila em Container · Noite", txt: "Balizadores no caminho, cordão de luzes e piscina iluminada.", tag: "Vila" },
+    { img: "img/premium/cafe-deck.jpg", titulo: "Café em Container 20' HC · Deck", txt: "Balcão aberto sob toldo metálico, vitrine iluminada, deck para mesas e cordão de luzes.", tag: "Comércio" },
     { img: "img/projeto-01-casa-40hc.jpg", titulo: "Casa 40' HC · Deck & Pergolado", txt: "1 container 40' HC · 29,7 m² · sala/cozinha integradas, suíte, banho, deck de 36 m² com pergolado em madeira e ripado na fachada.", tag: "Casa" },
     { img: "img/projeto-02-interior.jpg", titulo: "Interior 40' HC · Acabamento Premium", txt: "Drywall com lã mineral, piso em réguas, forro com LED, painel ripado e caixilho piso-teto voltado para o deck.", tag: "Interior" },
     { img: "img/projeto-03-sobrado.jpg", titulo: "Sobrado em Balanço · 2 × 40' HC", txt: "Pavimento superior com balanço de 3,2 m, terraço sobre o térreo, escada externa e grandes panos de vidro.", tag: "Sobrado" },
