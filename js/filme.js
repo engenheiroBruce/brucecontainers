@@ -23,15 +23,23 @@
     tela.classList.add("tocando");
     v.pause(); v.loop = false; v.muted = false; v.controls = true;
     v.setAttribute("aria-label", "Filme Bruce Containers");
-    v.src = P + (leve ? "720.mp4" : "1080.mp4");
+    v.src = P + (leve ? "musica-720.mp4" : "musica-1080.mp4");
     v.play().catch(() => {});
   }
   bt.addEventListener("click", () => { assistir(); v.focus({ preventScroll: true }); });
   document.querySelectorAll("[data-filme]").forEach(a => a.addEventListener("click", assistir));
 
+  /* enquanto o filme toca, a música de fundo do site para; depois volta */
+  const fundo = document.getElementById("audio"), som = document.getElementById("som");
+  let parei = false;
+  v.addEventListener("play", () => { if (cheio && fundo && !fundo.paused) { parei = true; fundo.pause(); } });
+  const voltar = () => { if (!parei) return; parei = false; if (som && !som.classList.contains("tocando")) som.click(); else fundo.play().catch(() => {}); };
+  v.addEventListener("pause", () => { if (cheio) voltar(); });
+
   /* no fim, volta para a capa com o botão */
   v.addEventListener("ended", () => {
     if (!cheio) return;
+    voltar();
     if (document.fullscreenElement) document.exitFullscreen().catch(() => {});
     cheio = false; tela.classList.remove("tocando");
     v.controls = false; v.muted = true; v.loop = true;
