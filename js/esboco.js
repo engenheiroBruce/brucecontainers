@@ -883,7 +883,7 @@
       iniciar3D(); eventosPlanta(); cliquesPainel(); arrastoBiblioteca();
       if (!S.mods.length) arranjo("1"); else { selM = S.mods[0]; centralizar(); tudo(); }
       $("#eb-obs").value = S.obs || "";
-      window.BC_avisar && window.BC_avisar("Esboço iniciado - Bruce Containers", `${cl.nome} · ${cl.cidade}-${cl.uf}\n${cl.email}`);
+      window.BC_contato && window.BC_contato(cl.nome, cl.cidade + "-" + cl.uf, "Começou um esboço"); window.BC_avisar && window.BC_avisar("Esboço iniciado - Bruce Containers", `${cl.nome} · ${cl.cidade}-${cl.uf}\n${cl.email}`);
     });
     if (/abrir/.test(location.search)) { $("#eb-abrir").hidden = false; $("#eb-abrir-arq").addEventListener("change", async e => { try { const j = JSON.parse(await e.target.files[0].text()); const st = j.esboco || j; S = st; $("#eb-entrada").hidden = true; $("#eb-app").hidden = false; $("#eb-cliente").textContent = `${(st.ficha && st.ficha.nomeCompleto) || st.cliente.nome} · ${st.cliente.cidade}-${st.cliente.uf}`; iniciar3D(); eventosPlanta(); cliquesPainel(); arrastoBiblioteca(); selM = S.mods[0]; centralizar(); tudo(); $("#eb-obs").value = S.obs || ""; } catch (err) { alert("Arquivo inválido."); } }); }
     $$(".eb-abas button").forEach(b => b.addEventListener("click", () => { aba = b.dataset.aba; abas(); }));

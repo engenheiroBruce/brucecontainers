@@ -207,7 +207,7 @@
       if (tot > 10 * 1024 * 1024) { e.preventDefault(); st.className = "form-status erro"; st.textContent = "Os arquivos passam de 10 MB. Reduza as fotos ou envie um PDF menor."; return; }
       const qualif = /projeto/i.test(fc.Solucao.value) && /imediat|30 dias|3 meses/i.test(fc.Inicio.value) && !/mais de/i.test(fc.Inicio.value);
       try { sessionStorage.setItem("bc_lead", JSON.stringify({ nome: fc.Nome.value, sol: fc.Solucao.value, cidade: fc.Cidade.value, inicio: fc.Inicio.value, terreno: fc.Terreno.value, q: qualif })); } catch (x) { }
-      window.BC_avisar("Novo croqui - Bruce Containers", `${fc.Nome.value} · ${fc.Cidade.value}\n${fc.Solucao.value} · início: ${fc.Inicio.value}\n${fc.Telefone.value} · ${fc.email.value}`);
+      window.BC_contato && window.BC_contato(fc.Nome.value, fc.Cidade.value, "Enviou croqui"); window.BC_avisar("Novo croqui - Bruce Containers", `${fc.Nome.value} · ${fc.Cidade.value}\n${fc.Solucao.value} · início: ${fc.Inicio.value}\n${fc.Telefone.value} · ${fc.email.value}`);
       st.className = "form-status"; st.textContent = "Enviando o seu croqui…";
     });
     fp.addEventListener("submit", async e => {
@@ -219,7 +219,7 @@
       try {
         const r = await fetch(C.formEndpoint.replace("formsubmit.co/", "formsubmit.co/ajax/"), { method: "POST", headers: { "Content-Type": "application/json", Accept: "application/json" }, body: JSON.stringify(dados) });
         if (!r.ok) throw 0;
-        window.BC_avisar("Pedido de container - Bruce Containers", `${dados.Nome} · ${dados.Quantidade} × ${dados.Modelo} · CEP ${dados.CEP}\n${dados.Telefone || ""} · ${dados.email}`);
+        window.BC_contato && window.BC_contato(dados.Nome, "CEP " + dados.CEP, "Pediu container"); window.BC_avisar("Pedido de container - Bruce Containers", `${dados.Nome} · ${dados.Quantidade} × ${dados.Modelo} · CEP ${dados.CEP}\n${dados.Telefone || ""} · ${dados.email}`);
         st.className = "form-status ok"; st.textContent = "Pedido recebido! Você vai receber a cotação com frete no seu e-mail."; fp.reset(); $("#compra-modelo").value = "40HC";
       } catch (x) { st.className = "form-status erro"; st.innerHTML = `Não foi possível enviar agora. Escreva para <a href="mailto:${esc(C.email)}">${esc(C.email)}</a>.`; }
     });

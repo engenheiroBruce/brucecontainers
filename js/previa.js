@@ -271,7 +271,7 @@
       $("#previa-img").src = url; $("#previa-resultado").hidden = false;
       $("#previa-baixar").href = url; $("#previa-baixar").download = ultimo.nome;
       st.textContent = "Pronto! Esta é a prévia do seu projeto em folha A1.";
-      window.BC_avisar && window.BC_avisar("Previa A1 gerada - Bruce Containers", `${o.nome || "Visitante"} ${o.cidade ? "· " + o.cidade : ""}\n${o.titulo} · ${o.qtd} x ${o.modelo} · ${n2(o.area, 1)} m2`);
+      window.BC_contato && window.BC_contato(o.nome, o.cidade, "Gerou a prévia A1"); window.BC_avisar && window.BC_avisar("Previa A1 gerada - Bruce Containers", `${o.nome || "Visitante"} ${o.cidade ? "· " + o.cidade : ""}\n${o.titulo} · ${o.qtd} x ${o.modelo} · ${n2(o.area, 1)} m2`);
       $("#previa-resultado").scrollIntoView({ behavior: "smooth", block: "start" });
     } catch (err) { st.textContent = "Não foi possível gerar a prévia neste aparelho. Tente em outro navegador ou envie o seu croqui."; }
     bt.disabled = false;

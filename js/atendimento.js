@@ -310,7 +310,7 @@
     P.qual = true; P.ent = null; guardar();
     try { sessionStorage.setItem("bc_qual", "1"); } catch (e) { }
     const resumo = `Olá, Eng. Bruce! Sou ${d.nome}. Estou pronto(a) para fechar o contrato: ${d.solucao}.\nUso: ${d.uso} · Cidade: ${d.cidade}\nTerreno: ${d.lote} (próprio e documentado)\nCroqui: ${d.croqui} · Início: ${d.prazo}\nInvestimento reservado · decisão alinhada\n(atendimento completo pela Avrill · site Bruce Containers)`;
-    window.BC_avisar && window.BC_avisar("Cliente pronto para fechar o contrato", resumo);
+    window.BC_contato && window.BC_contato(d.nome, d.cidade, "Quer fechar contrato"); window.BC_avisar && window.BC_avisar("Cliente pronto para fechar o contrato", resumo);
     const url = "https://wa.me/" + C.whatsapp + "?text=" + encodeURIComponent(resumo);
     fila = fila.then(() => digitando(1800)).then(() => {
       const el = bolha(`Perfeito! Está tudo pronto para o seu contrato. Agora sim, você fala diretamente com o <b>Eng. Bruce Flôres</b> para fechar o seu projeto exclusivo. Toque no botão abaixo: a conversa já abre com o resumo do seu atendimento. Se tiver o croqui, envie por lá mesmo. Foi uma honra atender você.`, "bot");
