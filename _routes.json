@@ -1,0 +1,17 @@
+{
+ "version": 1,
+ "include": [
+  "/audio/*",
+  "/exclusivos/filme/*",
+  "/exclusivos/trilha.mp3",
+  "/filme/*",
+  "/img/capa-assinatura-laser.mp4",
+  "/musica/*",
+  "/pinterest/11-filme-mansao-container.mp4",
+  "/pinterest/39-video-cafe-container.mp4",
+  "/pinterest/40-video-entrega-container.mp4",
+  "/pinterest/41-video-dois-studios-container.mp4",
+  "/voz4/*"
+ ],
+ "exclude": []
+}
