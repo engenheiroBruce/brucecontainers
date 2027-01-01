@@ -173,16 +173,13 @@
      Nunca usa a voz do aparelho. Se um servidor falhar, tenta os espelhos; se todos falharem, fica em silêncio (o texto continua na tela). */
   const AUD = new Audio(); AUD.preload = "auto";
   function pararVoz() { vez++; const f = fimAtual; fimAtual = null; try { AUD.pause(); } catch (e) { } if (f) f(); try { AUD.removeAttribute("src"); AUD.load(); } catch (e) { } try { if ("speechSynthesis" in window) speechSynthesis.cancel(); } catch (e) { } document.querySelectorAll(".msg.falando").forEach(x => x.classList.remove("falando")); }
-  const REPO = "Brucecps/brucecontainers";
   // fala regravada = arquivo com NOME NOVO (nunca sobrescrever um áudio publicado: navegadores e servidores guardam o antigo)
   const ARQ_VOZ = { oi: "oi2", preco: "preco2", venda: "venda2", servicos: "servicos5", croqui: "croqui2", entregaveis: "entregaveis5", prazo_projeto: "prazo_projeto3", calculo_estrutural: "calculo_estrutural3", fundacao: "fundacao3", prefeitura: "prefeitura2" };
   function fontes(id) {
     const f = (ARQ_VOZ[id] || id) + ".mp3", l = [];
     if (window.BC_AUDIO && window.BC_AUDIO[id]) l.push(window.BC_AUDIO[id]);
-    l.push((C.vozBase || "https://cdn.jsdelivr.net/gh/" + REPO + "@main/voz4/") + f,
-      "https://fastly.jsdelivr.net/gh/" + REPO + "@main/voz4/" + f,
-      "https://fastly.jsdelivr.net/gh/" + REPO + "@main/voz4/" + f + "?r=" + Date.now(),
-      "https://cdn.jsdelivr.net/gh/" + REPO + "@main/voz4/" + f + "?r=" + Date.now());
+    const base = C.vozBase || "voz4/";
+    l.push(base + f, base + f + "?r=" + Date.now());
     return [...new Set(l)];
   }
   let falaAtual = Promise.resolve(), vez = 0, fimAtual = null;

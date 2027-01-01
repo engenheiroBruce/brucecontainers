@@ -55,7 +55,7 @@ window.BC_CONFIG = {
      Endereço do módulo de envio (Worker). Vazio = ficha e levantamento chegam pelo formulário
      do site e o cliente baixa o anteprojeto na tela. */
   esbocoEnvio: "https://bruce-containers-envio.brucecontainers.workers.dev/",
-  vozBase: "https://cdn.jsdelivr.net/gh/Brucecps/brucecontainers@main/voz4/", // falas da Avrill
+  vozBase: "voz4/", // falas da Avrill
 
   /* ---------- PRÉ-AVALIAÇÃO ORÇAMENTÁRIA INDICATIVA (R$) ----------
      Referências não vinculantes. O orçamento definitivo é sempre do Eng. Bruce Flôres.
